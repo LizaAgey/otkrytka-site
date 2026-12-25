@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С наступающим, Бубанёк!</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #140d08; }
+  body { overflow-x: hidden; }
+  .hero { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+  html { scrollbar-width: none; }
+  .next {
+    position: relative; overflow: hidden;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 20px 40px; text-align: center;
+    color: #fff8ec; font-family: "Cormorant Garamond", Georgia, serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(240,201,120,.18), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(46,110,80,.45), transparent 50%),
+      radial-gradient(circle at 50% 40%, #6a1b1b 0%, #2c0f0d 55%, #140d08 100%);
+  }
+  .next[hidden] { display: none; }
+  .card {
+    position: relative; z-index: 1;
+    width: min(680px, 100%);
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    padding: 44px 34px 28px;
+    border: 1px solid rgba(240,201,120,.65); border-radius: 26px;
+    outline: 1px solid rgba(240,201,120,.3); outline-offset: 8px;
+    background: rgba(20,8,6,.45);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+  .card h2 { font: 400 clamp(34px, 4.4vw, 56px)/1.15 "Marck Script", cursive; color: #f6d58e; }
+  .card p { max-width: 24em; font-size: clamp(21px, 2.1vw, 28px); font-weight: 500; line-height: 1.4; text-wrap: balance; }
+  .card .haha { font: 400 clamp(46px, 6vw, 76px)/1 "Marck Script", cursive; color: #f6d58e; transform: rotate(-4deg); }
+  .gift { width: 84px; height: 84px; animation: wobble 2.4s ease-in-out infinite; }
+  @keyframes wobble { 0%,70%,100% { transform: rotate(0); } 76% { transform: rotate(-9deg); } 84% { transform: rotate(8deg); } 92% { transform: rotate(-4deg); } }
+  .card > * { opacity: 0; translate: 0 24px; transition: opacity .8s ease, translate .8s ease; }
+  .next.seen .card > * { opacity: 1; translate: 0 0; }
+  .card > :nth-child(2) { transition-delay: .15s; }
+  .card > :nth-child(3) { transition-delay: .45s; }
+  .card > :nth-child(4) { transition-delay: .9s; }
+  .card > :nth-child(5) { transition-delay: 1.2s; }
+  .card > :nth-child(n+6) { transition-delay: 1.5s; }
+  .snow { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(30px, 110vh); } }
+
+  .down {
+    visibility: hidden;
+    width: 44px; height: 44px; flex: none;
+    display: grid; place-items: center;
+    color: #f6d58e; background: none; border: 0; cursor: pointer;
+  }
+  .down.show { visibility: visible; animation: nudge 1.4s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(8px); } }
+
+  video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  main {
+    position: relative;
+    min-height: 100%; height: 100dvh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    gap: 1.4vh;
+    padding: 0 24px 2vh;
+    text-align: center;
+    color: #fff8ec;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(to top, rgba(15,8,4,.75) 0%, rgba(15,8,4,.35) 30%, transparent 55%);
+    text-shadow: 0 2px 18px rgba(0,0,0,.7);
+  }
+  h1 { font-size: clamp(28px, 6vmin, 84px); font-weight: 400; }
+  main p { font-size: clamp(16px, 2.7vmin, 36px); text-wrap: balance; }
+
+  .yes, .open {
+    margin-top: .8vh;
+    padding: .55em 2.2em;
+    font: 700 clamp(16px, 2.4vmin, 32px) Georgia, serif;
+    color: #fff8ec;
+    background: #a8231f;
+    border: 2px solid #f0c978;
+    border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+  }
+  .yes:hover, .open:hover { transform: scale(1.06); background: #c22d27; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .sound {
+    position: fixed; z-index: 3;
+    top: calc(18px + env(safe-area-inset-top));
+    right: calc(18px + env(safe-area-inset-right));
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    color: #fff8ec; background: rgba(15,8,4,.45);
+    border: 1px solid rgba(255,248,236,.4); border-radius: 50%;
+    cursor: pointer;
+  }
+  .sound:hover { background: rgba(15,8,4,.7); }
+  .sound .slash, .sound.off .waves { display: none; }
+  .sound.off .slash { display: inline; }
+  .gate {
+    position: fixed; inset: 0; z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(240,201,120,.28), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(46,110,80,.6), transparent 55%),
+      radial-gradient(circle at 50% 50%, #7a1f1f 0%, #33100e 55%, #140d08 100%);
+    cursor: pointer;
+  }
+  .gate[hidden] { display: none; }
+  .card.wide { width: min(720px, 100%); padding: 36px 18px 20px; }
+  .game {
+    container-type: inline-size;
+    width: min(600px, 100%, 86vh); aspect-ratio: 1;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw;
+    padding: 4cqw;
+    border: 2px solid #f0c978; border-radius: 20px;
+    background: radial-gradient(circle at 50% 45%, #1f5a41, #0f3325 60%, #0a2319);
+    box-shadow: inset 0 0 50px rgba(0,0,0,.5);
+    -webkit-user-select: none; user-select: none;
+  }
+  .game [hidden] { display: none; }
+  .progress { position: relative; height: max(14px, 3.4cqw); margin: 4cqw 1cqw 0; border-radius: 99px; background: rgba(0,0,0,.45); }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #c22d27, #f6d58e); transition: width .35s; }
+  .mark { position: absolute; left: 70%; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: #fff8ec; }
+  .mark::before { content: "★"; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); color: #ffd166; font-size: max(18px, 4.4cqw); line-height: 1; }
+  .game .hud { display: flex; justify-content: space-between; max-width: none; font-size: max(15px, 3.6cqw); }
+  .play, .screen { flex: 1; display: flex; flex-direction: column; }
+  .play { justify-content: space-between; gap: 2cqw; }
+  .screen { align-items: center; justify-content: center; gap: 4cqw; }
+  .game .screen p { font-size: max(18px, 4.6cqw); }
+  .game .screen .big { font: 400 max(34px, 10cqw)/1.1 "Marck Script", cursive; color: #f6d58e; }
+  .hand { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8cqw; margin-top: 2cqw; }
+  .pc {
+    position: relative; aspect-ratio: 5 / 7; border-radius: 2cqw;
+    background: linear-gradient(160deg, #fffdf6, #f7ead0);
+    border: 1px solid #c9a15a; box-shadow: 0 4px 12px rgba(0,0,0,.45);
+    color: #123d2b; font-family: Georgia, serif; font-weight: 700;
+    animation: deal .22s ease-out;
+  }
+  .pc.red { color: #b3211d; }
+  .pc::before { content: ""; position: absolute; inset: 1.2cqw; border: 1px solid rgba(201,161,90,.7); border-radius: 1.2cqw; }
+  .pc::after { content: "❄"; position: absolute; right: 2cqw; bottom: 1.4cqw; font-size: 3.6cqw; color: #c9a15a; }
+  .pc b { position: absolute; top: 2cqw; left: 2.2cqw; font-size: 5.6cqw; line-height: 1; }
+  .pc i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 9.5cqw; padding-top: 3cqw; }
+  @keyframes deal { from { opacity: 0; transform: translateY(-10px) rotate(-4deg); } }
+  .clock { height: 6px; border-radius: 9px; background: rgba(0,0,0,.4); overflow: hidden; }
+  .clock div { height: 100%; background: #f6d58e; }
+  .answers { display: flex; flex-direction: column; gap: 2cqw; }
+  .answers button {
+    min-height: 40px; padding: 1.8cqw;
+    font: 600 max(17px, 4.4cqw) "Cormorant Garamond", Georgia, serif;
+    color: #fff8ec; background: #8e1f1c; border: 1px solid #f0c978; border-radius: 12px; cursor: pointer;
+  }
+  .answers button.right { background: #2f9e5f; }
+  .answers button.wrong { background: #555; }
+  .pieces { display: flex; gap: 18px; justify-content: center; }
+  .piece { width: 230px; height: 162px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+  .cart {
+    position: fixed; z-index: 3;
+    top: calc(78px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right));
+    width: 48px; height: 48px; display: grid; place-items: center;
+    color: #fff8ec; background: rgba(15,8,4,.6); border: 1px solid #f0c978; border-radius: 50%;
+  }
+  .cart[hidden] { display: none; }
+  .cart b { position: absolute; top: -5px; right: -5px; min-width: 22px; height: 22px; border-radius: 11px; background: #c22d27; font: 700 13px/22px Georgia, serif; text-align: center; }
+  .cart.bump { animation: bump .5s; }
+  @keyframes bump { 50% { transform: scale(1.3); } }
+  .fly { position: fixed; z-index: 3; pointer-events: none; transition: transform 1.1s cubic-bezier(.5,-.2,.6,1), opacity .3s .85s; }
+  .pcgame { background: radial-gradient(circle at 50% 50%, #1b4d3a, #0d2a1f 65%, #081b14); justify-content: flex-start; }
+  .game .pcgame-text, .game .pc-status { font-size: max(16px, 3.9cqw); max-width: none; }
+  .game .pc-status { color: #f6d58e; }
+  .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8cqw; width: 72cqw; margin: auto; }
+  .tile { position: relative; aspect-ratio: 1; padding: 0; border: 1px solid rgba(240,201,120,.25); border-radius: 1.6cqw; background: rgba(0,0,0,.3); cursor: pointer; }
+  .tile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tile .wire { transition: transform .18s; transform-origin: 50px 50px; }
+  .tile .wire path { fill: none; stroke: #6d6a66; stroke-width: 14; stroke-linecap: round; }
+  .tile.on .wire path { stroke: #ffd166; filter: drop-shadow(0 0 4px #ffb703); }
+  .tile.part { cursor: default; background: #12251d; border-color: #c9a15a; }
+  .tile.part svg { opacity: .8; filter: saturate(.35); }
+  .tile.part.on { box-shadow: 0 0 14px #ffd166; }
+  .tile.part.on svg { opacity: 1; filter: none; }
+  .tile.part.on .fan { animation: spin 1s linear infinite; }
+  .fan { transform-box: fill-box; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spark { fill: #ffe9a8; animation: spark 1.6s ease-in-out infinite; }
+  @keyframes spark { 50% { opacity: .35; } }
+  .card .clip { position: static; height: auto; flex: none; width: min(960px, 100%, 110vh); aspect-ratio: 16 / 9; border-radius: 18px; border: 2px solid #f0c978; background: #000; object-fit: cover; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .card.cinema { width: min(1000px, 100%); padding-left: 14px; padding-right: 14px; }
+  .game.tennis { aspect-ratio: auto; justify-content: flex-start; background: radial-gradient(circle at 50% 30%, #2f6b4a, #17402d 60%, #0d281c); }
+  .game .tennis-say { max-width: none; min-height: 3.2em; padding: 2cqw 3cqw; border-radius: 14px; background: #fff8ec; color: #2b140c; font-size: max(17px, 4.3cqw); display: grid; place-items: center; }
+  .game .tennis-hud { font-size: max(15px, 3.6cqw); max-width: none; color: #f6d58e; }
+  .players { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .player { touch-action: none; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; gap: 5px; padding: 0; background: none; border: 0; color: #fff8ec; cursor: pointer; }
+  .player img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 12px; border: 2px solid rgba(240,201,120,.6); pointer-events: none; }
+  .player span { min-height: 1.3em; font: 600 18px "Cormorant Garamond", Georgia, serif; }
+  .player.over img { border-color: #fff; box-shadow: 0 0 18px #ffd166; transform: scale(1.04); }
+  .player.done img { border-color: #5fe08f; box-shadow: 0 0 16px rgba(95,224,143,.7); }
+  .player.no { animation: shake .45s; }
+  @keyframes shake { 20%,60% { transform: translateX(-7px) rotate(-2deg); } 40%,80% { transform: translateX(7px) rotate(2deg); } }
+  .tips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .tip, .ghost { padding: 9px 12px; border-radius: 12px; border: 2px solid #c9a15a; background: #fff8ec; color: #2b140c; font: 600 18px/1.25 "Cormorant Garamond", Georgia, serif; }
+  .tip { width: calc(33.333% - 6px); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tip.picked { background: #ffd166; }
+  .tip.over { border-color: #b3261f; box-shadow: 0 0 18px #ffd166; transform: scale(1.04); }
+  .tip.no { animation: shake .45s; }
+  .player.picked img { border-color: #ffd166; box-shadow: 0 0 18px #ffd166; }
+  .ghost.pic { width: 130px; height: 170px; padding: 0; object-fit: cover; object-position: 50% 20%; }
+  .tip.gone { visibility: hidden; }
+  .ghost { position: fixed; z-index: 6; width: 240px; text-align: center; pointer-events: none; transform: translate(-50%, -50%) rotate(-3deg); box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+  .maze { position: static; display: block; width: 100%; height: auto; pointer-events: auto; border-radius: 14px; border: 2px solid #f0c978; touch-action: none; }
+  .arrows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .arrows button { min-height: 46px; border-radius: 12px; border: 2px solid #f0c978; background: #8e1f1c; color: #fff8ec; font: 700 22px Georgia, serif; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  /* Следующие экраны: карточка рисуется в постоянных размерах, а потом целиком масштабируется под окно */
+  .next { height: 100vh; height: 100dvh; min-height: 0; padding: 12px; overflow: hidden; }
+  .next .card { flex: none; gap: 14px; padding-top: 28px; padding-bottom: 18px; }
+  .next .card h2 { font-size: 46px; }
+  .next .card p { font-size: 24px; }
+  .next .card .haha { font-size: 62px; }
+  .next .card .game { width: 100%; max-width: 560px; }
+  .next .card .game p.hud, .next .card .game p.tennis-hud { font-size: max(15px, 3.6cqw); }
+  .next .card .game .screen p { font-size: max(18px, 4.6cqw); }
+  .next .card .game .screen p.big { font-size: max(34px, 10cqw); }
+  .next .card .game p.pcgame-text, .next .card .game p.pc-status, .next .card .game p.tennis-status { font-size: max(16px, 3.9cqw); }
+  .next .card .game p.tennis-say { font-size: max(17px, 4.3cqw); }
+  .next .card .clip { width: 100%; }
+  .next .card .game.tennis { max-width: none; gap: 10px; padding: 12px; }
+  .next .card .game.tennis p.tennis-hud { font-size: 18px; }
+  .next .card .game.tennis p.tennis-say { font-size: 22px; min-height: 2.6em; padding: 2px 16px; display: grid; place-items: center; font-style: italic; color: #f6d58e; background: none; border: 0; }
+  .next .card p.cap { max-width: none; }
+  .row { display: block; white-space: nowrap; }
+  @media (max-width: 500px) { .next .card p.cap { font-size: 15.5px; } .next .card.cinema { padding-left: 8px; padding-right: 8px; } }
+  .next .card .game.runner { max-width: none; aspect-ratio: auto; gap: 8px; padding: 12px; }
+  .next .card .game.runner p.run-hud { font-size: 20px; max-width: none; color: #f6d58e; }
+  .next .card .game.runner p.run-say { font-size: 20px; max-width: none; min-height: 1.4em; font-style: italic; color: #f6d58e; }
+  .next .card .game.runner .open { font-size: 22px; min-height: 46px; }
+
+  /* ===== Игры: широкие, под экран ноутбука ===== */
+  .next .card.wide { gap: 8px; padding: 20px 14px 14px; }
+  .next .card.wide h2 { font-size: 40px; }
+  .next .card.wide > p { max-width: none; font-size: 22px; }
+  .next .card.wide .down { height: 30px; }
+  .next .card.wide .game { max-width: none; aspect-ratio: auto; gap: 10px; padding: 16px; }
+
+  .next .card .game.poker .progress { height: 16px; margin: 24px 6px 0; }
+  .next .card .game.poker .mark::before { font-size: 24px; }
+  .next .card .game.poker p.hud { font-size: 20px; max-width: none; }
+  .next .card .game.poker .play, .next .card .game.poker .screen { min-height: 300px; gap: 14px; }
+  .next .card .game.poker .hand { display: flex; justify-content: center; gap: 18px; margin-top: 4px; }
+  .next .card .game.poker .pc { width: min(148px, 18%); border-radius: 14px; }
+  .next .card .game.poker .pc::before { inset: 7px; border-radius: 9px; }
+  .next .card .game.poker .pc::after { font-size: 20px; right: 12px; bottom: 9px; }
+  .next .card .game.poker .pc b { font-size: 34px; top: 12px; left: 14px; }
+  .next .card .game.poker .pc i { font-size: 58px; padding-top: 18px; }
+  .next .card .game.poker .answers { flex-direction: row; gap: 14px; }
+  .next .card .game.poker .answers button { flex: 1; min-height: 56px; font-size: 25px; }
+  .next .card .game.poker .screen p { font-size: 26px; max-width: 30em; }
+  .next .card .game.poker .screen p.big { font-size: 64px; }
+
+  .next .card .game.pcgame p.pcgame-text, .next .card .game.pcgame p.pc-status { font-size: 21px; max-width: none; }
+  .next .card .game.pcgame .board { grid-template-columns: repeat(8, 1fr); width: 100%; max-width: 820px; gap: 6px; margin: 0 auto; }
+  .next .card .game.pcgame .tile { border-radius: 14px; }
+
+  .next .card .game.tennis p.tennis-say { min-height: 2em; }
+  .next .card .game.tennis .players { gap: 14px; }
+  .next .card .game.tennis .player img { aspect-ratio: auto; height: 250px; }
+  .next .card .game.tennis .tip { width: calc(20% - 7px); }
+  @media (orientation: portrait) {
+    .next .card .game.tennis .player img { height: 150px; }
+    .next .card .game.tennis .tip { width: calc(33.333% - 6px); }
+  }
+
+  .next .card .game.runner { background: linear-gradient(160deg, #4a2a1a, #2a160d); border-color: #f6d58e; gap: 8px; padding: 12px; }
+  .next .card .game.runner p.run-hud, .next .card .game.runner p.run-say { color: #f6d58e; font-style: normal; font-weight: 600; }
+  .next .card .game.runner .maze { border-color: #c99a5b; }
+  .next .card .game.runner .open { background: #8a5a36; border-color: #f6d58e; }
+  .next .card .game.runner .arrows button { background: #6b4226; border-color: #f6d58e; }
+  @media (pointer: fine) { .next .card .game.runner .arrows { display: none; } }
+  /* ===== Карта квартиры ===== */
+  .next .card .board-map { width: 100%; max-width: 520px; overflow: visible; }
+  .flip { align-self: stretch; perspective: 1800px; }
+  .flip-in { position: relative; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.45,.1,.3,1); }
+  .flip.turned .flip-in { transform: rotateY(180deg); }
+  .board-map { display: block; -webkit-user-select: none; user-select: none; touch-action: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .next .card .board-map { width: 100%; max-width: none; overflow: visible; }
+  .flip.turned .board-map { pointer-events: none; }
+  .back {
+    position: absolute; top: 0; bottom: 0; left: 18%; right: 18%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 30px;
+    transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: hidden;
+    color: #4a2a1a; background: linear-gradient(160deg, #fff6e3, #f1ddb8);
+    border: 3px solid #f0c978; outline: 6px solid #6b4226; outline-offset: -14px; border-radius: 18px;
+    transition: visibility 0s 1.1s;
+  }
+  .flip.turned .back { visibility: visible; transition: none; }
+  .next .card .back p.greeting { font-size: 30px; line-height: 1.45; white-space: pre-line; }
+  .hooray { visibility: hidden; }
+  .hooray.show { visibility: visible; }
+  .board-map .pz { cursor: grab; transform-origin: 0 0; transition: transform .35s cubic-bezier(.3,1.3,.5,1); }
+  .board-map .pz.drag { cursor: grabbing; transition: none; filter: drop-shadow(0 14px 14px rgba(0,0,0,.6)); }
+  .board-map .turn { opacity: .92; }
+  .board-map .turn circle { fill: rgba(63,35,20,.82); stroke: #f6d58e; stroke-width: 2.5; }
+  .board-map .turn path { fill: none; stroke: #fff6e3; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .board-map.done .pz > path { stroke: #cdb48c; stroke-width: 2; }
+  .board-map.done .pz { cursor: default; pointer-events: none; }
+  .board-map.done .turn { display: none; }
+  .board-map .cross { opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+  .board-map .cross.show { animation: cross-in .6s .5s cubic-bezier(.3,1.8,.5,1) forwards, cross-beat 1.2s 1.1s ease-in-out infinite; }
+  @keyframes cross-in { from { opacity: 0; transform: scale(3); } to { opacity: 1; transform: none; } }
+  @keyframes cross-beat { 0%,100% { opacity: 1; transform: none; } 50% { opacity: 1; transform: scale(1.18); } }
+  .after { display: flex; flex-direction: column; align-items: center; gap: 4px; } /* кнопка, под ней стрелка */
+  .open.heart { padding: 10px 62px; line-height: 0; }
+  .heart svg { width: 36px; height: 36px; fill: #fff; }
+  .unflip { background: none; border: 0; color: #6b4226; font: 600 18px "Cormorant Garamond", Georgia, serif; text-decoration: underline; cursor: pointer; }
+  .sound.hop { animation: hop .9s ease-in-out infinite; border-color: #ffd166; box-shadow: 0 0 16px rgba(255,209,102,.7); }
+  @keyframes hop { 0%,55%,100% { translate: 0 0; } 20% { translate: 0 14px; } 35% { translate: 0 0; } 45% { translate: 0 6px; } }
+  .maze-wrap { position: relative; border-radius: 14px; overflow: hidden; }
+  .maze-wrap .maze { transition: filter .35s; }
+  .maze-wrap.idle .maze { filter: blur(6px) brightness(.85); }
+  .maze-wrap span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; padding: 12px 26px; border-radius: 999px; border: 2px solid #f6d58e; background: rgba(63,35,20,.92); color: #fff6e3; font: 600 28px "Cormorant Garamond", Georgia, serif; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .maze-wrap.idle span { opacity: 1; }
+  @media (pointer: coarse) { .maze-wrap span { font-size: 22px; } }
+  /* победа над системником: волна тока, свечение деталей и табличка */
+  .pcgame .board { position: relative; }
+  .pcgame.won .tile.on { animation: wave .9s ease var(--d) 2; }
+  @keyframes wave { 50% { transform: scale(1.09); box-shadow: 0 0 20px #ffd166; border-color: #ffd166; } }
+  .pcgame.won .board::after {
+    content: "Загудел! Всё работает"; position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap;
+    padding: 14px 38px; border-radius: 999px; border: 2px solid #f6d58e; background: rgba(63,35,20,.94); color: #f6d58e;
+    font: 400 44px "Marck Script", cursive; box-shadow: 0 0 34px rgba(255,209,102,.65);
+    animation: plaque .7s cubic-bezier(.3,1.5,.5,1) 1.2s both, hum 2s ease-in-out 1.9s infinite;
+  }
+  @keyframes plaque { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+  @keyframes hum { 50% { box-shadow: 0 0 52px rgba(255,209,102,.95); } }
+  /* окно каждой игры одного размера в любой момент */
+  .next .card .game.poker { height: 450px; flex: none; }
+  .next .card .game.poker .play, .next .card .game.poker .screen { min-height: 0; flex: 1; }
+  .next .card .game.poker .play[hidden], .next .card .game.poker .screen[hidden] { display: none; }
+  .next .card .game.pcgame { height: 662px; flex: none; }
+  .next .card .game.tennis { height: 556px; flex: none; }
+  .next .card .game.runner { height: 624px; flex: none; }
+  .next .card .game.runner .maze-wrap { flex: none; }
+  .next .card .game.runner .go[hidden] { display: block; visibility: hidden; }
+  @media (orientation: portrait) { .next .card .game.poker, .next .card .game.pcgame, .next .card .game.tennis, .next .card .game.runner { height: auto; } }
+  /* последний экран: рамка и подпись по ширине видео */
+  .next .card.dance { padding: 24px 24px 22px; gap: 18px; }
+  .next .card.dance p.cap { width: 100%; }
+  .next .card.dance .row { white-space: normal; text-wrap: balance; }
+  .next .card.dance .row + .row { margin-top: 4px; }
+  /* ===== Одинаковые рамки: содержимое растянуто под эталонную ширину ===== */
+  @media (orientation: landscape) {
+    .next .card.wide .game { max-width: 1070px; }
+    .next .card .flip { align-self: center; width: 100%; max-width: 1060px; }
+
+    .next .card.letter { gap: 16px; }
+    .next .card.letter h2 { font-size: 62px; }
+    .next .card.letter p { max-width: 30em; font-size: 32px; }
+    .next .card.letter .haha { font-size: 84px; }
+    .next .card.letter .gift { width: 112px; height: 112px; }
+    .next .card.letter .yes { font-size: 26px; }
+
+    .next .reward .card { gap: 28px; padding-top: 48px; padding-bottom: 36px; }
+    .next .reward .card h2 { font-size: 72px; }
+    .next .reward .card p { max-width: 28em; font-size: 36px; }
+    .next .reward .card .pieces { gap: 56px; }
+    .next .reward .card .piece { width: 360px; height: 252px; }
+
+    .next .card.cinema .clip { width: 940px; }
+    .next .card.cinema p { max-width: none; font-size: 30px; }
+
+    .next .card.dance { flex-direction: row; justify-content: center; align-items: center; gap: 40px; padding: 40px 32px; }
+    .next .card.dance .clip { width: 560px; }
+    .next .card.dance p.cap { width: 420px; font-size: 24px; line-height: 1.45; text-wrap: pretty; }
+    .next .card.dance .row + .row { margin-top: 10px; }
+  }
+
+  .board-map.waiting .pz { opacity: 0; pointer-events: none; }
+  /* карта сложена: швы исчезают, остаётся обычная картинка */
+  .board-map .whole { opacity: 0; pointer-events: none; transition: opacity .8s ease .45s; }
+  .board-map.done .whole { opacity: 1; }
+  .board-map.done .pz { opacity: 0; transition: opacity 0s 1.3s, transform .35s; }
+  .board-map > rect { transition: opacity .6s ease .45s; }
+  .board-map.done > rect { opacity: 0; }
+  .next .card.dance .sign { display: block; margin-top: 14px; font: 400 1.35em/1.3 "Marck Script", cursive; color: #f6d58e; text-wrap: balance; }
+  .next .card.dance .ny { width: 100%; height: auto; flex: none; overflow: visible; }
+  .ny text { font: 400 150px "Marck Script", cursive; fill: #f6d58e; }
+  @media (orientation: landscape) { .next .card.dance { flex-wrap: wrap; row-gap: 12px; padding-top: 24px; } }
+  /* оборот карты: конверт, из которого выезжает письмо */
+  .next .card.mapcard .flip .back { left: 0; right: 0; padding: 0; background: none; border: 0; outline: 0; box-shadow: none; }
+  .next .card.mapcard.turned > p { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .envelope { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(660px, 96%); height: 270px; filter: drop-shadow(0 22px 30px rgba(0,0,0,.45)); }
+  .env-body, .env-flap, .env-front { position: absolute; left: 0; right: 0; }
+  .env-body, .env-flap, .env-front, .env-seal { pointer-events: none; } /* конверт не должен перехватывать нажатия */
+  .env-body { top: 0; bottom: 0; border-radius: 14px; background: #8a5a36; }
+  .env-flap { top: 0; width: 100%; height: 160px; z-index: 5; transform-origin: 50% 0; }
+  .env-front { top: 0; width: 100%; height: 100%; z-index: 3; }
+  .env-seal { position: absolute; z-index: 6; left: 50%; top: 160px; translate: -50% -50%; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #a8231f; border: 2px solid #f0c978; color: #fff; font-size: 26px; }
+  .letter-paper {
+    position: absolute; z-index: 1; left: 6%; right: 6%; bottom: 12px; height: 236px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 24px 46px 20px;
+    color: #4a2a1a; background: linear-gradient(170deg, #fffaf0, #f6e7c8); border: 1px solid #c9a15a; border-radius: 10px;
+    outline: 2px solid rgba(201,161,90,.55); outline-offset: -12px; overflow: hidden;
+  }
+  .next .card .letter-paper p.greeting { font-size: 30px; line-height: 1.4; white-space: pre-line; max-width: none; flex: 1; display: grid; align-content: center; overflow-y: auto; }
+  .flip.turned .env-flap { transform: scaleY(-1); z-index: 0; transition: transform .6s ease 1.15s, z-index 0s 1.45s; }
+  .flip.turned .env-seal { opacity: 0; scale: .4; transition: opacity .25s 1s, scale .25s 1s; }
+  .flip.turned .letter-paper { height: 448px; bottom: 60px; transition: bottom .9s cubic-bezier(.3,1.2,.5,1) 1.75s, height .9s cubic-bezier(.3,1.2,.5,1) 1.75s; }
+  .flip.turned .letter-paper > * { animation: letter-in .5s ease 2.3s both; }
+  @keyframes letter-in { from { opacity: 0; translate: 0 14px; } }
+  /* письмо с поздравлением: выезжает из конверта и разворачивается поверх него */
+  .next .card .envelope { width: min(900px, 96%); }
+  .letter-paper .greeting { flex: none; width: 100%; text-align: left; }
+  .next .card .letter-paper .greeting p { max-width: none; font-size: 20px; font-weight: 500; line-height: 1.34; text-wrap: pretty; margin-bottom: 7px; }
+  .next .card .letter-paper .greeting p.hello { font-size: 25px; font-weight: 600; text-align: center; margin-bottom: 10px; }
+  .letter-foot { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: auto; }
+  .next .card .letter-foot p.signature { text-align: center; font: 400 24px/1.25 "Marck Script", cursive; color: #8e1f1c; }
+  .flip.turned .letter-paper { animation: letter-out 2s cubic-bezier(.35,.1,.25,1) 1.75s both; transition: none; }
+  @keyframes letter-out {
+    0% { bottom: 12px; height: 236px; z-index: 1; }
+    45% { bottom: 250px; height: 250px; z-index: 1; }
+    46% { z-index: 7; }
+    100% { bottom: -46px; height: 590px; z-index: 7; }
+  }
+  .flip.turned .letter-paper > * { animation: letter-in .5s ease 3.6s both; }
+  /* победа в теннисе */
+  .next .card .game.tennis { position: relative; }
+  .game.tennis.won::after {
+    content: "5 из 5! Ты знаешь про них больше, чем их мамы"; position: absolute; left: 50%; bottom: 56px; translate: -50% 0; width: max-content; max-width: 90%;
+    padding: 16px 40px; border-radius: 999px; border: 2px solid #f6d58e; background: rgba(63,35,20,.94); color: #f6d58e; text-align: center;
+    font: 400 40px/1.25 "Marck Script", cursive; box-shadow: 0 0 34px rgba(255,209,102,.65);
+    animation: plaque .7s cubic-bezier(.3,1.5,.5,1) .3s both, hum 2s ease-in-out 1s infinite;
+  }
+  .open.heart { padding: 10px 56px; line-height: 1; font-size: 26px; }
+  /* красная кнопка под пальцем: уходит вглубь и темнеет */
+  .yes:active, .open:active { translate: 0 4px; box-shadow: inset 0 4px 10px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35); filter: brightness(.9); }
+  .maze-wrap span.on-touch { display: none; }
+  @media (pointer: coarse) { .maze-wrap span.on-keys { display: none; } .maze-wrap span.on-touch { display: block; } }
+  .open.tree { padding: 8px 46px; line-height: 0; }
+  .open.tree img { width: 56px; height: 56px; }
+</style>
+</head>
+<body>
+  <section class="hero">
+  <video src="video5.mp4?v=2" loop playsinline preload="auto"></video>
+
+  <button type="button" class="sound" aria-label="Выключить звук">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z"/>
+      <path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+      <path class="slash" d="M3 3l18 18"/>
+    </svg>
+  </button>
+
+  <main>
+    <h1 data-text="title">Привет, Бубанёк!</h1>
+    <p data-text="question">Ты готов встречать Новый год?</p>
+    <button type="button" class="yes">Да!</button>
+    <button type="button" class="down" aria-label="Листать вниз">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+  </main>
+  </section>
+
+  <section class="next" hidden>
+    <div class="card letter">
+      <svg class="gift" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="10" y="28" width="44" height="30" rx="3" fill="#b9302a"/>
+        <rect x="6" y="19" width="52" height="11" rx="3" fill="#d13b32"/>
+        <rect x="28" y="19" width="8" height="39" fill="#f6d58e"/>
+        <path d="M32 19C24 19 16 16 18 10s12-2 14 9c2-11 12-15 14-9s-6 9-14 9z" fill="none" stroke="#f6d58e" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <h2>Секретное послание</h2>
+      <p data-text="story"></p>
+      <p class="haha">Шутка!</p>
+      <p data-text="joke"></p>
+      <button type="button" class="yes">Да!</button>
+      <button type="button" class="down" aria-label="Листать вниз">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    </div>
+  </section>
+
+  <section class="next" hidden>
+    <div class="card wide">
+      <h2>Задание 1</h2>
+      <p>Я тут слышала, что ты любишь поиграть в покерок 😏</p>
+      <p>А теперь мы и узнаем, насколько ты в этом хорош.</p>
+      <div class="game poker">
+        <div class="progress" role="progressbar" aria-label="Правильные ответы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fill"></div><div class="mark"></div>
+        </div>
+        <p class="hud"><span class="score"></span><span class="time"></span></p>
+        <div class="screen intro">
+          <p>За 30 секунд назови комбинации и дойди до звёздочки.</p>
+          <button type="button" class="open start">Начать</button>
+        </div>
+        <div class="play" hidden>
+          <div class="hand"></div>
+          <div class="clock"><div></div></div>
+          <div class="answers"></div>
+        </div>
+        <div class="screen result" hidden>
+          <p class="big"></p>
+          <p class="verdict"></p>
+          <button type="button" class="open again">Ещё раз</button>
+        </div>
+      </div>
+      <button type="button" class="down game-down" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next reward" hidden>
+    <div class="card">
+      <h2>Награда</h2>
+      <p>За победу получай ключ к месту, где мы спрятали твой новогодний подарок 😉</p>
+      <div class="pieces"><svg class="piece" viewBox="3 3 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut0)"><use href="#plan"/></g><path d="M37.0 37.0L42.6 36.9L48.1 37.9L53.7 38.6L59.2 35.6L64.8 33.8L70.3 34.4L75.9 34.1L81.4 37.4L87.0 38.4L92.6 38.4L98.1 38.2L103.7 38.7L109.2 35.7L114.8 35.9L120.3 34.2L125.9 38.1L131.4 34.8L137.0 37.8L142.6 34.7L148.1 36.9L153.7 35.9L159.2 35.8L164.8 38.5L170.3 34.8L175.9 33.8L181.4 37.9L187.0 37.6L192.6 34.7L198.1 38.8L203.7 40.2L209.2 36.3L214.8 36.1L220.3 34.2L225.9 34.2L231.4 36.3L237.0 34.4L242.6 36.9L248.1 34.0L253.7 33.8L259.2 37.3L264.8 36.5L270.3 36.2L275.9 37.2L281.4 36.9L287.0 36.2L292.6 33.8L298.1 36.7L303.7 39.8L309.2 40.2L314.8 39.8L320.3 37.6L325.9 36.5L331.4 37.5L337.0 37.0L336.3 42.5L335.3 48.0L334.8 53.6L338.4 59.1L335.3 64.6L338.3 70.1L338.0 75.7L336.4 81.2L335.1 86.7L333.9 92.2L336.5 97.8L338.4 100.3L338.0 102.5L341.1 100.0L343.1 103.2L345.6 100.8L348.5 99.6L351.6 98.0L355.2 99.7L358.4 97.7L362.3 97.7L365.7 100.7L368.2 105.3L367.5 112.1L364.4 119.9L368.3 127.3L366.5 133.0L364.9 137.2L362.5 140.3L359.1 141.9L355.4 143.4L351.7 142.0L348.2 141.6L344.9 141.2L342.2 140.5L340.6 136.2L338.2 135.7L335.0 137.0L333.8 141.2L333.8 147.3L337.0 152.8L339.5 158.3L335.3 163.8L334.9 169.4L334.4 174.9L337.9 180.4L335.6 185.9L336.0 191.5L338.2 197.0L337.0 202.5L331.4 201.9L325.9 201.0L320.3 200.0L314.7 203.4L309.2 205.7L303.6 204.3L298.0 204.0L292.5 202.1L286.9 199.5L281.3 199.3L275.8 200.3L270.2 202.6L264.7 200.5L259.1 201.0L253.5 200.8L248.0 202.3L242.4 203.4L236.8 201.9L231.3 200.9L225.7 204.0L220.1 203.9L214.6 204.5L208.8 204.0L207.8 200.3L206.9 200.3L206.5 199.2L203.8 196.3L202.5 192.9L204.3 190.2L203.8 187.1L204.2 184.5L204.2 182.4L204.2 180.2L203.8 176.0L200.5 171.7L194.4 174.0L187.1 173.6L179.4 172.3L174.1 174.4L171.9 177.6L170.9 179.6L170.0 181.5L167.8 184.1L168.2 187.2L170.9 189.8L171.8 193.0L172.5 196.2L171.3 199.4L170.3 202.1L168.1 204.4L165.0 201.3L159.4 201.0L153.9 202.8L148.3 204.0L142.7 200.8L137.2 203.6L131.6 202.3L126.0 200.0L120.5 200.9L114.9 202.0L109.3 204.9L103.8 204.6L98.2 204.0L92.7 205.0L87.1 201.9L81.5 204.0L76.0 200.9L70.4 202.1L64.8 205.7L59.3 204.7L53.7 201.4L48.1 203.2L42.6 202.4L37.0 202.5L35.2 197.0L33.8 191.5L35.3 186.0L36.0 180.4L40.2 174.9L40.2 169.4L40.2 163.9L39.8 158.4L36.2 152.8L35.4 147.3L37.1 141.8L34.4 136.3L36.8 130.8L38.9 125.3L37.8 119.8L33.8 114.2L33.8 108.7L33.8 103.2L35.8 97.7L33.8 92.2L35.7 86.7L33.9 81.1L35.8 75.6L37.6 70.1L39.2 64.6L37.2 59.1L39.1 53.5L36.4 48.0L37.8 42.5L37.0 37.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg><svg class="piece" viewBox="303 334 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut5)"><use href="#plan"/></g><path d="M337.0 368.0L342.6 369.5L348.1 368.6L353.7 367.1L359.3 370.2L364.8 369.8L370.4 370.1L376.0 366.0L381.5 365.2L387.1 366.3L392.7 368.6L398.2 370.4L403.8 371.0L409.3 368.6L414.9 367.6L420.5 370.1L426.0 371.2L431.6 369.7L437.2 367.0L442.7 368.2L448.3 368.4L453.9 367.3L459.4 365.9L465.0 366.1L467.7 367.2L467.5 364.4L468.5 364.2L471.6 361.8L471.4 358.6L467.7 356.2L466.5 353.1L463.8 350.2L466.8 346.7L468.7 344.3L469.1 340.4L473.8 339.1L479.6 338.7L487.0 338.6L494.5 338.0L500.3 338.2L504.5 340.0L504.4 345.5L507.1 346.8L507.3 349.8L507.2 353.0L508.4 356.7L507.1 359.8L507.5 362.8L507.1 364.7L507.1 365.8L507.7 365.8L508.8 369.5L514.6 367.6L520.1 366.7L525.7 368.3L531.3 367.5L536.8 367.8L542.4 368.8L548.0 365.7L553.5 367.9L559.1 365.4L564.7 365.0L570.2 368.3L575.8 371.2L581.3 370.9L586.9 367.5L592.5 367.3L598.0 366.2L603.6 369.2L609.2 367.0L614.7 365.5L620.3 367.5L625.9 368.6L631.4 368.5L637.0 368.0L638.2 373.5L635.8 379.0L634.3 384.6L637.4 390.1L635.7 395.6L638.2 401.1L636.9 406.6L640.1 412.1L638.2 417.6L636.1 423.2L636.4 428.7L635.9 434.2L638.8 439.7L638.3 445.2L635.9 450.8L637.2 456.3L635.5 461.8L635.6 467.3L634.2 472.8L634.0 478.3L636.6 483.9L634.7 489.4L633.8 494.9L635.7 500.4L634.9 505.9L636.4 511.4L636.2 517.0L637.7 522.5L637.3 528.0L637.0 533.5L631.4 534.0L625.9 531.3L620.3 530.3L614.7 531.5L609.2 534.9L603.6 530.8L598.0 532.9L592.5 535.9L586.9 535.5L581.3 535.3L575.8 531.7L570.2 532.3L564.7 536.4L559.1 533.8L553.5 536.1L548.0 534.0L542.4 536.7L536.8 536.7L531.3 533.6L525.7 533.4L520.1 532.8L514.6 531.5L508.8 532.0L505.1 532.5L501.7 534.4L502.9 537.2L503.7 539.7L502.3 543.1L504.5 545.7L507.6 548.4L509.3 551.8L507.5 554.9L508.4 559.8L505.2 562.8L500.5 564.1L494.6 564.3L487.0 563.4L479.7 562.1L473.7 562.4L470.7 559.5L468.0 557.5L463.6 555.0L463.6 551.3L465.7 548.2L469.2 545.7L467.6 542.0L467.7 539.3L472.0 536.5L469.3 535.0L468.0 532.4L465.0 534.8L459.4 530.3L453.9 530.3L448.3 530.3L442.7 532.5L437.2 534.1L431.6 536.2L426.0 536.7L420.5 536.1L414.9 536.1L409.3 535.0L403.8 535.9L398.2 535.1L392.7 532.9L387.1 533.5L381.5 536.7L376.0 534.7L370.4 534.3L364.8 534.6L359.3 532.0L353.7 536.3L348.1 533.9L342.6 534.7L337.0 533.5L337.4 528.0L335.3 522.5L338.2 516.9L336.7 511.4L333.8 505.9L334.9 500.4L334.3 494.8L336.2 489.3L337.7 483.8L334.4 478.3L334.9 472.4L338.0 470.5L338.7 468.9L340.7 466.6L343.2 467.4L345.7 469.2L348.8 470.0L352.4 468.0L355.2 471.5L358.9 472.4L360.0 468.7L364.6 468.0L363.2 463.3L363.6 458.1L364.8 450.9L365.4 443.5L366.4 437.2L362.8 434.7L361.3 431.2L358.0 433.8L355.3 430.9L351.6 429.3L348.7 431.1L345.8 432.8L342.6 429.9L341.0 431.5L339.5 432.2L335.0 431.8L334.6 428.8L335.8 423.2L333.8 417.7L334.3 412.2L336.9 406.7L335.6 401.1L338.6 395.6L337.7 390.1L337.8 384.6L333.8 379.0L335.9 373.5L337.0 368.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+      <button type="button" class="down show to-pc" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next" hidden>
+    <div class="card wide">
+      <h2>Задание 2</h2>
+      <p>Мне тут птичка нашептала, что ты хочешь себе компуктер купить 🤭</p>
+      <p>А давай-ка проверим, что ты будешь делать, если он сломается.</p>
+      <div class="game pcgame">
+        <p class="pcgame-text">Провода в системнике порвались. Поворачивай куски и проведи ток от блока питания к кулеру, видеокарте, памяти и диску.</p>
+        <div class="board"></div>
+        <p class="pc-status" aria-live="polite"></p>
+      </div>
+      <button type="button" class="down pc-down" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next reward" hidden>
+    <div class="card">
+      <h2>Починил!</h2>
+      <p>Системник снова гудит. Держи ещё два пазла 😄</p>
+      <div class="pieces"><svg class="piece" viewBox="3 500 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut6)"><use href="#plan"/></g><path d="M37.0 533.5L42.6 535.1L48.1 534.8L53.7 536.7L59.3 534.6L64.8 533.9L70.4 532.8L76.0 534.5L81.5 535.7L87.1 533.0L92.7 533.4L98.2 534.9L103.8 534.3L109.3 535.0L114.9 535.1L120.5 535.7L126.0 533.8L131.6 532.4L137.2 530.3L142.7 534.2L148.3 535.8L153.9 534.0L159.4 536.7L165.0 536.7L167.6 532.6L170.4 533.3L170.1 530.1L168.5 527.6L166.7 525.2L166.2 522.2L163.9 519.3L163.4 515.7L163.6 512.0L165.2 508.3L168.0 504.8L172.6 502.3L179.6 504.3L187.0 502.9L194.5 503.6L199.9 505.6L202.4 509.7L206.5 509.0L209.1 511.5L206.3 515.4L203.8 518.1L203.1 520.9L203.5 524.2L204.4 527.5L206.2 530.2L203.3 532.2L204.6 535.0L208.7 535.2L214.6 536.3L220.1 533.5L225.7 533.7L231.3 536.2L236.8 532.5L242.4 533.7L248.0 531.6L253.5 534.6L259.1 536.3L264.7 536.0L270.2 534.4L275.8 531.0L281.3 532.1L286.9 531.8L292.5 531.9L298.0 530.3L303.6 534.4L309.2 534.2L314.7 534.3L320.3 536.1L325.9 536.7L331.4 534.7L337.0 533.5L335.4 539.0L336.9 544.5L339.5 550.1L336.2 555.6L337.3 561.1L338.6 566.6L338.2 572.2L337.0 577.7L338.8 583.2L340.2 588.7L338.1 594.2L336.2 596.9L334.9 598.0L333.9 600.7L331.2 597.3L328.3 597.7L325.3 596.6L322.6 593.6L318.7 596.7L315.8 596.6L313.2 597.9L310.2 599.2L310.0 603.9L309.9 609.3L310.1 616.4L308.8 623.7L310.6 628.8L309.1 633.7L310.7 637.6L314.5 639.4L318.7 637.8L322.3 638.9L325.7 637.4L329.1 637.4L331.8 637.0L333.4 633.0L335.0 635.4L334.1 637.6L335.9 638.4L337.4 643.8L340.2 649.3L336.2 654.8L338.5 660.3L340.2 665.9L340.2 671.4L338.7 676.9L336.7 682.4L334.3 688.0L335.6 693.5L337.0 699.0L331.4 698.9L325.9 695.9L320.3 696.5L314.8 698.3L309.2 696.6L303.7 696.7L298.1 698.8L292.6 698.1L287.0 701.5L281.4 701.7L275.9 702.2L270.3 700.8L264.8 696.8L259.2 698.5L253.7 699.4L248.1 700.4L242.6 701.4L237.0 701.2L231.4 697.4L225.9 698.0L220.3 695.8L214.8 696.7L209.2 695.8L203.7 696.4L198.1 698.3L192.6 698.3L187.0 698.1L181.4 701.2L175.9 701.9L170.3 702.2L164.8 702.2L159.2 701.6L153.7 695.4L148.1 692.3L142.6 695.0L137.0 700.9L131.4 694.6L125.9 692.0L120.3 690.8L114.8 695.8L109.2 695.8L103.7 696.6L98.1 697.9L92.6 700.4L87.0 701.8L81.4 702.2L75.9 700.5L70.3 696.5L64.8 699.6L59.2 702.2L53.7 700.4L48.1 702.2L42.6 700.8L37.0 699.0L36.1 693.5L38.4 688.0L40.2 682.5L40.1 676.9L37.8 671.4L37.3 665.9L34.9 660.4L35.8 654.9L39.4 649.4L38.0 643.8L39.7 638.3L37.2 632.8L35.2 627.3L35.2 621.8L39.2 616.2L37.0 610.7L35.5 605.2L37.5 599.7L39.7 594.2L37.6 588.7L38.2 583.1L37.4 577.6L37.1 572.1L38.9 566.6L36.6 561.1L35.8 555.6L35.1 550.0L34.9 544.5L35.6 539.0L37.0 533.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg><svg class="piece" viewBox="303 168 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut3)"><use href="#plan"/></g><path d="M337.0 202.5L342.6 203.1L348.1 202.1L353.7 200.6L359.3 200.3L364.8 204.2L370.4 200.3L376.0 200.4L381.5 199.9L387.1 199.3L392.7 200.3L398.2 199.5L403.8 203.5L409.3 203.1L414.9 204.1L420.5 201.2L426.0 201.6L431.6 202.7L437.2 204.8L442.7 202.2L448.3 202.1L453.9 204.5L459.4 205.7L465.0 202.5L467.7 203.2L468.0 205.5L469.3 206.1L468.1 208.3L467.0 210.8L464.7 213.4L465.0 217.0L464.3 220.4L466.5 223.8L466.4 227.2L470.4 228.8L474.1 230.7L479.7 231.1L487.1 230.7L494.3 228.9L499.3 227.7L503.1 227.6L504.3 224.9L504.2 222.6L507.6 220.7L505.7 217.7L508.3 213.8L507.1 210.8L504.9 208.4L506.9 205.8L508.0 204.9L506.7 203.4L508.7 200.5L514.6 202.3L520.1 204.6L525.7 204.3L531.3 205.3L536.8 203.5L542.4 203.8L548.0 201.7L553.5 201.5L559.1 201.2L564.7 201.0L570.2 201.0L575.8 203.7L581.3 201.0L586.9 199.8L592.5 199.4L598.0 203.8L603.6 203.4L609.2 200.1L614.7 203.3L620.3 205.4L625.9 205.7L631.4 203.0L637.0 202.5L636.8 208.0L635.6 213.5L638.1 219.1L639.2 224.6L635.5 230.1L638.1 235.6L637.7 241.1L637.6 246.6L635.6 252.2L633.9 257.7L626.7 263.2L625.9 268.7L628.2 274.2L637.2 279.7L630.3 285.2L630.3 290.8L631.8 296.3L637.1 301.8L639.5 307.3L639.1 312.8L636.0 318.4L636.5 323.9L635.6 329.4L639.1 334.9L639.9 340.4L640.1 345.9L638.8 351.5L640.2 357.0L636.4 362.5L637.0 368.0L631.4 368.5L625.9 368.6L620.3 367.5L614.7 365.5L609.2 367.0L603.6 369.2L598.0 366.2L592.5 367.3L586.9 367.5L581.3 370.9L575.8 371.2L570.2 368.3L564.7 365.0L559.1 365.4L553.5 367.9L548.0 365.7L542.4 368.8L536.8 367.8L531.3 367.5L525.7 368.3L520.1 366.7L514.6 367.6L508.8 369.5L507.7 365.8L507.1 365.8L507.1 364.7L507.5 362.8L507.1 359.8L508.4 356.7L507.2 353.0L507.3 349.8L507.1 346.8L504.4 345.5L504.5 340.0L500.3 338.2L494.5 338.0L487.0 338.6L479.6 338.7L473.8 339.1L469.1 340.4L468.7 344.3L466.8 346.7L463.8 350.2L466.5 353.1L467.7 356.2L471.4 358.6L471.6 361.8L468.5 364.2L467.5 364.4L467.7 367.2L465.0 366.1L459.4 365.9L453.9 367.3L448.3 368.4L442.7 368.2L437.2 367.0L431.6 369.7L426.0 371.2L420.5 370.1L414.9 367.6L409.3 368.6L403.8 371.0L398.2 370.4L392.7 368.6L387.1 366.3L381.5 365.2L376.0 366.0L370.4 370.1L364.8 369.8L359.3 370.2L353.7 367.1L348.1 368.6L342.6 369.5L337.0 368.0L336.5 362.5L337.0 357.0L338.9 351.4L335.9 345.9L340.2 340.4L339.2 334.9L337.3 329.3L336.2 323.8L339.0 318.3L340.1 312.8L337.1 307.2L337.8 303.5L335.7 301.5L333.6 303.9L330.5 300.7L328.5 304.5L324.5 301.7L321.8 303.7L318.7 307.0L315.0 307.2L310.9 306.5L309.5 302.5L308.9 298.2L309.6 292.6L305.1 285.1L306.3 277.5L308.4 272.2L309.8 267.8L312.8 265.9L315.7 263.9L319.0 263.4L322.0 265.2L326.0 263.2L328.8 264.9L330.9 269.0L333.0 265.9L336.3 268.2L333.4 265.4L333.8 263.2L335.1 257.7L335.7 252.2L334.5 246.7L338.1 241.2L337.2 235.6L339.5 230.1L337.8 224.6L337.8 219.1L337.4 213.5L338.0 208.0L337.0 202.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+      <button type="button" class="down show to-end" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next break" hidden>
+    <div class="card cinema">
+      <h2>Музыкальная пауза</h2>
+      <video class="clip" src="video.mp4?v=3" loop playsinline preload="auto"></video>
+      <p class="cap"><span style="white-space:nowrap">Смотри, какой танец для тебя разучила, красавчик.</span><br>Покормишь паштетиком? 😉</p>
+      <button type="button" class="down show to-tennis" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next" hidden>
+    <div class="card wide">
+      <h2>Задание 3</h2>
+      <p class="cap">А я не могла не заметить, что ты немножко увлекаешься теннисом 🤭</p>
+      <p>Тогда угадай, про кого это. Соедини каждую карточку с фото.</p>
+      <div class="game tennis">
+        <p class="tennis-hud"></p>
+        <div class="players"></div>
+        <p class="tennis-say" aria-live="polite">Тяни карточку на фото или фото на карточку. Можно и просто нажать на одно, потом на другое.</p>
+        <div class="tips"></div>
+      </div>
+            <button type="button" class="down tennis-down" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next reward" hidden>
+    <div class="card">
+      <h2>Гейм, сет, матч!</h2>
+      <p>Всех узнал, я под впечатлением. Забирай ещё два пазла 🤗</p>
+      <div class="pieces"><svg class="piece" viewBox="3 334 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut4)"><use href="#plan"/></g><path d="M37.0 368.0L42.6 367.3L48.1 365.0L53.7 368.7L59.3 370.5L64.8 367.5L70.4 370.2L76.0 366.2L81.5 365.8L87.1 364.8L92.7 364.8L98.2 364.8L103.8 367.6L109.3 366.5L114.9 365.2L120.5 364.8L126.0 365.0L131.6 368.7L137.2 369.1L142.7 366.0L148.3 368.1L153.9 368.3L159.4 367.8L165.0 368.1L167.5 369.4L167.6 371.6L168.3 371.9L167.7 373.8L168.0 376.6L166.6 379.5L167.0 383.0L167.1 386.3L167.0 389.2L166.8 392.5L170.8 394.0L173.0 398.4L179.2 398.8L186.8 400.9L194.6 400.4L200.7 399.5L205.0 397.1L206.9 392.8L207.2 389.3L208.1 386.2L209.0 382.7L209.3 379.0L204.8 376.9L201.6 374.7L201.2 371.9L201.7 368.9L204.2 366.0L208.5 364.8L214.6 364.8L220.1 364.8L225.7 367.4L231.3 368.4L236.8 371.2L242.4 371.2L248.0 371.2L253.5 371.2L259.1 366.7L264.7 365.6L270.2 369.4L275.8 368.6L281.3 366.5L286.9 368.8L292.5 367.9L298.0 368.2L303.6 367.0L309.2 365.8L314.7 364.8L320.3 366.9L325.9 370.3L331.4 369.8L337.0 368.0L335.9 373.5L333.8 379.0L337.8 384.6L337.7 390.1L338.6 395.6L335.6 401.1L336.9 406.7L334.3 412.2L333.8 417.7L335.8 423.2L334.6 428.8L335.0 431.8L339.5 432.2L341.0 431.5L342.6 429.9L345.8 432.8L348.7 431.1L351.6 429.3L355.3 430.9L358.0 433.8L361.3 431.2L362.8 434.7L366.4 437.2L365.4 443.5L364.8 450.9L363.6 458.1L363.2 463.3L364.6 468.0L360.0 468.7L358.9 472.4L355.2 471.5L352.4 468.0L348.8 470.0L345.7 469.2L343.2 467.4L340.7 466.6L338.7 468.9L338.0 470.5L334.9 472.4L334.4 478.3L337.7 483.8L336.2 489.3L334.3 494.8L334.9 500.4L333.8 505.9L336.7 511.4L338.2 516.9L335.3 522.5L337.4 528.0L337.0 533.5L331.4 534.7L325.9 536.7L320.3 536.1L314.7 534.3L309.2 534.2L303.6 534.4L298.0 530.3L292.5 531.9L286.9 531.8L281.3 532.1L275.8 531.0L270.2 534.4L264.7 536.0L259.1 536.3L253.5 534.6L248.0 531.6L242.4 533.7L236.8 532.5L231.3 536.2L225.7 533.7L220.1 533.5L214.6 536.3L208.7 535.2L204.6 535.0L203.3 532.2L206.2 530.2L204.4 527.5L203.5 524.2L203.1 520.9L203.8 518.1L206.3 515.4L209.1 511.5L206.5 509.0L202.4 509.7L199.9 505.6L194.5 503.6L187.0 502.9L179.6 504.3L172.6 502.3L168.0 504.8L165.2 508.3L163.6 512.0L163.4 515.7L163.9 519.3L166.2 522.2L166.7 525.2L168.5 527.6L170.1 530.1L170.4 533.3L167.6 532.6L165.0 536.7L159.4 536.7L153.9 534.0L148.3 535.8L142.7 534.2L137.2 530.3L131.6 532.4L126.0 533.8L120.5 535.7L114.9 535.1L109.3 535.0L103.8 534.3L98.2 534.9L92.7 533.4L87.1 533.0L81.5 535.7L76.0 534.5L70.4 532.8L64.8 533.9L59.3 534.6L53.7 536.7L48.1 534.8L42.6 535.1L37.0 533.5L37.0 528.0L35.5 522.5L37.9 517.0L34.9 511.4L34.4 505.9L36.4 500.4L37.4 494.9L40.2 489.4L43.4 483.9L46.1 478.3L39.4 472.8L42.5 467.3L44.6 461.8L44.7 456.3L40.0 450.8L35.8 445.2L40.2 439.7L39.3 434.2L37.2 428.7L35.0 423.2L35.1 417.6L33.8 412.1L34.9 406.6L38.6 401.1L35.1 395.6L37.2 390.1L38.7 384.6L40.2 379.0L38.8 373.5L37.0 368.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg><svg class="piece" viewBox="303 3 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut1)"><use href="#plan"/></g><path d="M337.0 37.0L342.6 35.6L348.1 33.9L353.7 34.4L359.2 35.7L364.8 38.3L370.3 37.7L375.9 34.4L381.4 37.6L387.0 36.9L392.6 37.1L398.1 35.3L403.7 35.6L409.2 35.5L414.8 37.9L420.3 35.0L425.9 36.2L431.4 34.5L437.0 36.9L442.6 34.0L448.1 33.9L453.7 34.3L459.2 36.4L464.8 33.8L470.3 35.0L475.9 34.0L481.4 34.0L487.0 35.2L492.6 38.9L498.1 37.9L503.7 40.2L509.2 36.6L514.8 45.7L520.3 46.6L525.9 44.3L531.4 43.6L537.0 44.8L542.6 43.0L548.1 41.5L553.7 37.5L559.2 42.0L564.8 41.6L570.3 37.3L575.9 33.8L581.4 36.0L587.0 39.5L592.6 40.2L598.1 38.8L603.7 34.9L609.2 34.7L614.8 37.6L620.3 39.4L625.9 39.2L631.4 36.7L637.0 37.0L635.3 42.5L634.6 48.0L638.3 53.5L640.2 59.1L637.2 64.6L638.0 70.1L637.7 75.6L639.7 81.1L640.2 86.7L638.8 92.2L638.4 97.7L639.8 103.2L640.2 108.7L639.1 114.2L640.2 119.8L640.2 125.3L638.9 130.8L640.2 136.3L637.3 141.8L635.4 147.3L634.8 152.8L633.8 158.4L637.4 163.9L637.7 169.4L637.9 174.9L640.2 180.4L636.5 186.0L639.6 191.5L636.1 197.0L637.0 202.5L631.4 203.0L625.9 205.7L620.3 205.4L614.7 203.3L609.2 200.1L603.6 203.4L598.0 203.8L592.5 199.4L586.9 199.8L581.3 201.0L575.8 203.7L570.2 201.0L564.7 201.0L559.1 201.2L553.5 201.5L548.0 201.7L542.4 203.8L536.8 203.5L531.3 205.3L525.7 204.3L520.1 204.6L514.6 202.3L508.7 200.5L506.7 203.4L508.0 204.9L506.9 205.8L504.9 208.4L507.1 210.8L508.3 213.8L505.7 217.7L507.6 220.7L504.2 222.6L504.3 224.9L503.1 227.6L499.3 227.7L494.3 228.9L487.1 230.7L479.7 231.1L474.1 230.7L470.4 228.8L466.4 227.2L466.5 223.8L464.3 220.4L465.0 217.0L464.7 213.4L467.0 210.8L468.1 208.3L469.3 206.1L468.0 205.5L467.7 203.2L465.0 202.5L459.4 205.7L453.9 204.5L448.3 202.1L442.7 202.2L437.2 204.8L431.6 202.7L426.0 201.6L420.5 201.2L414.9 204.1L409.3 203.1L403.8 203.5L398.2 199.5L392.7 200.3L387.1 199.3L381.5 199.9L376.0 200.4L370.4 200.3L364.8 204.2L359.3 200.3L353.7 200.6L348.1 202.1L342.6 203.1L337.0 202.5L338.2 197.0L336.0 191.5L335.6 185.9L337.9 180.4L334.4 174.9L334.9 169.4L335.3 163.8L339.5 158.3L337.0 152.8L333.8 147.3L333.8 141.2L335.0 137.0L338.2 135.7L340.6 136.2L342.2 140.5L344.9 141.2L348.2 141.6L351.7 142.0L355.4 143.4L359.1 141.9L362.5 140.3L364.9 137.2L366.5 133.0L368.3 127.3L364.4 119.9L367.5 112.1L368.2 105.3L365.7 100.7L362.3 97.7L358.4 97.7L355.2 99.7L351.6 98.0L348.5 99.6L345.6 100.8L343.1 103.2L341.1 100.0L338.0 102.5L338.4 100.3L336.5 97.8L333.9 92.2L335.1 86.7L336.4 81.2L338.0 75.7L338.3 70.1L335.3 64.6L338.4 59.1L334.8 53.6L335.3 48.0L336.3 42.5L337.0 37.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+      <button type="button" class="down show to-final" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next break" hidden>
+    <div class="card cinema">
+      <h2>Ты как там, не устал?</h2>
+      <video class="clip" src="video6.mp4" loop playsinline preload="metadata"></video>
+      <p class="cap"><span class="row">Да ладно, я знаю, что это для тебя изи-катка.</span><span class="row">Тогда я пока поем салатик, а ты продолжай дальше.</span><span class="row">Осталось совсем чуть-чуть.</span></p>
+      <button type="button" class="down show to-next" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next" hidden>
+    <div class="card wide">
+      <h2>Задание 4</h2>
+      <p class="cap">А ещё ты, говорят, бегаешь 🤭</p>
+      <p class="cap">Собери 60 мандаринов и убеги от голубей.</p>
+      <div class="game runner">
+        <p class="run-hud"></p>
+        <div class="maze-wrap idle"><canvas class="maze" width="1380" height="660" role="img" aria-label="Лабиринт для забега"></canvas><span class="on-keys">Нажми стрелку, и побежали</span><span class="on-touch">Коснись, и побежали</span></div>
+        <p class="run-say" aria-live="polite">Банка протеина возвращает жизнь.</p>
+        <div class="arrows" hidden><button type="button" data-dir="left" aria-label="Влево">◀</button><button type="button" data-dir="up" aria-label="Вверх">▲</button><button type="button" data-dir="down" aria-label="Вниз">▼</button><button type="button" data-dir="right" aria-label="Вправо">▶</button></div>
+      </div>
+      <button type="button" class="down run-down" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next reward" hidden>
+    <div class="card">
+      <h2>Финиш!</h2>
+      <p>Марафонец! Забирай ещё два пазла 😄</p>
+      <div class="pieces"><svg class="piece" viewBox="3 168 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut2)"><use href="#plan"/></g><path d="M37.0 202.5L42.6 202.4L48.1 203.2L53.7 201.4L59.3 204.7L64.8 205.7L70.4 202.1L76.0 200.9L81.5 204.0L87.1 201.9L92.7 205.0L98.2 204.0L103.8 204.6L109.3 204.9L114.9 202.0L120.5 200.9L126.0 200.0L131.6 202.3L137.2 203.6L142.7 200.8L148.3 204.0L153.9 202.8L159.4 201.0L165.0 201.3L168.1 204.4L170.3 202.1L171.3 199.4L172.5 196.2L171.8 193.0L170.9 189.8L168.2 187.2L167.8 184.1L170.0 181.5L170.9 179.6L171.9 177.6L174.1 174.4L179.4 172.3L187.1 173.6L194.4 174.0L200.5 171.7L203.8 176.0L204.2 180.2L204.2 182.4L204.2 184.5L203.8 187.1L204.3 190.2L202.5 192.9L203.8 196.3L206.5 199.2L206.9 200.3L207.8 200.3L208.8 204.0L214.6 204.5L220.1 203.9L225.7 204.0L231.3 200.9L236.8 201.9L242.4 203.4L248.0 202.3L253.5 200.8L259.1 201.0L264.7 200.5L270.2 202.6L275.8 200.3L281.3 199.3L286.9 199.5L292.5 202.1L298.0 204.0L303.6 204.3L309.2 205.7L314.7 203.4L320.3 200.0L325.9 201.0L331.4 201.9L337.0 202.5L338.0 208.0L337.4 213.5L337.8 219.1L337.8 224.6L339.5 230.1L337.2 235.6L338.1 241.2L334.5 246.7L335.7 252.2L335.1 257.7L333.8 263.2L333.4 265.4L336.3 268.2L333.0 265.9L330.9 269.0L328.8 264.9L326.0 263.2L322.0 265.2L319.0 263.4L315.7 263.9L312.8 265.9L309.8 267.8L308.4 272.2L306.3 277.5L305.1 285.1L309.6 292.6L308.9 298.2L309.5 302.5L310.9 306.5L315.0 307.2L318.7 307.0L321.8 303.7L324.5 301.7L328.5 304.5L330.5 300.7L333.6 303.9L335.7 301.5L337.8 303.5L337.1 307.2L340.1 312.8L339.0 318.3L336.2 323.8L337.3 329.3L339.2 334.9L340.2 340.4L335.9 345.9L338.9 351.4L337.0 357.0L336.5 362.5L337.0 368.0L331.4 369.8L325.9 370.3L320.3 366.9L314.7 364.8L309.2 365.8L303.6 367.0L298.0 368.2L292.5 367.9L286.9 368.8L281.3 366.5L275.8 368.6L270.2 369.4L264.7 365.6L259.1 366.7L253.5 371.2L248.0 371.2L242.4 371.2L236.8 371.2L231.3 368.4L225.7 367.4L220.1 364.8L214.6 364.8L208.5 364.8L204.2 366.0L201.7 368.9L201.2 371.9L201.6 374.7L204.8 376.9L209.3 379.0L209.0 382.7L208.1 386.2L207.2 389.3L206.9 392.8L205.0 397.1L200.7 399.5L194.6 400.4L186.8 400.9L179.2 398.8L173.0 398.4L170.8 394.0L166.8 392.5L167.0 389.2L167.1 386.3L167.0 383.0L166.6 379.5L168.0 376.6L167.7 373.8L168.3 371.9L167.6 371.6L167.5 369.4L165.0 368.1L159.4 367.8L153.9 368.3L148.3 368.1L142.7 366.0L137.2 369.1L131.6 368.7L126.0 365.0L120.5 364.8L114.9 365.2L109.3 366.5L103.8 367.6L98.2 364.8L92.7 364.8L87.1 364.8L81.5 365.8L76.0 366.2L70.4 370.2L64.8 367.5L59.3 370.5L53.7 368.7L48.1 365.0L42.6 367.3L37.0 368.0L36.0 362.5L38.1 357.0L39.7 351.5L38.0 345.9L40.2 340.4L40.2 334.9L39.0 329.4L35.6 323.9L37.1 318.4L37.5 312.8L37.7 307.3L35.2 301.8L36.3 296.3L33.8 290.8L33.8 285.2L35.9 279.7L36.1 274.2L36.8 268.7L35.6 263.2L34.9 257.7L34.1 252.2L35.9 246.6L34.8 241.1L34.7 235.6L33.8 230.1L33.8 224.6L35.1 219.1L38.1 213.5L35.3 208.0L37.0 202.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg><svg class="piece" viewBox="303 500 368 234" role="img" aria-label="Кусочек карты квартиры"><g clip-path="url(#cut7)"><use href="#plan"/></g><path d="M337.0 533.5L342.6 534.7L348.1 533.9L353.7 536.3L359.3 532.0L364.8 534.6L370.4 534.3L376.0 534.7L381.5 536.7L387.1 533.5L392.7 532.9L398.2 535.1L403.8 535.9L409.3 535.0L414.9 536.1L420.5 536.1L426.0 536.7L431.6 536.2L437.2 534.1L442.7 532.5L448.3 530.3L453.9 530.3L459.4 530.3L465.0 534.8L468.0 532.4L469.3 535.0L472.0 536.5L467.7 539.3L467.6 542.0L469.2 545.7L465.7 548.2L463.6 551.3L463.6 555.0L468.0 557.5L470.7 559.5L473.7 562.4L479.7 562.1L487.0 563.4L494.6 564.3L500.5 564.1L505.2 562.8L508.4 559.8L507.5 554.9L509.3 551.8L507.6 548.4L504.5 545.7L502.3 543.1L503.7 539.7L502.9 537.2L501.7 534.4L505.1 532.5L508.8 532.0L514.6 531.5L520.1 532.8L525.7 533.4L531.3 533.6L536.8 536.7L542.4 536.7L548.0 534.0L553.5 536.1L559.1 533.8L564.7 536.4L570.2 532.3L575.8 531.7L581.3 535.3L586.9 535.5L592.5 535.9L598.0 532.9L603.6 530.8L609.2 534.9L614.7 531.5L620.3 530.3L625.9 531.3L631.4 534.0L637.0 533.5L635.5 539.0L633.8 544.5L633.8 550.0L633.8 555.6L633.8 561.1L634.1 566.6L633.8 572.1L638.3 577.6L634.6 583.1L638.8 588.7L638.5 594.2L637.4 599.7L637.1 605.2L638.1 610.7L637.6 616.2L638.5 621.8L636.8 627.3L639.9 632.8L639.6 638.3L637.5 643.8L637.5 649.4L640.2 654.9L639.0 660.4L635.4 665.9L636.0 671.4L635.0 676.9L636.6 682.5L633.8 688.0L635.9 693.5L637.0 699.0L631.4 697.2L625.9 695.8L620.3 697.8L614.8 700.9L609.2 697.1L603.7 697.5L598.1 701.8L592.6 699.3L587.0 696.1L581.4 696.0L575.9 697.4L570.3 700.9L564.8 702.0L559.2 700.5L553.7 696.8L548.1 695.8L542.6 696.5L537.0 696.7L531.4 699.0L525.9 696.3L520.3 699.8L514.8 695.8L509.2 697.6L503.7 700.2L498.1 696.9L492.6 696.0L487.0 697.1L481.4 699.8L475.9 696.6L470.3 700.0L464.8 701.8L459.2 702.0L453.7 700.1L448.1 695.8L442.6 695.8L437.0 695.8L431.4 698.1L425.9 700.2L420.3 697.0L414.8 698.4L409.2 697.3L403.7 698.5L398.1 702.2L392.6 700.2L387.0 701.3L381.4 697.5L375.9 700.4L370.3 701.0L364.8 700.3L359.2 700.1L353.7 695.9L348.1 698.2L342.6 700.4L337.0 699.0L335.6 693.5L334.3 688.0L336.7 682.4L338.7 676.9L340.2 671.4L340.2 665.9L338.5 660.3L336.2 654.8L340.2 649.3L337.4 643.8L335.9 638.4L334.1 637.6L335.0 635.4L333.4 633.0L331.8 637.0L329.1 637.4L325.7 637.4L322.3 638.9L318.7 637.8L314.5 639.4L310.7 637.6L309.1 633.7L310.6 628.8L308.8 623.7L310.1 616.4L309.9 609.3L310.0 603.9L310.2 599.2L313.2 597.9L315.8 596.6L318.7 596.7L322.6 593.6L325.3 596.6L328.3 597.7L331.2 597.3L333.9 600.7L334.9 598.0L336.2 596.9L338.1 594.2L340.2 588.7L338.8 583.2L337.0 577.7L338.2 572.2L338.6 566.6L337.3 561.1L336.2 555.6L339.5 550.1L336.9 544.5L335.4 539.0L337.0 533.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+      <button type="button" class="down show to-last" aria-label="Листать вниз">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="next final" hidden>
+    <div class="card wide mapcard">
+      <h2>Мистер Жопс, вы в финале</h2>
+      <p>Осталось только забрать свой приз.</p>
+      <p>Я разгрызла карту, которую мне оставила Лизонька, поэтому собери её, пожалуйста.</p>
+      <div class="flip">
+        <div class="flip-in">
+          <svg class="board-map" viewBox="-430 27 1534 682" role="group" aria-label="Собери карту из восьми пазлов. Нажатие поворачивает кусочек"><rect x="37" y="37" width="600" height="662" rx="6" fill="rgba(246,213,142,.04)" stroke="#f6d58e" stroke-width="3" stroke-dasharray="12 9"/><g class="pz"><g clip-path="url(#cut0)"><use href="#plan"/></g><path d="M37.0 37.0L42.6 36.9L48.1 37.9L53.7 38.6L59.2 35.6L64.8 33.8L70.3 34.4L75.9 34.1L81.4 37.4L87.0 38.4L92.6 38.4L98.1 38.2L103.7 38.7L109.2 35.7L114.8 35.9L120.3 34.2L125.9 38.1L131.4 34.8L137.0 37.8L142.6 34.7L148.1 36.9L153.7 35.9L159.2 35.8L164.8 38.5L170.3 34.8L175.9 33.8L181.4 37.9L187.0 37.6L192.6 34.7L198.1 38.8L203.7 40.2L209.2 36.3L214.8 36.1L220.3 34.2L225.9 34.2L231.4 36.3L237.0 34.4L242.6 36.9L248.1 34.0L253.7 33.8L259.2 37.3L264.8 36.5L270.3 36.2L275.9 37.2L281.4 36.9L287.0 36.2L292.6 33.8L298.1 36.7L303.7 39.8L309.2 40.2L314.8 39.8L320.3 37.6L325.9 36.5L331.4 37.5L337.0 37.0L336.3 42.5L335.3 48.0L334.8 53.6L338.4 59.1L335.3 64.6L338.3 70.1L338.0 75.7L336.4 81.2L335.1 86.7L333.9 92.2L336.5 97.8L338.4 100.3L338.0 102.5L341.1 100.0L343.1 103.2L345.6 100.8L348.5 99.6L351.6 98.0L355.2 99.7L358.4 97.7L362.3 97.7L365.7 100.7L368.2 105.3L367.5 112.1L364.4 119.9L368.3 127.3L366.5 133.0L364.9 137.2L362.5 140.3L359.1 141.9L355.4 143.4L351.7 142.0L348.2 141.6L344.9 141.2L342.2 140.5L340.6 136.2L338.2 135.7L335.0 137.0L333.8 141.2L333.8 147.3L337.0 152.8L339.5 158.3L335.3 163.8L334.9 169.4L334.4 174.9L337.9 180.4L335.6 185.9L336.0 191.5L338.2 197.0L337.0 202.5L331.4 201.9L325.9 201.0L320.3 200.0L314.7 203.4L309.2 205.7L303.6 204.3L298.0 204.0L292.5 202.1L286.9 199.5L281.3 199.3L275.8 200.3L270.2 202.6L264.7 200.5L259.1 201.0L253.5 200.8L248.0 202.3L242.4 203.4L236.8 201.9L231.3 200.9L225.7 204.0L220.1 203.9L214.6 204.5L208.8 204.0L207.8 200.3L206.9 200.3L206.5 199.2L203.8 196.3L202.5 192.9L204.3 190.2L203.8 187.1L204.2 184.5L204.2 182.4L204.2 180.2L203.8 176.0L200.5 171.7L194.4 174.0L187.1 173.6L179.4 172.3L174.1 174.4L171.9 177.6L170.9 179.6L170.0 181.5L167.8 184.1L168.2 187.2L170.9 189.8L171.8 193.0L172.5 196.2L171.3 199.4L170.3 202.1L168.1 204.4L165.0 201.3L159.4 201.0L153.9 202.8L148.3 204.0L142.7 200.8L137.2 203.6L131.6 202.3L126.0 200.0L120.5 200.9L114.9 202.0L109.3 204.9L103.8 204.6L98.2 204.0L92.7 205.0L87.1 201.9L81.5 204.0L76.0 200.9L70.4 202.1L64.8 205.7L59.3 204.7L53.7 201.4L48.1 203.2L42.6 202.4L37.0 202.5L35.2 197.0L33.8 191.5L35.3 186.0L36.0 180.4L40.2 174.9L40.2 169.4L40.2 163.9L39.8 158.4L36.2 152.8L35.4 147.3L37.1 141.8L34.4 136.3L36.8 130.8L38.9 125.3L37.8 119.8L33.8 114.2L33.8 108.7L33.8 103.2L35.8 97.7L33.8 92.2L35.7 86.7L33.9 81.1L35.8 75.6L37.6 70.1L39.2 64.6L37.2 59.1L39.1 53.5L36.4 48.0L37.8 42.5L37.0 37.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(187 120)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut1)"><use href="#plan"/></g><path d="M337.0 37.0L342.6 35.6L348.1 33.9L353.7 34.4L359.2 35.7L364.8 38.3L370.3 37.7L375.9 34.4L381.4 37.6L387.0 36.9L392.6 37.1L398.1 35.3L403.7 35.6L409.2 35.5L414.8 37.9L420.3 35.0L425.9 36.2L431.4 34.5L437.0 36.9L442.6 34.0L448.1 33.9L453.7 34.3L459.2 36.4L464.8 33.8L470.3 35.0L475.9 34.0L481.4 34.0L487.0 35.2L492.6 38.9L498.1 37.9L503.7 40.2L509.2 36.6L514.8 45.7L520.3 46.6L525.9 44.3L531.4 43.6L537.0 44.8L542.6 43.0L548.1 41.5L553.7 37.5L559.2 42.0L564.8 41.6L570.3 37.3L575.9 33.8L581.4 36.0L587.0 39.5L592.6 40.2L598.1 38.8L603.7 34.9L609.2 34.7L614.8 37.6L620.3 39.4L625.9 39.2L631.4 36.7L637.0 37.0L635.3 42.5L634.6 48.0L638.3 53.5L640.2 59.1L637.2 64.6L638.0 70.1L637.7 75.6L639.7 81.1L640.2 86.7L638.8 92.2L638.4 97.7L639.8 103.2L640.2 108.7L639.1 114.2L640.2 119.8L640.2 125.3L638.9 130.8L640.2 136.3L637.3 141.8L635.4 147.3L634.8 152.8L633.8 158.4L637.4 163.9L637.7 169.4L637.9 174.9L640.2 180.4L636.5 186.0L639.6 191.5L636.1 197.0L637.0 202.5L631.4 203.0L625.9 205.7L620.3 205.4L614.7 203.3L609.2 200.1L603.6 203.4L598.0 203.8L592.5 199.4L586.9 199.8L581.3 201.0L575.8 203.7L570.2 201.0L564.7 201.0L559.1 201.2L553.5 201.5L548.0 201.7L542.4 203.8L536.8 203.5L531.3 205.3L525.7 204.3L520.1 204.6L514.6 202.3L508.7 200.5L506.7 203.4L508.0 204.9L506.9 205.8L504.9 208.4L507.1 210.8L508.3 213.8L505.7 217.7L507.6 220.7L504.2 222.6L504.3 224.9L503.1 227.6L499.3 227.7L494.3 228.9L487.1 230.7L479.7 231.1L474.1 230.7L470.4 228.8L466.4 227.2L466.5 223.8L464.3 220.4L465.0 217.0L464.7 213.4L467.0 210.8L468.1 208.3L469.3 206.1L468.0 205.5L467.7 203.2L465.0 202.5L459.4 205.7L453.9 204.5L448.3 202.1L442.7 202.2L437.2 204.8L431.6 202.7L426.0 201.6L420.5 201.2L414.9 204.1L409.3 203.1L403.8 203.5L398.2 199.5L392.7 200.3L387.1 199.3L381.5 199.9L376.0 200.4L370.4 200.3L364.8 204.2L359.3 200.3L353.7 200.6L348.1 202.1L342.6 203.1L337.0 202.5L338.2 197.0L336.0 191.5L335.6 185.9L337.9 180.4L334.4 174.9L334.9 169.4L335.3 163.8L339.5 158.3L337.0 152.8L333.8 147.3L333.8 141.2L335.0 137.0L338.2 135.7L340.6 136.2L342.2 140.5L344.9 141.2L348.2 141.6L351.7 142.0L355.4 143.4L359.1 141.9L362.5 140.3L364.9 137.2L366.5 133.0L368.3 127.3L364.4 119.9L367.5 112.1L368.2 105.3L365.7 100.7L362.3 97.7L358.4 97.7L355.2 99.7L351.6 98.0L348.5 99.6L345.6 100.8L343.1 103.2L341.1 100.0L338.0 102.5L338.4 100.3L336.5 97.8L333.9 92.2L335.1 86.7L336.4 81.2L338.0 75.7L338.3 70.1L335.3 64.6L338.4 59.1L334.8 53.6L335.3 48.0L336.3 42.5L337.0 37.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(487 120)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut2)"><use href="#plan"/></g><path d="M37.0 202.5L42.6 202.4L48.1 203.2L53.7 201.4L59.3 204.7L64.8 205.7L70.4 202.1L76.0 200.9L81.5 204.0L87.1 201.9L92.7 205.0L98.2 204.0L103.8 204.6L109.3 204.9L114.9 202.0L120.5 200.9L126.0 200.0L131.6 202.3L137.2 203.6L142.7 200.8L148.3 204.0L153.9 202.8L159.4 201.0L165.0 201.3L168.1 204.4L170.3 202.1L171.3 199.4L172.5 196.2L171.8 193.0L170.9 189.8L168.2 187.2L167.8 184.1L170.0 181.5L170.9 179.6L171.9 177.6L174.1 174.4L179.4 172.3L187.1 173.6L194.4 174.0L200.5 171.7L203.8 176.0L204.2 180.2L204.2 182.4L204.2 184.5L203.8 187.1L204.3 190.2L202.5 192.9L203.8 196.3L206.5 199.2L206.9 200.3L207.8 200.3L208.8 204.0L214.6 204.5L220.1 203.9L225.7 204.0L231.3 200.9L236.8 201.9L242.4 203.4L248.0 202.3L253.5 200.8L259.1 201.0L264.7 200.5L270.2 202.6L275.8 200.3L281.3 199.3L286.9 199.5L292.5 202.1L298.0 204.0L303.6 204.3L309.2 205.7L314.7 203.4L320.3 200.0L325.9 201.0L331.4 201.9L337.0 202.5L338.0 208.0L337.4 213.5L337.8 219.1L337.8 224.6L339.5 230.1L337.2 235.6L338.1 241.2L334.5 246.7L335.7 252.2L335.1 257.7L333.8 263.2L333.4 265.4L336.3 268.2L333.0 265.9L330.9 269.0L328.8 264.9L326.0 263.2L322.0 265.2L319.0 263.4L315.7 263.9L312.8 265.9L309.8 267.8L308.4 272.2L306.3 277.5L305.1 285.1L309.6 292.6L308.9 298.2L309.5 302.5L310.9 306.5L315.0 307.2L318.7 307.0L321.8 303.7L324.5 301.7L328.5 304.5L330.5 300.7L333.6 303.9L335.7 301.5L337.8 303.5L337.1 307.2L340.1 312.8L339.0 318.3L336.2 323.8L337.3 329.3L339.2 334.9L340.2 340.4L335.9 345.9L338.9 351.4L337.0 357.0L336.5 362.5L337.0 368.0L331.4 369.8L325.9 370.3L320.3 366.9L314.7 364.8L309.2 365.8L303.6 367.0L298.0 368.2L292.5 367.9L286.9 368.8L281.3 366.5L275.8 368.6L270.2 369.4L264.7 365.6L259.1 366.7L253.5 371.2L248.0 371.2L242.4 371.2L236.8 371.2L231.3 368.4L225.7 367.4L220.1 364.8L214.6 364.8L208.5 364.8L204.2 366.0L201.7 368.9L201.2 371.9L201.6 374.7L204.8 376.9L209.3 379.0L209.0 382.7L208.1 386.2L207.2 389.3L206.9 392.8L205.0 397.1L200.7 399.5L194.6 400.4L186.8 400.9L179.2 398.8L173.0 398.4L170.8 394.0L166.8 392.5L167.0 389.2L167.1 386.3L167.0 383.0L166.6 379.5L168.0 376.6L167.7 373.8L168.3 371.9L167.6 371.6L167.5 369.4L165.0 368.1L159.4 367.8L153.9 368.3L148.3 368.1L142.7 366.0L137.2 369.1L131.6 368.7L126.0 365.0L120.5 364.8L114.9 365.2L109.3 366.5L103.8 367.6L98.2 364.8L92.7 364.8L87.1 364.8L81.5 365.8L76.0 366.2L70.4 370.2L64.8 367.5L59.3 370.5L53.7 368.7L48.1 365.0L42.6 367.3L37.0 368.0L36.0 362.5L38.1 357.0L39.7 351.5L38.0 345.9L40.2 340.4L40.2 334.9L39.0 329.4L35.6 323.9L37.1 318.4L37.5 312.8L37.7 307.3L35.2 301.8L36.3 296.3L33.8 290.8L33.8 285.2L35.9 279.7L36.1 274.2L36.8 268.7L35.6 263.2L34.9 257.7L34.1 252.2L35.9 246.6L34.8 241.1L34.7 235.6L33.8 230.1L33.8 224.6L35.1 219.1L38.1 213.5L35.3 208.0L37.0 202.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(187 285)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut3)"><use href="#plan"/></g><path d="M337.0 202.5L342.6 203.1L348.1 202.1L353.7 200.6L359.3 200.3L364.8 204.2L370.4 200.3L376.0 200.4L381.5 199.9L387.1 199.3L392.7 200.3L398.2 199.5L403.8 203.5L409.3 203.1L414.9 204.1L420.5 201.2L426.0 201.6L431.6 202.7L437.2 204.8L442.7 202.2L448.3 202.1L453.9 204.5L459.4 205.7L465.0 202.5L467.7 203.2L468.0 205.5L469.3 206.1L468.1 208.3L467.0 210.8L464.7 213.4L465.0 217.0L464.3 220.4L466.5 223.8L466.4 227.2L470.4 228.8L474.1 230.7L479.7 231.1L487.1 230.7L494.3 228.9L499.3 227.7L503.1 227.6L504.3 224.9L504.2 222.6L507.6 220.7L505.7 217.7L508.3 213.8L507.1 210.8L504.9 208.4L506.9 205.8L508.0 204.9L506.7 203.4L508.7 200.5L514.6 202.3L520.1 204.6L525.7 204.3L531.3 205.3L536.8 203.5L542.4 203.8L548.0 201.7L553.5 201.5L559.1 201.2L564.7 201.0L570.2 201.0L575.8 203.7L581.3 201.0L586.9 199.8L592.5 199.4L598.0 203.8L603.6 203.4L609.2 200.1L614.7 203.3L620.3 205.4L625.9 205.7L631.4 203.0L637.0 202.5L636.8 208.0L635.6 213.5L638.1 219.1L639.2 224.6L635.5 230.1L638.1 235.6L637.7 241.1L637.6 246.6L635.6 252.2L633.9 257.7L626.7 263.2L625.9 268.7L628.2 274.2L637.2 279.7L630.3 285.2L630.3 290.8L631.8 296.3L637.1 301.8L639.5 307.3L639.1 312.8L636.0 318.4L636.5 323.9L635.6 329.4L639.1 334.9L639.9 340.4L640.1 345.9L638.8 351.5L640.2 357.0L636.4 362.5L637.0 368.0L631.4 368.5L625.9 368.6L620.3 367.5L614.7 365.5L609.2 367.0L603.6 369.2L598.0 366.2L592.5 367.3L586.9 367.5L581.3 370.9L575.8 371.2L570.2 368.3L564.7 365.0L559.1 365.4L553.5 367.9L548.0 365.7L542.4 368.8L536.8 367.8L531.3 367.5L525.7 368.3L520.1 366.7L514.6 367.6L508.8 369.5L507.7 365.8L507.1 365.8L507.1 364.7L507.5 362.8L507.1 359.8L508.4 356.7L507.2 353.0L507.3 349.8L507.1 346.8L504.4 345.5L504.5 340.0L500.3 338.2L494.5 338.0L487.0 338.6L479.6 338.7L473.8 339.1L469.1 340.4L468.7 344.3L466.8 346.7L463.8 350.2L466.5 353.1L467.7 356.2L471.4 358.6L471.6 361.8L468.5 364.2L467.5 364.4L467.7 367.2L465.0 366.1L459.4 365.9L453.9 367.3L448.3 368.4L442.7 368.2L437.2 367.0L431.6 369.7L426.0 371.2L420.5 370.1L414.9 367.6L409.3 368.6L403.8 371.0L398.2 370.4L392.7 368.6L387.1 366.3L381.5 365.2L376.0 366.0L370.4 370.1L364.8 369.8L359.3 370.2L353.7 367.1L348.1 368.6L342.6 369.5L337.0 368.0L336.5 362.5L337.0 357.0L338.9 351.4L335.9 345.9L340.2 340.4L339.2 334.9L337.3 329.3L336.2 323.8L339.0 318.3L340.1 312.8L337.1 307.2L337.8 303.5L335.7 301.5L333.6 303.9L330.5 300.7L328.5 304.5L324.5 301.7L321.8 303.7L318.7 307.0L315.0 307.2L310.9 306.5L309.5 302.5L308.9 298.2L309.6 292.6L305.1 285.1L306.3 277.5L308.4 272.2L309.8 267.8L312.8 265.9L315.7 263.9L319.0 263.4L322.0 265.2L326.0 263.2L328.8 264.9L330.9 269.0L333.0 265.9L336.3 268.2L333.4 265.4L333.8 263.2L335.1 257.7L335.7 252.2L334.5 246.7L338.1 241.2L337.2 235.6L339.5 230.1L337.8 224.6L337.8 219.1L337.4 213.5L338.0 208.0L337.0 202.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(487 285)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut4)"><use href="#plan"/></g><path d="M37.0 368.0L42.6 367.3L48.1 365.0L53.7 368.7L59.3 370.5L64.8 367.5L70.4 370.2L76.0 366.2L81.5 365.8L87.1 364.8L92.7 364.8L98.2 364.8L103.8 367.6L109.3 366.5L114.9 365.2L120.5 364.8L126.0 365.0L131.6 368.7L137.2 369.1L142.7 366.0L148.3 368.1L153.9 368.3L159.4 367.8L165.0 368.1L167.5 369.4L167.6 371.6L168.3 371.9L167.7 373.8L168.0 376.6L166.6 379.5L167.0 383.0L167.1 386.3L167.0 389.2L166.8 392.5L170.8 394.0L173.0 398.4L179.2 398.8L186.8 400.9L194.6 400.4L200.7 399.5L205.0 397.1L206.9 392.8L207.2 389.3L208.1 386.2L209.0 382.7L209.3 379.0L204.8 376.9L201.6 374.7L201.2 371.9L201.7 368.9L204.2 366.0L208.5 364.8L214.6 364.8L220.1 364.8L225.7 367.4L231.3 368.4L236.8 371.2L242.4 371.2L248.0 371.2L253.5 371.2L259.1 366.7L264.7 365.6L270.2 369.4L275.8 368.6L281.3 366.5L286.9 368.8L292.5 367.9L298.0 368.2L303.6 367.0L309.2 365.8L314.7 364.8L320.3 366.9L325.9 370.3L331.4 369.8L337.0 368.0L335.9 373.5L333.8 379.0L337.8 384.6L337.7 390.1L338.6 395.6L335.6 401.1L336.9 406.7L334.3 412.2L333.8 417.7L335.8 423.2L334.6 428.8L335.0 431.8L339.5 432.2L341.0 431.5L342.6 429.9L345.8 432.8L348.7 431.1L351.6 429.3L355.3 430.9L358.0 433.8L361.3 431.2L362.8 434.7L366.4 437.2L365.4 443.5L364.8 450.9L363.6 458.1L363.2 463.3L364.6 468.0L360.0 468.7L358.9 472.4L355.2 471.5L352.4 468.0L348.8 470.0L345.7 469.2L343.2 467.4L340.7 466.6L338.7 468.9L338.0 470.5L334.9 472.4L334.4 478.3L337.7 483.8L336.2 489.3L334.3 494.8L334.9 500.4L333.8 505.9L336.7 511.4L338.2 516.9L335.3 522.5L337.4 528.0L337.0 533.5L331.4 534.7L325.9 536.7L320.3 536.1L314.7 534.3L309.2 534.2L303.6 534.4L298.0 530.3L292.5 531.9L286.9 531.8L281.3 532.1L275.8 531.0L270.2 534.4L264.7 536.0L259.1 536.3L253.5 534.6L248.0 531.6L242.4 533.7L236.8 532.5L231.3 536.2L225.7 533.7L220.1 533.5L214.6 536.3L208.7 535.2L204.6 535.0L203.3 532.2L206.2 530.2L204.4 527.5L203.5 524.2L203.1 520.9L203.8 518.1L206.3 515.4L209.1 511.5L206.5 509.0L202.4 509.7L199.9 505.6L194.5 503.6L187.0 502.9L179.6 504.3L172.6 502.3L168.0 504.8L165.2 508.3L163.6 512.0L163.4 515.7L163.9 519.3L166.2 522.2L166.7 525.2L168.5 527.6L170.1 530.1L170.4 533.3L167.6 532.6L165.0 536.7L159.4 536.7L153.9 534.0L148.3 535.8L142.7 534.2L137.2 530.3L131.6 532.4L126.0 533.8L120.5 535.7L114.9 535.1L109.3 535.0L103.8 534.3L98.2 534.9L92.7 533.4L87.1 533.0L81.5 535.7L76.0 534.5L70.4 532.8L64.8 533.9L59.3 534.6L53.7 536.7L48.1 534.8L42.6 535.1L37.0 533.5L37.0 528.0L35.5 522.5L37.9 517.0L34.9 511.4L34.4 505.9L36.4 500.4L37.4 494.9L40.2 489.4L43.4 483.9L46.1 478.3L39.4 472.8L42.5 467.3L44.6 461.8L44.7 456.3L40.0 450.8L35.8 445.2L40.2 439.7L39.3 434.2L37.2 428.7L35.0 423.2L35.1 417.6L33.8 412.1L34.9 406.6L38.6 401.1L35.1 395.6L37.2 390.1L38.7 384.6L40.2 379.0L38.8 373.5L37.0 368.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(187 451)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut5)"><use href="#plan"/></g><path d="M337.0 368.0L342.6 369.5L348.1 368.6L353.7 367.1L359.3 370.2L364.8 369.8L370.4 370.1L376.0 366.0L381.5 365.2L387.1 366.3L392.7 368.6L398.2 370.4L403.8 371.0L409.3 368.6L414.9 367.6L420.5 370.1L426.0 371.2L431.6 369.7L437.2 367.0L442.7 368.2L448.3 368.4L453.9 367.3L459.4 365.9L465.0 366.1L467.7 367.2L467.5 364.4L468.5 364.2L471.6 361.8L471.4 358.6L467.7 356.2L466.5 353.1L463.8 350.2L466.8 346.7L468.7 344.3L469.1 340.4L473.8 339.1L479.6 338.7L487.0 338.6L494.5 338.0L500.3 338.2L504.5 340.0L504.4 345.5L507.1 346.8L507.3 349.8L507.2 353.0L508.4 356.7L507.1 359.8L507.5 362.8L507.1 364.7L507.1 365.8L507.7 365.8L508.8 369.5L514.6 367.6L520.1 366.7L525.7 368.3L531.3 367.5L536.8 367.8L542.4 368.8L548.0 365.7L553.5 367.9L559.1 365.4L564.7 365.0L570.2 368.3L575.8 371.2L581.3 370.9L586.9 367.5L592.5 367.3L598.0 366.2L603.6 369.2L609.2 367.0L614.7 365.5L620.3 367.5L625.9 368.6L631.4 368.5L637.0 368.0L638.2 373.5L635.8 379.0L634.3 384.6L637.4 390.1L635.7 395.6L638.2 401.1L636.9 406.6L640.1 412.1L638.2 417.6L636.1 423.2L636.4 428.7L635.9 434.2L638.8 439.7L638.3 445.2L635.9 450.8L637.2 456.3L635.5 461.8L635.6 467.3L634.2 472.8L634.0 478.3L636.6 483.9L634.7 489.4L633.8 494.9L635.7 500.4L634.9 505.9L636.4 511.4L636.2 517.0L637.7 522.5L637.3 528.0L637.0 533.5L631.4 534.0L625.9 531.3L620.3 530.3L614.7 531.5L609.2 534.9L603.6 530.8L598.0 532.9L592.5 535.9L586.9 535.5L581.3 535.3L575.8 531.7L570.2 532.3L564.7 536.4L559.1 533.8L553.5 536.1L548.0 534.0L542.4 536.7L536.8 536.7L531.3 533.6L525.7 533.4L520.1 532.8L514.6 531.5L508.8 532.0L505.1 532.5L501.7 534.4L502.9 537.2L503.7 539.7L502.3 543.1L504.5 545.7L507.6 548.4L509.3 551.8L507.5 554.9L508.4 559.8L505.2 562.8L500.5 564.1L494.6 564.3L487.0 563.4L479.7 562.1L473.7 562.4L470.7 559.5L468.0 557.5L463.6 555.0L463.6 551.3L465.7 548.2L469.2 545.7L467.6 542.0L467.7 539.3L472.0 536.5L469.3 535.0L468.0 532.4L465.0 534.8L459.4 530.3L453.9 530.3L448.3 530.3L442.7 532.5L437.2 534.1L431.6 536.2L426.0 536.7L420.5 536.1L414.9 536.1L409.3 535.0L403.8 535.9L398.2 535.1L392.7 532.9L387.1 533.5L381.5 536.7L376.0 534.7L370.4 534.3L364.8 534.6L359.3 532.0L353.7 536.3L348.1 533.9L342.6 534.7L337.0 533.5L337.4 528.0L335.3 522.5L338.2 516.9L336.7 511.4L333.8 505.9L334.9 500.4L334.3 494.8L336.2 489.3L337.7 483.8L334.4 478.3L334.9 472.4L338.0 470.5L338.7 468.9L340.7 466.6L343.2 467.4L345.7 469.2L348.8 470.0L352.4 468.0L355.2 471.5L358.9 472.4L360.0 468.7L364.6 468.0L363.2 463.3L363.6 458.1L364.8 450.9L365.4 443.5L366.4 437.2L362.8 434.7L361.3 431.2L358.0 433.8L355.3 430.9L351.6 429.3L348.7 431.1L345.8 432.8L342.6 429.9L341.0 431.5L339.5 432.2L335.0 431.8L334.6 428.8L335.8 423.2L333.8 417.7L334.3 412.2L336.9 406.7L335.6 401.1L338.6 395.6L337.7 390.1L337.8 384.6L333.8 379.0L335.9 373.5L337.0 368.0Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(487 451)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut6)"><use href="#plan"/></g><path d="M37.0 533.5L42.6 535.1L48.1 534.8L53.7 536.7L59.3 534.6L64.8 533.9L70.4 532.8L76.0 534.5L81.5 535.7L87.1 533.0L92.7 533.4L98.2 534.9L103.8 534.3L109.3 535.0L114.9 535.1L120.5 535.7L126.0 533.8L131.6 532.4L137.2 530.3L142.7 534.2L148.3 535.8L153.9 534.0L159.4 536.7L165.0 536.7L167.6 532.6L170.4 533.3L170.1 530.1L168.5 527.6L166.7 525.2L166.2 522.2L163.9 519.3L163.4 515.7L163.6 512.0L165.2 508.3L168.0 504.8L172.6 502.3L179.6 504.3L187.0 502.9L194.5 503.6L199.9 505.6L202.4 509.7L206.5 509.0L209.1 511.5L206.3 515.4L203.8 518.1L203.1 520.9L203.5 524.2L204.4 527.5L206.2 530.2L203.3 532.2L204.6 535.0L208.7 535.2L214.6 536.3L220.1 533.5L225.7 533.7L231.3 536.2L236.8 532.5L242.4 533.7L248.0 531.6L253.5 534.6L259.1 536.3L264.7 536.0L270.2 534.4L275.8 531.0L281.3 532.1L286.9 531.8L292.5 531.9L298.0 530.3L303.6 534.4L309.2 534.2L314.7 534.3L320.3 536.1L325.9 536.7L331.4 534.7L337.0 533.5L335.4 539.0L336.9 544.5L339.5 550.1L336.2 555.6L337.3 561.1L338.6 566.6L338.2 572.2L337.0 577.7L338.8 583.2L340.2 588.7L338.1 594.2L336.2 596.9L334.9 598.0L333.9 600.7L331.2 597.3L328.3 597.7L325.3 596.6L322.6 593.6L318.7 596.7L315.8 596.6L313.2 597.9L310.2 599.2L310.0 603.9L309.9 609.3L310.1 616.4L308.8 623.7L310.6 628.8L309.1 633.7L310.7 637.6L314.5 639.4L318.7 637.8L322.3 638.9L325.7 637.4L329.1 637.4L331.8 637.0L333.4 633.0L335.0 635.4L334.1 637.6L335.9 638.4L337.4 643.8L340.2 649.3L336.2 654.8L338.5 660.3L340.2 665.9L340.2 671.4L338.7 676.9L336.7 682.4L334.3 688.0L335.6 693.5L337.0 699.0L331.4 698.9L325.9 695.9L320.3 696.5L314.8 698.3L309.2 696.6L303.7 696.7L298.1 698.8L292.6 698.1L287.0 701.5L281.4 701.7L275.9 702.2L270.3 700.8L264.8 696.8L259.2 698.5L253.7 699.4L248.1 700.4L242.6 701.4L237.0 701.2L231.4 697.4L225.9 698.0L220.3 695.8L214.8 696.7L209.2 695.8L203.7 696.4L198.1 698.3L192.6 698.3L187.0 698.1L181.4 701.2L175.9 701.9L170.3 702.2L164.8 702.2L159.2 701.6L153.7 695.4L148.1 692.3L142.6 695.0L137.0 700.9L131.4 694.6L125.9 692.0L120.3 690.8L114.8 695.8L109.2 695.8L103.7 696.6L98.1 697.9L92.6 700.4L87.0 701.8L81.4 702.2L75.9 700.5L70.3 696.5L64.8 699.6L59.2 702.2L53.7 700.4L48.1 702.2L42.6 700.8L37.0 699.0L36.1 693.5L38.4 688.0L40.2 682.5L40.1 676.9L37.8 671.4L37.3 665.9L34.9 660.4L35.8 654.9L39.4 649.4L38.0 643.8L39.7 638.3L37.2 632.8L35.2 627.3L35.2 621.8L39.2 616.2L37.0 610.7L35.5 605.2L37.5 599.7L39.7 594.2L37.6 588.7L38.2 583.1L37.4 577.6L37.1 572.1L38.9 566.6L36.6 561.1L35.8 555.6L35.1 550.0L34.9 544.5L35.6 539.0L37.0 533.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(187 616)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="pz"><g clip-path="url(#cut7)"><use href="#plan"/></g><path d="M337.0 533.5L342.6 534.7L348.1 533.9L353.7 536.3L359.3 532.0L364.8 534.6L370.4 534.3L376.0 534.7L381.5 536.7L387.1 533.5L392.7 532.9L398.2 535.1L403.8 535.9L409.3 535.0L414.9 536.1L420.5 536.1L426.0 536.7L431.6 536.2L437.2 534.1L442.7 532.5L448.3 530.3L453.9 530.3L459.4 530.3L465.0 534.8L468.0 532.4L469.3 535.0L472.0 536.5L467.7 539.3L467.6 542.0L469.2 545.7L465.7 548.2L463.6 551.3L463.6 555.0L468.0 557.5L470.7 559.5L473.7 562.4L479.7 562.1L487.0 563.4L494.6 564.3L500.5 564.1L505.2 562.8L508.4 559.8L507.5 554.9L509.3 551.8L507.6 548.4L504.5 545.7L502.3 543.1L503.7 539.7L502.9 537.2L501.7 534.4L505.1 532.5L508.8 532.0L514.6 531.5L520.1 532.8L525.7 533.4L531.3 533.6L536.8 536.7L542.4 536.7L548.0 534.0L553.5 536.1L559.1 533.8L564.7 536.4L570.2 532.3L575.8 531.7L581.3 535.3L586.9 535.5L592.5 535.9L598.0 532.9L603.6 530.8L609.2 534.9L614.7 531.5L620.3 530.3L625.9 531.3L631.4 534.0L637.0 533.5L635.5 539.0L633.8 544.5L633.8 550.0L633.8 555.6L633.8 561.1L634.1 566.6L633.8 572.1L638.3 577.6L634.6 583.1L638.8 588.7L638.5 594.2L637.4 599.7L637.1 605.2L638.1 610.7L637.6 616.2L638.5 621.8L636.8 627.3L639.9 632.8L639.6 638.3L637.5 643.8L637.5 649.4L640.2 654.9L639.0 660.4L635.4 665.9L636.0 671.4L635.0 676.9L636.6 682.5L633.8 688.0L635.9 693.5L637.0 699.0L631.4 697.2L625.9 695.8L620.3 697.8L614.8 700.9L609.2 697.1L603.7 697.5L598.1 701.8L592.6 699.3L587.0 696.1L581.4 696.0L575.9 697.4L570.3 700.9L564.8 702.0L559.2 700.5L553.7 696.8L548.1 695.8L542.6 696.5L537.0 696.7L531.4 699.0L525.9 696.3L520.3 699.8L514.8 695.8L509.2 697.6L503.7 700.2L498.1 696.9L492.6 696.0L487.0 697.1L481.4 699.8L475.9 696.6L470.3 700.0L464.8 701.8L459.2 702.0L453.7 700.1L448.1 695.8L442.6 695.8L437.0 695.8L431.4 698.1L425.9 700.2L420.3 697.0L414.8 698.4L409.2 697.3L403.7 698.5L398.1 702.2L392.6 700.2L387.0 701.3L381.4 697.5L375.9 700.4L370.3 701.0L364.8 700.3L359.2 700.1L353.7 695.9L348.1 698.2L342.6 700.4L337.0 699.0L335.6 693.5L334.3 688.0L336.7 682.4L338.7 676.9L340.2 671.4L340.2 665.9L338.5 660.3L336.2 654.8L340.2 649.3L337.4 643.8L335.9 638.4L334.1 637.6L335.0 635.4L333.4 633.0L331.8 637.0L329.1 637.4L325.7 637.4L322.3 638.9L318.7 637.8L314.5 639.4L310.7 637.6L309.1 633.7L310.6 628.8L308.8 623.7L310.1 616.4L309.9 609.3L310.0 603.9L310.2 599.2L313.2 597.9L315.8 596.6L318.7 596.7L322.6 593.6L325.3 596.6L328.3 597.7L331.2 597.3L333.9 600.7L334.9 598.0L336.2 596.9L338.1 594.2L340.2 588.7L338.8 583.2L337.0 577.7L338.2 572.2L338.6 566.6L337.3 561.1L336.2 555.6L339.5 550.1L336.9 544.5L335.4 539.0L337.0 533.5Z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linejoin="round"/><g class="turn" transform="translate(487 616)"><circle r="25"/><path d="M11 -5A12 12 0 1 0 12 3"/><path d="M14 -13L12 -3L3 -7"/></g></g><g class="whole"><use href="#plan"/></g><g class="cross"><circle cx="609" cy="486" r="27" fill="none" stroke="#c22d27" stroke-width="4"/><path d="M595 472l28 28M623 472l-28 28" stroke="#fff6e3" stroke-width="13" stroke-linecap="round"/><path d="M595 472l28 28M623 472l-28 28" stroke="#c22d27" stroke-width="8" stroke-linecap="round"/></g></svg>
+          <div class="back" aria-hidden="true">
+            <div class="envelope">
+              <div class="env-body"></div>
+              <svg class="env-flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L50 100Z" fill="#dab684"/></svg>
+              <div class="letter-paper">
+                <div class="greeting">
+                  <p class="hello">Олежа, любовь моя!<br><span data-text="wish">С наступающим Новым годом тебя!</span></p>
+                  <p><span data-text="year">Этот</span> год был таким эмоционально непростым… Но если задуматься, то в нём всё равно было очень много хорошего!</p>
+                  <p>Наверное, 2027-й проще не станет, но это не значит, что мы не справимся. Как сказал один мудрый человек (кстати, не из Рилс и Тредс): «Если бы совсем не было несчастья, мы бы не ценили всё хорошее, что у нас есть».</p>
+                  <p>Поэтому спасибо-спасибо-спасибо тебе, что ты провёл его со мной, я тебя очень люблю!</p>
+                  <p>Надеюсь, тебе понравится мой подарок. Возможно, ты бы больше обрадовался ему, если бы получил его 25 лет назад, но внутреннего ребёнка всё равно надо баловать.</p>
+                  <p>А что делать с ним потом, об этом не надо думать. Просто кайфани от процесса.</p>
+                  <p>Целую, обнимаю, очень скучаю.</p>
+                </div>
+                <div class="letter-foot"><p class="signature">Лиза<br><span data-text="date">31.12.2026</span></p><button type="button" class="open heart">Вау!</button></div>
+              </div>
+              <svg class="env-front" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 68L100 0V100H0Z" fill="#dcbc8a"/><path d="M0 100L43 58Q50 52 57 58L100 100Z" fill="#cfa66d"/><path d="M0 0L50 68L100 0" fill="none" stroke="#b98a52" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+              <div class="env-seal" aria-hidden="true">❤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="after">
+        <button type="button" class="open hooray">Ура! Бегу за подарком!</button>
+        <button type="button" class="down to-dance" aria-label="Листать вниз"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="next break" hidden>
+    <div class="card dance">
+      <svg class="ny" viewBox="0 0 1000 214" role="img" aria-label="С Новым годом!"><text x="500" y="128" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">С Новым годом!</text></svg>
+      <video class="clip" src="video-dance2.mp4" loop playsinline preload="metadata"></video>
+      <p class="cap">Мы с Лизонькой очень ждём, чтобы повторить такие новогодние танцы всем втроём (или просто обжиманцы)&nbsp;🥰 <span class="sign">Осталось всего пару денёчков, и мы скоро все будем вместе!</span></p>
+    </div>
+  </section>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="plan" transform="translate(20 0)"><rect x="20" y="47" width="47" height="642" fill="#e3cfa6"/><path d="M20 75H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 103H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 131H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 159H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 187H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 215H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 243H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 271H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 299H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 327H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 355H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 383H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 411H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 439H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 467H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 495H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 523H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 551H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 579H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 607H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 635H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M20 663H67" stroke="#d2ba8c" stroke-width="1.5"/><path d="M67 47H20V689H67" fill="none" stroke="#4a2a1a" stroke-width="5"/><path d="M28 51V685" stroke="#8a5a36" stroke-width="2"/><path d="M20 63H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 85H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 107H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 129H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 151H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 173H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 195H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 217H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 239H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 261H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 283H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 305H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 327H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 349H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 371H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 393H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 415H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 437H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 459H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 481H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 503H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 525H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 547H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 569H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 591H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 613H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 635H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 657H28" stroke="#8a5a36" stroke-width="2"/><path d="M20 679H28" stroke="#8a5a36" stroke-width="2"/><circle cx="46" cy="66" r="11" fill="#c9785a" stroke="#4a2a1a" stroke-width="1.5"/><circle cx="46" cy="66" r="7" fill="#8fa572"/><circle cx="43" cy="63" r="3.500" fill="#b4c29b"/><circle cx="46" cy="262" r="11" fill="#c9785a" stroke="#4a2a1a" stroke-width="1.5"/><circle cx="46" cy="262" r="7" fill="#8fa572"/><circle cx="43" cy="259" r="3.500" fill="#b4c29b"/><circle cx="46" cy="455" r="11" fill="#c9785a" stroke="#4a2a1a" stroke-width="1.5"/><circle cx="46" cy="455" r="7" fill="#8fa572"/><circle cx="43" cy="452" r="3.500" fill="#b4c29b"/><circle cx="46" cy="668" r="11" fill="#c9785a" stroke="#4a2a1a" stroke-width="1.5"/><circle cx="46" cy="668" r="7" fill="#8fa572"/><circle cx="43" cy="665" r="3.500" fill="#b4c29b"/><rect x="67" y="47" width="540" height="642" fill="#f7ead0"/><path d="M85 49L85 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M103 49L103 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M121 49L121 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M139 49L139 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M157 49L157 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M175 49L175 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M193 49L193 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M211 49L211 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M229 49L229 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M247 49L247 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M265 49L265 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M283 49L283 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M301 49L301 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M319 49L319 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M337 49L337 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M355 49L355 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M373 49L373 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M391 49L391 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M409 49L409 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M427 49L427 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M445 49L445 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M463 49L463 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M481 49L481 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M499 49L499 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M517 49L517 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M535 49L535 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M553 49L553 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M571 49L571 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M589 49L589 687" stroke="#efdcb8" stroke-width="1" stroke-linecap="round" fill="none"/><rect x="503" y="548" width="104" height="141" fill="#e3e6dc"/><path d="M521 550L521 687" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M539 550L539 687" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M557 550L557 687" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M575 550L575 687" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M593 550L593 687" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 566L605 566" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 584L605 584" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 602L605 602" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 620L605 620" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 638L605 638" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 656L605 656" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M505 674L605 674" stroke="#cdd2c4" stroke-width="1" stroke-linecap="round" fill="none"/><rect x="71" y="55" width="126" height="32" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M113.0 58L113.0 84" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M155.0 58L155.0 84" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="181" y="105" width="28" height="20" rx="7" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M185 109L205 109" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="137" y="127" width="124" height="46" rx="6" fill="#c99a5b" stroke="#5a3720" stroke-width="2"/><rect x="142" y="132" width="114" height="36" rx="3" fill="none" stroke="#e6c9a0" stroke-width="1.5"/><rect x="273" y="51" width="40" height="136" rx="6" fill="#fff6e3" stroke="#5a3720" stroke-width="2"/><rect x="278" y="56" width="30" height="24" rx="7" fill="#e6c9a0" stroke="#5a3720" stroke-width="2"/><rect x="275" y="86" width="36" height="98" rx="5" fill="#c9785a" stroke="#5a3720" stroke-width="2"/><rect x="71" y="207" width="80" height="36" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M111.0 210L111.0 240" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="157" y="209" width="52" height="30" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M183.0 212L183.0 236" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="336" y="66" width="21" height="16" rx="7" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M340 70L353 70" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="333" y="151" width="22" height="18" rx="7" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M337 155L351 155" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="411" y="53" width="122" height="112" rx="8" fill="#fff6e3" stroke="#5a3720" stroke-width="2"/><rect x="419" y="59" width="44" height="21" rx="8" fill="#e6c9a0" stroke="#5a3720" stroke-width="2"/><rect x="473" y="59" width="50" height="21" rx="8" fill="#e6c9a0" stroke="#5a3720" stroke-width="2"/><rect x="417" y="89" width="112" height="72" rx="7" fill="#c9785a" stroke="#5a3720" stroke-width="2"/><path d="M419 102L527 102" stroke="#fff6e3" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="341" y="197" width="114" height="44" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M398.0 200L398.0 238" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="561" y="53" width="44" height="40" rx="13" fill="#9fae86" stroke="#5a3720" stroke-width="2"/><rect x="569" y="63" width="28" height="26" rx="8" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="565" y="107" width="34" height="74" rx="6" fill="#c99a5b" stroke="#5a3720" stroke-width="2"/><rect x="570" y="112" width="24" height="64" rx="3" fill="none" stroke="#e6c9a0" stroke-width="1.5"/><rect x="83" y="255" width="18" height="40" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M86 268.3333333333333L98 268.3333333333333" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M86 281.6666666666667L98 281.6666666666667" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="141" y="283" width="34" height="20" rx="7" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M145 287L171 287" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="89" y="307" width="128" height="42" rx="6" fill="#c99a5b" stroke="#5a3720" stroke-width="2"/><rect x="94" y="312" width="118" height="32" rx="3" fill="none" stroke="#e6c9a0" stroke-width="1.5"/><rect x="285" y="257" width="32" height="100" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M288 290.3333333333333L314 290.3333333333333" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M288 323.6666666666667L314 323.6666666666667" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="77" y="373" width="28" height="36" rx="6" fill="#c99a5b" stroke="#5a3720" stroke-width="2"/><rect x="82" y="378" width="18" height="26" rx="3" fill="none" stroke="#e6c9a0" stroke-width="1.5"/><rect x="71" y="429" width="150" height="52" rx="12" fill="#9fae86" stroke="#5a3720" stroke-width="2"/><rect x="75" y="466" width="142" height="12" rx="5" fill="#8b9a72" stroke="none" stroke-width="0"/><rect x="84.0" y="433" width="40.0" height="31" rx="5" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="126.0" y="433" width="40.0" height="31" rx="5" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="168.0" y="433" width="40.0" height="31" rx="5" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="325" y="251" width="124" height="24" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M356.0 254L356.0 272" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M387.0 254L387.0 272" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M418.0 254L418.0 272" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="455" y="249" width="20" height="24" rx="7" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M459 253L471 253" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="478" y="249" width="20" height="24" rx="7" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M482 253L494 253" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="345" y="281" width="76" height="16" rx="4" fill="#e6c9a0" stroke="#5a3720" stroke-width="2"/><rect x="387" y="455" width="66" height="34" rx="6" fill="#c99a5b" stroke="#5a3720" stroke-width="2"/><rect x="392" y="460" width="56" height="24" rx="3" fill="none" stroke="#e6c9a0" stroke-width="1.5"/><rect x="463" y="451" width="34" height="40" rx="11" fill="#9fae86" stroke="#5a3720" stroke-width="2"/><rect x="469" y="459" width="22" height="26" rx="7" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="589" y="259" width="15" height="86" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M592 280.5L601 280.5" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M592 302.0L601 302.0" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M592 323.5L601 323.5" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="573" y="427" width="31" height="118" rx="3" fill="#a8743f" stroke="#5a3720" stroke-width="2"/><path d="M576 466.3333333333333L601 466.3333333333333" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M576 505.6666666666667L601 505.6666666666667" stroke="#fff6e3" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="81" y="495" width="134" height="42" rx="12" fill="#9fae86" stroke="#5a3720" stroke-width="2"/><rect x="85" y="498" width="126" height="12" rx="5" fill="#8b9a72" stroke="none" stroke-width="0"/><rect x="94.0" y="512" width="34.66666666666666" height="21" rx="5" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="130.66666666666666" y="512" width="34.66666666666666" height="21" rx="5" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="167.33333333333331" y="512" width="34.66666666666666" height="21" rx="5" fill="#b4c29b" stroke="none" stroke-width="0"/><rect x="69" y="643" width="248" height="42" rx="3" fill="#c99a5b" stroke="#5a3720" stroke-width="2"/><path d="M131 646L131 682" stroke="#5a3720" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M193 646L193 682" stroke="#5a3720" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M255 646L255 682" stroke="#5a3720" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="92" cy="656" r="6" fill="#4a3426"/><circle cx="92" cy="656" r="2.500" fill="#c9785a"/><circle cx="112" cy="656" r="6" fill="#4a3426"/><circle cx="112" cy="656" r="2.500" fill="#c9785a"/><circle cx="92" cy="672" r="6" fill="#4a3426"/><circle cx="92" cy="672" r="2.500" fill="#c9785a"/><circle cx="112" cy="672" r="6" fill="#4a3426"/><circle cx="112" cy="672" r="2.500" fill="#c9785a"/><rect x="196" y="650" width="40" height="28" rx="7" fill="#dfe4e2" stroke="#5a3720" stroke-width="2"/><circle cx="216" cy="664" r="3" fill="#8d97a5"/><rect x="273" y="573" width="45" height="35" rx="5" fill="#dfe4e2" stroke="#5a3720" stroke-width="2"/><path d="M279 581L312 581" stroke="#8d97a5" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="295" cy="595" r="7" fill="none" stroke="#8d97a5" stroke-width="2"/><rect x="371" y="552" width="124" height="122" rx="8" fill="#fff6e3" stroke="#5a3720" stroke-width="2"/><rect x="445" y="560" width="43" height="50" rx="8" fill="#e6c9a0" stroke="#5a3720" stroke-width="2"/><rect x="445" y="616" width="43" height="50" rx="8" fill="#e6c9a0" stroke="#5a3720" stroke-width="2"/><rect x="377" y="558" width="59" height="110" rx="7" fill="#c9785a" stroke="#5a3720" stroke-width="2"/><path d="M423 560L423 666" stroke="#fff6e3" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="506" y="641" width="22" height="11" rx="4" fill="#ffffff" stroke="#5a3720" stroke-width="2"/><ellipse cx="517" cy="668" rx="11" ry="17" fill="#ffffff" stroke="#5a3720" stroke-width="2"/><ellipse cx="517" cy="670" rx="6" ry="11" fill="#dfe4e2"/><rect x="573" y="564" width="32" height="44" rx="9" fill="#ffffff" stroke="#5a3720" stroke-width="2"/><ellipse cx="588" cy="586" rx="10" ry="14" fill="#cfe0e3" stroke="#8d97a5"/><circle cx="600" cy="586" r="3" fill="#8d97a5"/><path d="M604 618Q562 628 556 687H604Z" fill="#ffffff" stroke="#5a3720" stroke-width="2"/><path d="M599 628Q571 640 565 681H599Z" fill="#cfe0e3"/><path d="M67 47H607V689H67Z" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M321 47V247" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M67 247H229M279 247H321" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M321 243H475M598 243H607" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M321 247V369M321 471V689" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M503 247V367M503 495V689" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M67 487H217" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M321 495H341M375 495H503" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M503 548H525M562 548H607" stroke="#4a2a1a" stroke-width="8" stroke-linecap="square" fill="none"/><path d="M67 95L67 150" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M64 95L64 150" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M70 95L70 150" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M62 95L72 95" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M62 150L72 150" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M67 285L67 359" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M64 285L64 359" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M70 285L70 359" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M62 285L72 285" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M62 359L72 359" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M67 515L67 575" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M64 515L64 575" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M70 515L70 575" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M62 515L72 515" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M62 575L72 575" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M321 91L321 169" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M318 91L318 169" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M324 91L324 169" stroke="#7fb0c4" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M316 91L326 91" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M316 169L326 169" stroke="#5a3720" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M67 155L67 197" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M67 155A42 42 0 0 0 39 166" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M67 197L39 166" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M67 578L67 617" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M67 578A39 39 0 0 0 39 590" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M67 617L39 590" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M279 247A50 50 0 0 0 272 222" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M229 247L272 222" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M536 243A61 61 0 0 0 528 212" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M475 243L528 212" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M537 243A47 47 0 0 1 566 208" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M598 243L566 208" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M607 367L607 423" stroke="#f7ead0" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M607 367A58 58 0 0 0 579 372" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M607 423L579 372" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M375 495A40 40 0 0 0 371 469" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M341 495L371 469" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M562 548A38 38 0 0 0 558 529" fill="none" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M525 548L558 529" stroke="#8a5a36" stroke-width="5" stroke-linecap="round" fill="none"/></g><clipPath id="cut0"><path d="M37.0 37.0L42.6 36.9L48.1 37.9L53.7 38.6L59.2 35.6L64.8 33.8L70.3 34.4L75.9 34.1L81.4 37.4L87.0 38.4L92.6 38.4L98.1 38.2L103.7 38.7L109.2 35.7L114.8 35.9L120.3 34.2L125.9 38.1L131.4 34.8L137.0 37.8L142.6 34.7L148.1 36.9L153.7 35.9L159.2 35.8L164.8 38.5L170.3 34.8L175.9 33.8L181.4 37.9L187.0 37.6L192.6 34.7L198.1 38.8L203.7 40.2L209.2 36.3L214.8 36.1L220.3 34.2L225.9 34.2L231.4 36.3L237.0 34.4L242.6 36.9L248.1 34.0L253.7 33.8L259.2 37.3L264.8 36.5L270.3 36.2L275.9 37.2L281.4 36.9L287.0 36.2L292.6 33.8L298.1 36.7L303.7 39.8L309.2 40.2L314.8 39.8L320.3 37.6L325.9 36.5L331.4 37.5L337.0 37.0L336.3 42.5L335.3 48.0L334.8 53.6L338.4 59.1L335.3 64.6L338.3 70.1L338.0 75.7L336.4 81.2L335.1 86.7L333.9 92.2L336.5 97.8L338.4 100.3L338.0 102.5L341.1 100.0L343.1 103.2L345.6 100.8L348.5 99.6L351.6 98.0L355.2 99.7L358.4 97.7L362.3 97.7L365.7 100.7L368.2 105.3L367.5 112.1L364.4 119.9L368.3 127.3L366.5 133.0L364.9 137.2L362.5 140.3L359.1 141.9L355.4 143.4L351.7 142.0L348.2 141.6L344.9 141.2L342.2 140.5L340.6 136.2L338.2 135.7L335.0 137.0L333.8 141.2L333.8 147.3L337.0 152.8L339.5 158.3L335.3 163.8L334.9 169.4L334.4 174.9L337.9 180.4L335.6 185.9L336.0 191.5L338.2 197.0L337.0 202.5L331.4 201.9L325.9 201.0L320.3 200.0L314.7 203.4L309.2 205.7L303.6 204.3L298.0 204.0L292.5 202.1L286.9 199.5L281.3 199.3L275.8 200.3L270.2 202.6L264.7 200.5L259.1 201.0L253.5 200.8L248.0 202.3L242.4 203.4L236.8 201.9L231.3 200.9L225.7 204.0L220.1 203.9L214.6 204.5L208.8 204.0L207.8 200.3L206.9 200.3L206.5 199.2L203.8 196.3L202.5 192.9L204.3 190.2L203.8 187.1L204.2 184.5L204.2 182.4L204.2 180.2L203.8 176.0L200.5 171.7L194.4 174.0L187.1 173.6L179.4 172.3L174.1 174.4L171.9 177.6L170.9 179.6L170.0 181.5L167.8 184.1L168.2 187.2L170.9 189.8L171.8 193.0L172.5 196.2L171.3 199.4L170.3 202.1L168.1 204.4L165.0 201.3L159.4 201.0L153.9 202.8L148.3 204.0L142.7 200.8L137.2 203.6L131.6 202.3L126.0 200.0L120.5 200.9L114.9 202.0L109.3 204.9L103.8 204.6L98.2 204.0L92.7 205.0L87.1 201.9L81.5 204.0L76.0 200.9L70.4 202.1L64.8 205.7L59.3 204.7L53.7 201.4L48.1 203.2L42.6 202.4L37.0 202.5L35.2 197.0L33.8 191.5L35.3 186.0L36.0 180.4L40.2 174.9L40.2 169.4L40.2 163.9L39.8 158.4L36.2 152.8L35.4 147.3L37.1 141.8L34.4 136.3L36.8 130.8L38.9 125.3L37.8 119.8L33.8 114.2L33.8 108.7L33.8 103.2L35.8 97.7L33.8 92.2L35.7 86.7L33.9 81.1L35.8 75.6L37.6 70.1L39.2 64.6L37.2 59.1L39.1 53.5L36.4 48.0L37.8 42.5L37.0 37.0Z"/></clipPath><clipPath id="cut1"><path d="M337.0 37.0L342.6 35.6L348.1 33.9L353.7 34.4L359.2 35.7L364.8 38.3L370.3 37.7L375.9 34.4L381.4 37.6L387.0 36.9L392.6 37.1L398.1 35.3L403.7 35.6L409.2 35.5L414.8 37.9L420.3 35.0L425.9 36.2L431.4 34.5L437.0 36.9L442.6 34.0L448.1 33.9L453.7 34.3L459.2 36.4L464.8 33.8L470.3 35.0L475.9 34.0L481.4 34.0L487.0 35.2L492.6 38.9L498.1 37.9L503.7 40.2L509.2 36.6L514.8 45.7L520.3 46.6L525.9 44.3L531.4 43.6L537.0 44.8L542.6 43.0L548.1 41.5L553.7 37.5L559.2 42.0L564.8 41.6L570.3 37.3L575.9 33.8L581.4 36.0L587.0 39.5L592.6 40.2L598.1 38.8L603.7 34.9L609.2 34.7L614.8 37.6L620.3 39.4L625.9 39.2L631.4 36.7L637.0 37.0L635.3 42.5L634.6 48.0L638.3 53.5L640.2 59.1L637.2 64.6L638.0 70.1L637.7 75.6L639.7 81.1L640.2 86.7L638.8 92.2L638.4 97.7L639.8 103.2L640.2 108.7L639.1 114.2L640.2 119.8L640.2 125.3L638.9 130.8L640.2 136.3L637.3 141.8L635.4 147.3L634.8 152.8L633.8 158.4L637.4 163.9L637.7 169.4L637.9 174.9L640.2 180.4L636.5 186.0L639.6 191.5L636.1 197.0L637.0 202.5L631.4 203.0L625.9 205.7L620.3 205.4L614.7 203.3L609.2 200.1L603.6 203.4L598.0 203.8L592.5 199.4L586.9 199.8L581.3 201.0L575.8 203.7L570.2 201.0L564.7 201.0L559.1 201.2L553.5 201.5L548.0 201.7L542.4 203.8L536.8 203.5L531.3 205.3L525.7 204.3L520.1 204.6L514.6 202.3L508.7 200.5L506.7 203.4L508.0 204.9L506.9 205.8L504.9 208.4L507.1 210.8L508.3 213.8L505.7 217.7L507.6 220.7L504.2 222.6L504.3 224.9L503.1 227.6L499.3 227.7L494.3 228.9L487.1 230.7L479.7 231.1L474.1 230.7L470.4 228.8L466.4 227.2L466.5 223.8L464.3 220.4L465.0 217.0L464.7 213.4L467.0 210.8L468.1 208.3L469.3 206.1L468.0 205.5L467.7 203.2L465.0 202.5L459.4 205.7L453.9 204.5L448.3 202.1L442.7 202.2L437.2 204.8L431.6 202.7L426.0 201.6L420.5 201.2L414.9 204.1L409.3 203.1L403.8 203.5L398.2 199.5L392.7 200.3L387.1 199.3L381.5 199.9L376.0 200.4L370.4 200.3L364.8 204.2L359.3 200.3L353.7 200.6L348.1 202.1L342.6 203.1L337.0 202.5L338.2 197.0L336.0 191.5L335.6 185.9L337.9 180.4L334.4 174.9L334.9 169.4L335.3 163.8L339.5 158.3L337.0 152.8L333.8 147.3L333.8 141.2L335.0 137.0L338.2 135.7L340.6 136.2L342.2 140.5L344.9 141.2L348.2 141.6L351.7 142.0L355.4 143.4L359.1 141.9L362.5 140.3L364.9 137.2L366.5 133.0L368.3 127.3L364.4 119.9L367.5 112.1L368.2 105.3L365.7 100.7L362.3 97.7L358.4 97.7L355.2 99.7L351.6 98.0L348.5 99.6L345.6 100.8L343.1 103.2L341.1 100.0L338.0 102.5L338.4 100.3L336.5 97.8L333.9 92.2L335.1 86.7L336.4 81.2L338.0 75.7L338.3 70.1L335.3 64.6L338.4 59.1L334.8 53.6L335.3 48.0L336.3 42.5L337.0 37.0Z"/></clipPath><clipPath id="cut2"><path d="M37.0 202.5L42.6 202.4L48.1 203.2L53.7 201.4L59.3 204.7L64.8 205.7L70.4 202.1L76.0 200.9L81.5 204.0L87.1 201.9L92.7 205.0L98.2 204.0L103.8 204.6L109.3 204.9L114.9 202.0L120.5 200.9L126.0 200.0L131.6 202.3L137.2 203.6L142.7 200.8L148.3 204.0L153.9 202.8L159.4 201.0L165.0 201.3L168.1 204.4L170.3 202.1L171.3 199.4L172.5 196.2L171.8 193.0L170.9 189.8L168.2 187.2L167.8 184.1L170.0 181.5L170.9 179.6L171.9 177.6L174.1 174.4L179.4 172.3L187.1 173.6L194.4 174.0L200.5 171.7L203.8 176.0L204.2 180.2L204.2 182.4L204.2 184.5L203.8 187.1L204.3 190.2L202.5 192.9L203.8 196.3L206.5 199.2L206.9 200.3L207.8 200.3L208.8 204.0L214.6 204.5L220.1 203.9L225.7 204.0L231.3 200.9L236.8 201.9L242.4 203.4L248.0 202.3L253.5 200.8L259.1 201.0L264.7 200.5L270.2 202.6L275.8 200.3L281.3 199.3L286.9 199.5L292.5 202.1L298.0 204.0L303.6 204.3L309.2 205.7L314.7 203.4L320.3 200.0L325.9 201.0L331.4 201.9L337.0 202.5L338.0 208.0L337.4 213.5L337.8 219.1L337.8 224.6L339.5 230.1L337.2 235.6L338.1 241.2L334.5 246.7L335.7 252.2L335.1 257.7L333.8 263.2L333.4 265.4L336.3 268.2L333.0 265.9L330.9 269.0L328.8 264.9L326.0 263.2L322.0 265.2L319.0 263.4L315.7 263.9L312.8 265.9L309.8 267.8L308.4 272.2L306.3 277.5L305.1 285.1L309.6 292.6L308.9 298.2L309.5 302.5L310.9 306.5L315.0 307.2L318.7 307.0L321.8 303.7L324.5 301.7L328.5 304.5L330.5 300.7L333.6 303.9L335.7 301.5L337.8 303.5L337.1 307.2L340.1 312.8L339.0 318.3L336.2 323.8L337.3 329.3L339.2 334.9L340.2 340.4L335.9 345.9L338.9 351.4L337.0 357.0L336.5 362.5L337.0 368.0L331.4 369.8L325.9 370.3L320.3 366.9L314.7 364.8L309.2 365.8L303.6 367.0L298.0 368.2L292.5 367.9L286.9 368.8L281.3 366.5L275.8 368.6L270.2 369.4L264.7 365.6L259.1 366.7L253.5 371.2L248.0 371.2L242.4 371.2L236.8 371.2L231.3 368.4L225.7 367.4L220.1 364.8L214.6 364.8L208.5 364.8L204.2 366.0L201.7 368.9L201.2 371.9L201.6 374.7L204.8 376.9L209.3 379.0L209.0 382.7L208.1 386.2L207.2 389.3L206.9 392.8L205.0 397.1L200.7 399.5L194.6 400.4L186.8 400.9L179.2 398.8L173.0 398.4L170.8 394.0L166.8 392.5L167.0 389.2L167.1 386.3L167.0 383.0L166.6 379.5L168.0 376.6L167.7 373.8L168.3 371.9L167.6 371.6L167.5 369.4L165.0 368.1L159.4 367.8L153.9 368.3L148.3 368.1L142.7 366.0L137.2 369.1L131.6 368.7L126.0 365.0L120.5 364.8L114.9 365.2L109.3 366.5L103.8 367.6L98.2 364.8L92.7 364.8L87.1 364.8L81.5 365.8L76.0 366.2L70.4 370.2L64.8 367.5L59.3 370.5L53.7 368.7L48.1 365.0L42.6 367.3L37.0 368.0L36.0 362.5L38.1 357.0L39.7 351.5L38.0 345.9L40.2 340.4L40.2 334.9L39.0 329.4L35.6 323.9L37.1 318.4L37.5 312.8L37.7 307.3L35.2 301.8L36.3 296.3L33.8 290.8L33.8 285.2L35.9 279.7L36.1 274.2L36.8 268.7L35.6 263.2L34.9 257.7L34.1 252.2L35.9 246.6L34.8 241.1L34.7 235.6L33.8 230.1L33.8 224.6L35.1 219.1L38.1 213.5L35.3 208.0L37.0 202.5Z"/></clipPath><clipPath id="cut3"><path d="M337.0 202.5L342.6 203.1L348.1 202.1L353.7 200.6L359.3 200.3L364.8 204.2L370.4 200.3L376.0 200.4L381.5 199.9L387.1 199.3L392.7 200.3L398.2 199.5L403.8 203.5L409.3 203.1L414.9 204.1L420.5 201.2L426.0 201.6L431.6 202.7L437.2 204.8L442.7 202.2L448.3 202.1L453.9 204.5L459.4 205.7L465.0 202.5L467.7 203.2L468.0 205.5L469.3 206.1L468.1 208.3L467.0 210.8L464.7 213.4L465.0 217.0L464.3 220.4L466.5 223.8L466.4 227.2L470.4 228.8L474.1 230.7L479.7 231.1L487.1 230.7L494.3 228.9L499.3 227.7L503.1 227.6L504.3 224.9L504.2 222.6L507.6 220.7L505.7 217.7L508.3 213.8L507.1 210.8L504.9 208.4L506.9 205.8L508.0 204.9L506.7 203.4L508.7 200.5L514.6 202.3L520.1 204.6L525.7 204.3L531.3 205.3L536.8 203.5L542.4 203.8L548.0 201.7L553.5 201.5L559.1 201.2L564.7 201.0L570.2 201.0L575.8 203.7L581.3 201.0L586.9 199.8L592.5 199.4L598.0 203.8L603.6 203.4L609.2 200.1L614.7 203.3L620.3 205.4L625.9 205.7L631.4 203.0L637.0 202.5L636.8 208.0L635.6 213.5L638.1 219.1L639.2 224.6L635.5 230.1L638.1 235.6L637.7 241.1L637.6 246.6L635.6 252.2L633.9 257.7L626.7 263.2L625.9 268.7L628.2 274.2L637.2 279.7L630.3 285.2L630.3 290.8L631.8 296.3L637.1 301.8L639.5 307.3L639.1 312.8L636.0 318.4L636.5 323.9L635.6 329.4L639.1 334.9L639.9 340.4L640.1 345.9L638.8 351.5L640.2 357.0L636.4 362.5L637.0 368.0L631.4 368.5L625.9 368.6L620.3 367.5L614.7 365.5L609.2 367.0L603.6 369.2L598.0 366.2L592.5 367.3L586.9 367.5L581.3 370.9L575.8 371.2L570.2 368.3L564.7 365.0L559.1 365.4L553.5 367.9L548.0 365.7L542.4 368.8L536.8 367.8L531.3 367.5L525.7 368.3L520.1 366.7L514.6 367.6L508.8 369.5L507.7 365.8L507.1 365.8L507.1 364.7L507.5 362.8L507.1 359.8L508.4 356.7L507.2 353.0L507.3 349.8L507.1 346.8L504.4 345.5L504.5 340.0L500.3 338.2L494.5 338.0L487.0 338.6L479.6 338.7L473.8 339.1L469.1 340.4L468.7 344.3L466.8 346.7L463.8 350.2L466.5 353.1L467.7 356.2L471.4 358.6L471.6 361.8L468.5 364.2L467.5 364.4L467.7 367.2L465.0 366.1L459.4 365.9L453.9 367.3L448.3 368.4L442.7 368.2L437.2 367.0L431.6 369.7L426.0 371.2L420.5 370.1L414.9 367.6L409.3 368.6L403.8 371.0L398.2 370.4L392.7 368.6L387.1 366.3L381.5 365.2L376.0 366.0L370.4 370.1L364.8 369.8L359.3 370.2L353.7 367.1L348.1 368.6L342.6 369.5L337.0 368.0L336.5 362.5L337.0 357.0L338.9 351.4L335.9 345.9L340.2 340.4L339.2 334.9L337.3 329.3L336.2 323.8L339.0 318.3L340.1 312.8L337.1 307.2L337.8 303.5L335.7 301.5L333.6 303.9L330.5 300.7L328.5 304.5L324.5 301.7L321.8 303.7L318.7 307.0L315.0 307.2L310.9 306.5L309.5 302.5L308.9 298.2L309.6 292.6L305.1 285.1L306.3 277.5L308.4 272.2L309.8 267.8L312.8 265.9L315.7 263.9L319.0 263.4L322.0 265.2L326.0 263.2L328.8 264.9L330.9 269.0L333.0 265.9L336.3 268.2L333.4 265.4L333.8 263.2L335.1 257.7L335.7 252.2L334.5 246.7L338.1 241.2L337.2 235.6L339.5 230.1L337.8 224.6L337.8 219.1L337.4 213.5L338.0 208.0L337.0 202.5Z"/></clipPath><clipPath id="cut4"><path d="M37.0 368.0L42.6 367.3L48.1 365.0L53.7 368.7L59.3 370.5L64.8 367.5L70.4 370.2L76.0 366.2L81.5 365.8L87.1 364.8L92.7 364.8L98.2 364.8L103.8 367.6L109.3 366.5L114.9 365.2L120.5 364.8L126.0 365.0L131.6 368.7L137.2 369.1L142.7 366.0L148.3 368.1L153.9 368.3L159.4 367.8L165.0 368.1L167.5 369.4L167.6 371.6L168.3 371.9L167.7 373.8L168.0 376.6L166.6 379.5L167.0 383.0L167.1 386.3L167.0 389.2L166.8 392.5L170.8 394.0L173.0 398.4L179.2 398.8L186.8 400.9L194.6 400.4L200.7 399.5L205.0 397.1L206.9 392.8L207.2 389.3L208.1 386.2L209.0 382.7L209.3 379.0L204.8 376.9L201.6 374.7L201.2 371.9L201.7 368.9L204.2 366.0L208.5 364.8L214.6 364.8L220.1 364.8L225.7 367.4L231.3 368.4L236.8 371.2L242.4 371.2L248.0 371.2L253.5 371.2L259.1 366.7L264.7 365.6L270.2 369.4L275.8 368.6L281.3 366.5L286.9 368.8L292.5 367.9L298.0 368.2L303.6 367.0L309.2 365.8L314.7 364.8L320.3 366.9L325.9 370.3L331.4 369.8L337.0 368.0L335.9 373.5L333.8 379.0L337.8 384.6L337.7 390.1L338.6 395.6L335.6 401.1L336.9 406.7L334.3 412.2L333.8 417.7L335.8 423.2L334.6 428.8L335.0 431.8L339.5 432.2L341.0 431.5L342.6 429.9L345.8 432.8L348.7 431.1L351.6 429.3L355.3 430.9L358.0 433.8L361.3 431.2L362.8 434.7L366.4 437.2L365.4 443.5L364.8 450.9L363.6 458.1L363.2 463.3L364.6 468.0L360.0 468.7L358.9 472.4L355.2 471.5L352.4 468.0L348.8 470.0L345.7 469.2L343.2 467.4L340.7 466.6L338.7 468.9L338.0 470.5L334.9 472.4L334.4 478.3L337.7 483.8L336.2 489.3L334.3 494.8L334.9 500.4L333.8 505.9L336.7 511.4L338.2 516.9L335.3 522.5L337.4 528.0L337.0 533.5L331.4 534.7L325.9 536.7L320.3 536.1L314.7 534.3L309.2 534.2L303.6 534.4L298.0 530.3L292.5 531.9L286.9 531.8L281.3 532.1L275.8 531.0L270.2 534.4L264.7 536.0L259.1 536.3L253.5 534.6L248.0 531.6L242.4 533.7L236.8 532.5L231.3 536.2L225.7 533.7L220.1 533.5L214.6 536.3L208.7 535.2L204.6 535.0L203.3 532.2L206.2 530.2L204.4 527.5L203.5 524.2L203.1 520.9L203.8 518.1L206.3 515.4L209.1 511.5L206.5 509.0L202.4 509.7L199.9 505.6L194.5 503.6L187.0 502.9L179.6 504.3L172.6 502.3L168.0 504.8L165.2 508.3L163.6 512.0L163.4 515.7L163.9 519.3L166.2 522.2L166.7 525.2L168.5 527.6L170.1 530.1L170.4 533.3L167.6 532.6L165.0 536.7L159.4 536.7L153.9 534.0L148.3 535.8L142.7 534.2L137.2 530.3L131.6 532.4L126.0 533.8L120.5 535.7L114.9 535.1L109.3 535.0L103.8 534.3L98.2 534.9L92.7 533.4L87.1 533.0L81.5 535.7L76.0 534.5L70.4 532.8L64.8 533.9L59.3 534.6L53.7 536.7L48.1 534.8L42.6 535.1L37.0 533.5L37.0 528.0L35.5 522.5L37.9 517.0L34.9 511.4L34.4 505.9L36.4 500.4L37.4 494.9L40.2 489.4L43.4 483.9L46.1 478.3L39.4 472.8L42.5 467.3L44.6 461.8L44.7 456.3L40.0 450.8L35.8 445.2L40.2 439.7L39.3 434.2L37.2 428.7L35.0 423.2L35.1 417.6L33.8 412.1L34.9 406.6L38.6 401.1L35.1 395.6L37.2 390.1L38.7 384.6L40.2 379.0L38.8 373.5L37.0 368.0Z"/></clipPath><clipPath id="cut5"><path d="M337.0 368.0L342.6 369.5L348.1 368.6L353.7 367.1L359.3 370.2L364.8 369.8L370.4 370.1L376.0 366.0L381.5 365.2L387.1 366.3L392.7 368.6L398.2 370.4L403.8 371.0L409.3 368.6L414.9 367.6L420.5 370.1L426.0 371.2L431.6 369.7L437.2 367.0L442.7 368.2L448.3 368.4L453.9 367.3L459.4 365.9L465.0 366.1L467.7 367.2L467.5 364.4L468.5 364.2L471.6 361.8L471.4 358.6L467.7 356.2L466.5 353.1L463.8 350.2L466.8 346.7L468.7 344.3L469.1 340.4L473.8 339.1L479.6 338.7L487.0 338.6L494.5 338.0L500.3 338.2L504.5 340.0L504.4 345.5L507.1 346.8L507.3 349.8L507.2 353.0L508.4 356.7L507.1 359.8L507.5 362.8L507.1 364.7L507.1 365.8L507.7 365.8L508.8 369.5L514.6 367.6L520.1 366.7L525.7 368.3L531.3 367.5L536.8 367.8L542.4 368.8L548.0 365.7L553.5 367.9L559.1 365.4L564.7 365.0L570.2 368.3L575.8 371.2L581.3 370.9L586.9 367.5L592.5 367.3L598.0 366.2L603.6 369.2L609.2 367.0L614.7 365.5L620.3 367.5L625.9 368.6L631.4 368.5L637.0 368.0L638.2 373.5L635.8 379.0L634.3 384.6L637.4 390.1L635.7 395.6L638.2 401.1L636.9 406.6L640.1 412.1L638.2 417.6L636.1 423.2L636.4 428.7L635.9 434.2L638.8 439.7L638.3 445.2L635.9 450.8L637.2 456.3L635.5 461.8L635.6 467.3L634.2 472.8L634.0 478.3L636.6 483.9L634.7 489.4L633.8 494.9L635.7 500.4L634.9 505.9L636.4 511.4L636.2 517.0L637.7 522.5L637.3 528.0L637.0 533.5L631.4 534.0L625.9 531.3L620.3 530.3L614.7 531.5L609.2 534.9L603.6 530.8L598.0 532.9L592.5 535.9L586.9 535.5L581.3 535.3L575.8 531.7L570.2 532.3L564.7 536.4L559.1 533.8L553.5 536.1L548.0 534.0L542.4 536.7L536.8 536.7L531.3 533.6L525.7 533.4L520.1 532.8L514.6 531.5L508.8 532.0L505.1 532.5L501.7 534.4L502.9 537.2L503.7 539.7L502.3 543.1L504.5 545.7L507.6 548.4L509.3 551.8L507.5 554.9L508.4 559.8L505.2 562.8L500.5 564.1L494.6 564.3L487.0 563.4L479.7 562.1L473.7 562.4L470.7 559.5L468.0 557.5L463.6 555.0L463.6 551.3L465.7 548.2L469.2 545.7L467.6 542.0L467.7 539.3L472.0 536.5L469.3 535.0L468.0 532.4L465.0 534.8L459.4 530.3L453.9 530.3L448.3 530.3L442.7 532.5L437.2 534.1L431.6 536.2L426.0 536.7L420.5 536.1L414.9 536.1L409.3 535.0L403.8 535.9L398.2 535.1L392.7 532.9L387.1 533.5L381.5 536.7L376.0 534.7L370.4 534.3L364.8 534.6L359.3 532.0L353.7 536.3L348.1 533.9L342.6 534.7L337.0 533.5L337.4 528.0L335.3 522.5L338.2 516.9L336.7 511.4L333.8 505.9L334.9 500.4L334.3 494.8L336.2 489.3L337.7 483.8L334.4 478.3L334.9 472.4L338.0 470.5L338.7 468.9L340.7 466.6L343.2 467.4L345.7 469.2L348.8 470.0L352.4 468.0L355.2 471.5L358.9 472.4L360.0 468.7L364.6 468.0L363.2 463.3L363.6 458.1L364.8 450.9L365.4 443.5L366.4 437.2L362.8 434.7L361.3 431.2L358.0 433.8L355.3 430.9L351.6 429.3L348.7 431.1L345.8 432.8L342.6 429.9L341.0 431.5L339.5 432.2L335.0 431.8L334.6 428.8L335.8 423.2L333.8 417.7L334.3 412.2L336.9 406.7L335.6 401.1L338.6 395.6L337.7 390.1L337.8 384.6L333.8 379.0L335.9 373.5L337.0 368.0Z"/></clipPath><clipPath id="cut6"><path d="M37.0 533.5L42.6 535.1L48.1 534.8L53.7 536.7L59.3 534.6L64.8 533.9L70.4 532.8L76.0 534.5L81.5 535.7L87.1 533.0L92.7 533.4L98.2 534.9L103.8 534.3L109.3 535.0L114.9 535.1L120.5 535.7L126.0 533.8L131.6 532.4L137.2 530.3L142.7 534.2L148.3 535.8L153.9 534.0L159.4 536.7L165.0 536.7L167.6 532.6L170.4 533.3L170.1 530.1L168.5 527.6L166.7 525.2L166.2 522.2L163.9 519.3L163.4 515.7L163.6 512.0L165.2 508.3L168.0 504.8L172.6 502.3L179.6 504.3L187.0 502.9L194.5 503.6L199.9 505.6L202.4 509.7L206.5 509.0L209.1 511.5L206.3 515.4L203.8 518.1L203.1 520.9L203.5 524.2L204.4 527.5L206.2 530.2L203.3 532.2L204.6 535.0L208.7 535.2L214.6 536.3L220.1 533.5L225.7 533.7L231.3 536.2L236.8 532.5L242.4 533.7L248.0 531.6L253.5 534.6L259.1 536.3L264.7 536.0L270.2 534.4L275.8 531.0L281.3 532.1L286.9 531.8L292.5 531.9L298.0 530.3L303.6 534.4L309.2 534.2L314.7 534.3L320.3 536.1L325.9 536.7L331.4 534.7L337.0 533.5L335.4 539.0L336.9 544.5L339.5 550.1L336.2 555.6L337.3 561.1L338.6 566.6L338.2 572.2L337.0 577.7L338.8 583.2L340.2 588.7L338.1 594.2L336.2 596.9L334.9 598.0L333.9 600.7L331.2 597.3L328.3 597.7L325.3 596.6L322.6 593.6L318.7 596.7L315.8 596.6L313.2 597.9L310.2 599.2L310.0 603.9L309.9 609.3L310.1 616.4L308.8 623.7L310.6 628.8L309.1 633.7L310.7 637.6L314.5 639.4L318.7 637.8L322.3 638.9L325.7 637.4L329.1 637.4L331.8 637.0L333.4 633.0L335.0 635.4L334.1 637.6L335.9 638.4L337.4 643.8L340.2 649.3L336.2 654.8L338.5 660.3L340.2 665.9L340.2 671.4L338.7 676.9L336.7 682.4L334.3 688.0L335.6 693.5L337.0 699.0L331.4 698.9L325.9 695.9L320.3 696.5L314.8 698.3L309.2 696.6L303.7 696.7L298.1 698.8L292.6 698.1L287.0 701.5L281.4 701.7L275.9 702.2L270.3 700.8L264.8 696.8L259.2 698.5L253.7 699.4L248.1 700.4L242.6 701.4L237.0 701.2L231.4 697.4L225.9 698.0L220.3 695.8L214.8 696.7L209.2 695.8L203.7 696.4L198.1 698.3L192.6 698.3L187.0 698.1L181.4 701.2L175.9 701.9L170.3 702.2L164.8 702.2L159.2 701.6L153.7 695.4L148.1 692.3L142.6 695.0L137.0 700.9L131.4 694.6L125.9 692.0L120.3 690.8L114.8 695.8L109.2 695.8L103.7 696.6L98.1 697.9L92.6 700.4L87.0 701.8L81.4 702.2L75.9 700.5L70.3 696.5L64.8 699.6L59.2 702.2L53.7 700.4L48.1 702.2L42.6 700.8L37.0 699.0L36.1 693.5L38.4 688.0L40.2 682.5L40.1 676.9L37.8 671.4L37.3 665.9L34.9 660.4L35.8 654.9L39.4 649.4L38.0 643.8L39.7 638.3L37.2 632.8L35.2 627.3L35.2 621.8L39.2 616.2L37.0 610.7L35.5 605.2L37.5 599.7L39.7 594.2L37.6 588.7L38.2 583.1L37.4 577.6L37.1 572.1L38.9 566.6L36.6 561.1L35.8 555.6L35.1 550.0L34.9 544.5L35.6 539.0L37.0 533.5Z"/></clipPath><clipPath id="cut7"><path d="M337.0 533.5L342.6 534.7L348.1 533.9L353.7 536.3L359.3 532.0L364.8 534.6L370.4 534.3L376.0 534.7L381.5 536.7L387.1 533.5L392.7 532.9L398.2 535.1L403.8 535.9L409.3 535.0L414.9 536.1L420.5 536.1L426.0 536.7L431.6 536.2L437.2 534.1L442.7 532.5L448.3 530.3L453.9 530.3L459.4 530.3L465.0 534.8L468.0 532.4L469.3 535.0L472.0 536.5L467.7 539.3L467.6 542.0L469.2 545.7L465.7 548.2L463.6 551.3L463.6 555.0L468.0 557.5L470.7 559.5L473.7 562.4L479.7 562.1L487.0 563.4L494.6 564.3L500.5 564.1L505.2 562.8L508.4 559.8L507.5 554.9L509.3 551.8L507.6 548.4L504.5 545.7L502.3 543.1L503.7 539.7L502.9 537.2L501.7 534.4L505.1 532.5L508.8 532.0L514.6 531.5L520.1 532.8L525.7 533.4L531.3 533.6L536.8 536.7L542.4 536.7L548.0 534.0L553.5 536.1L559.1 533.8L564.7 536.4L570.2 532.3L575.8 531.7L581.3 535.3L586.9 535.5L592.5 535.9L598.0 532.9L603.6 530.8L609.2 534.9L614.7 531.5L620.3 530.3L625.9 531.3L631.4 534.0L637.0 533.5L635.5 539.0L633.8 544.5L633.8 550.0L633.8 555.6L633.8 561.1L634.1 566.6L633.8 572.1L638.3 577.6L634.6 583.1L638.8 588.7L638.5 594.2L637.4 599.7L637.1 605.2L638.1 610.7L637.6 616.2L638.5 621.8L636.8 627.3L639.9 632.8L639.6 638.3L637.5 643.8L637.5 649.4L640.2 654.9L639.0 660.4L635.4 665.9L636.0 671.4L635.0 676.9L636.6 682.5L633.8 688.0L635.9 693.5L637.0 699.0L631.4 697.2L625.9 695.8L620.3 697.8L614.8 700.9L609.2 697.1L603.7 697.5L598.1 701.8L592.6 699.3L587.0 696.1L581.4 696.0L575.9 697.4L570.3 700.9L564.8 702.0L559.2 700.5L553.7 696.8L548.1 695.8L542.6 696.5L537.0 696.7L531.4 699.0L525.9 696.3L520.3 699.8L514.8 695.8L509.2 697.6L503.7 700.2L498.1 696.9L492.6 696.0L487.0 697.1L481.4 699.8L475.9 696.6L470.3 700.0L464.8 701.8L459.2 702.0L453.7 700.1L448.1 695.8L442.6 695.8L437.0 695.8L431.4 698.1L425.9 700.2L420.3 697.0L414.8 698.4L409.2 697.3L403.7 698.5L398.1 702.2L392.6 700.2L387.0 701.3L381.4 697.5L375.9 700.4L370.3 701.0L364.8 700.3L359.2 700.1L353.7 695.9L348.1 698.2L342.6 700.4L337.0 699.0L335.6 693.5L334.3 688.0L336.7 682.4L338.7 676.9L340.2 671.4L340.2 665.9L338.5 660.3L336.2 654.8L340.2 649.3L337.4 643.8L335.9 638.4L334.1 637.6L335.0 635.4L333.4 633.0L331.8 637.0L329.1 637.4L325.7 637.4L322.3 638.9L318.7 637.8L314.5 639.4L310.7 637.6L309.1 633.7L310.6 628.8L308.8 623.7L310.1 616.4L309.9 609.3L310.0 603.9L310.2 599.2L313.2 597.9L315.8 596.6L318.7 596.7L322.6 593.6L325.3 596.6L328.3 597.7L331.2 597.3L333.9 600.7L334.9 598.0L336.2 596.9L338.1 594.2L340.2 588.7L338.8 583.2L337.0 577.7L338.2 572.2L338.6 566.6L337.3 561.1L336.2 555.6L339.5 550.1L336.9 544.5L335.4 539.0L337.0 533.5Z"/></clipPath></defs></svg>
+
+  <div class="cart" role="status" aria-label="Подарок с пазлами" hidden>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v9H4zM3 8h18v4H3zM12 8v13M12 8C9 8 6.5 6.5 7.5 4.5S11.5 4 12 8c.5-4 3.500-5.500 4.500-3.500S15 8 12 8z"/></svg>
+    <b>0</b>
+  </div>
+  <div class="gate" hidden>
+    <button type="button" class="open tree" aria-label="Открыть открытку"><img src="favicon.svg" alt=""></button>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+
+<script>
+  const video = document.querySelector('video');
+  const canvas = document.querySelector('canvas[aria-hidden]');
+  const ctx = canvas.getContext('2d');
+  const colors = ['#ffd166', '#ef476f', '#06d6a0', '#4cc9f0', '#fff8ec', '#ff8c42'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = () => colors[Math.floor(Math.random() * colors.length)];
+  let parts = [], running = false;
+
+  function resize() {
+    const d = devicePixelRatio || 1;
+    canvas.width = innerWidth * d;
+    canvas.height = innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  function confetti() {
+    for (let i = 0; i < 260; i++) {
+      parts.push({ x: rand(0, innerWidth), y: rand(-innerHeight, -10),
+                   vx: rand(-1.5, 1.5), vy: rand(2, 5), g: .01, drag: .995,
+                   life: 500, color: pick(), rot: rand(0, 6), spin: rand(-.2, .2) });
+    }
+    start();
+  }
+
+  function start() {
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 20);
+    for (const p of parts) {
+      p.vx *= p.drag; p.vy = p.vy * p.drag + p.g;
+      p.x += p.vx; p.y += p.vy; p.life--;
+      ctx.globalAlpha = Math.min(1, p.life / 40);
+      ctx.fillStyle = p.color;
+      p.rot += p.spin;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillRect(-5, -3, 10, 6); ctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(tick);
+    else running = false;
+  }
+
+  // Звук включён, пока его не выключат значком
+  const soundBtn = document.querySelector('.sound');
+  let wantSound = true;
+
+  const clips = [...document.querySelectorAll('.clip')];
+  const clip = clips[0];
+  let active = video; // чьё видео сейчас звучит
+  function applySound() {
+    for (const v of [video, ...clips]) v.muted = !(wantSound && active === v);
+    showSound();
+  }
+  function showSound() {
+    soundBtn.classList.toggle('off', !wantSound);
+    soundBtn.setAttribute('aria-label', wantSound ? 'Выключить звук' : 'Включить звук');
+  }
+  video.addEventListener('volumechange', showSound);
+
+  // Браузер может запретить звук до первого касания: тогда играем без него
+  // Тогда показываем заставку: одно нажатие, и открытка начинается со звуком
+  const gate = document.querySelector('.gate');
+  video.play().catch(() => {
+    gate.hidden = false;
+  });
+  gate.addEventListener('click', () => {
+    gate.hidden = true;
+    applySound();
+    active.play().catch(() => {});
+  });
+
+  soundBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    wantSound = active.muted;
+    applySound();
+    active.play().catch(() => {});
+  });
+
+  // Первый клик в любом месте включает звук, если браузер его не дал
+  document.addEventListener('click', () => {
+    if (wantSound && active.muted && gate.hidden) { applySound(); active.play().catch(() => {}); }
+  });
+
+  clips.forEach(v => { v.muted = true; });
+  // Safari разрешает звук другим видео, только если тронуть их во время клика
+  const unlocked = new Set();
+  document.addEventListener('click', () => {
+    for (const v of clips) {
+      if (unlocked.has(v) || active === v) continue;
+      unlocked.add(v);
+      v.play().then(() => { if (active !== v) { v.pause(); v.currentTime = 0; } }).catch(() => unlocked.delete(v));
+    }
+  }, true);
+
+  function switchTo(next) {
+    if (active === next) return;
+    active.pause();
+    active = next;
+    if (next !== video) next.currentTime = 0;
+    applySound();
+    next.play().catch(() => { next.muted = true; next.play().catch(() => {}); });
+  }
+  // Музыка каждого видео играет, пока не долистали до следующего
+  const tracks = [[document.querySelector('.hero'), video],
+                  ...[...document.querySelectorAll('.break')].map(el => [el, el.querySelector('.clip')])];
+  function followScroll() {
+    let own = video;
+    for (const [el, v] of tracks) if (!el.hidden && el.getBoundingClientRect().top < innerHeight / 2) own = v;
+    switchTo(own);
+    // долистали до видео, которого ещё не видели: значок звука подпрыгивает
+    if (own !== video && !met.has(own)) { met.add(own); hop(); }
+  }
+  const met = new Set();
+  let hopping = 0;
+  const calm = () => { clearTimeout(hopping); soundBtn.classList.remove('hop'); };
+  function hop() {
+    calm();
+    void soundBtn.offsetWidth; // чтобы анимация началась заново
+    soundBtn.classList.add('hop');
+    hopping = setTimeout(calm, 6000);
+  }
+  soundBtn.addEventListener('click', calm);
+  addEventListener('scroll', followScroll, { passive: true });
+
+  // Уехали с первого экрана: оставшиеся конфетти убираем
+  new IntersectionObserver(([e]) => { if (e.intersectionRatio < .5) parts.length = 0; }, { threshold: [0, .5] })
+    .observe(document.querySelector('.hero'));
+
+  // Две версии текстов: до Нового года и после (по часам компьютера)
+  const texts = {
+    before: {
+      wish: 'С наступающим Новым годом тебя!', date: '31.12.2026', year: 'Этот',
+      tab: 'С наступающим, Бубанёк!',
+      title: 'Привет, Бубанёк!',
+      question: 'Ты готов встречать Новый год?',
+      story: 'Мы тут с Лизонькой решили не дать тебе заскучать в эту ночь и «замучить» тебя поиском новогоднего подарка.',
+      joke: 'Но кое-что всё равно придётся сделать, чтобы его найти 😜 Погнали?'
+    },
+    after: {
+      wish: 'С наступившим Новым годом тебя!', date: '01.01.2027', year: 'Прошлый',
+      tab: 'С Новым годом, Бубанёк!',
+      title: 'С Новым годом, Бубанёк!',
+      question: 'Пора получить подарок. Ты готов?',
+      story: 'Мы тут с Лизонькой решили не дать тебе заскучать после боя курантов и «замучить» тебя поиском новогоднего подарка.',
+      joke: 'Но кое-что всё равно придётся сделать, чтобы его найти 😜 Погнали?'
+    }
+  };
+
+  // Январь = Новый год уже наступил. Для проверки: ?mode=before или ?mode=after
+  const forced = new URLSearchParams(location.search).get('mode');
+  function showTexts() {
+    const mode = texts[forced] ? forced : (new Date().getMonth() === 0 ? 'after' : 'before');
+    for (const el of document.querySelectorAll('[data-text]')) {
+      const text = texts[mode][el.dataset.text];
+      if (el.textContent !== text) el.textContent = text; // меняем только в полночь, иначе сбиваются анимации
+    }
+    document.title = texts[mode].tab;
+  }
+  showTexts();
+  setInterval(showTexts, 1000); // тексты сменятся сами в полночь
+
+  // «Да!»: конфетти поверх, затем стрелка и возможность листать вниз
+  history.scrollRestoration = 'manual';
+  const screens = document.querySelectorAll('.next');
+  const arrows = document.querySelectorAll('.down');
+  document.querySelectorAll('.yes').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      if (i === 0) confetti(); // конфетти только на первом экране
+      screens[i].hidden = false;
+      setTimeout(() => arrows[i].classList.add('show'), 900);
+    });
+    arrows[i].addEventListener('click', () => screens[i].scrollIntoView({ behavior: 'smooth' }));
+  });
+
+  // Текст на следующих экранах проявляется, когда до него долистали
+  const observer = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) e.target.classList.add('seen');
+  }, { threshold: .3 });
+
+  screens.forEach(screen => {
+    observer.observe(screen);
+    for (let i = 0; i < 50; i++) {
+      const flake = document.createElement('span');
+      const size = rand(2, 6) + 'px';
+      flake.className = 'snow';
+      Object.assign(flake.style, {
+        left: rand(0, 100) + '%', width: size, height: size, opacity: rand(.2, .7),
+        animationDuration: rand(8, 18) + 's', animationDelay: -rand(0, 18) + 's'
+      });
+      screen.prepend(flake);
+    }
+  });
+
+  // ===== Задание 1: покер =====
+  const ROUND_MS = 3000;    // на одну раздачу (сделать легче или сложнее — менять здесь)
+  const PASS = 7;           // сколько из 10 нужно для звёздочки
+  const NAMES = {
+    royal: 'Роял-флеш', sflush: 'Стрит-флеш', quads: 'Каре', full: 'Фулл-хаус', flush: 'Флеш',
+    straight: 'Стрит', trips: 'Тройка', twopair: 'Две пары', pair: 'Пара', high: 'Старшая карта'
+  };
+  const SIMILAR = { // неверные варианты берём из похожих комбинаций
+    royal: ['sflush', 'flush', 'straight'], sflush: ['royal', 'flush', 'straight'],
+    quads: ['full', 'trips', 'twopair'], full: ['trips', 'twopair', 'quads'],
+    flush: ['sflush', 'straight', 'royal'], straight: ['flush', 'sflush', 'high'],
+    trips: ['twopair', 'full', 'pair'], twopair: ['pair', 'full', 'trips'],
+    pair: ['twopair', 'trips', 'high'], high: ['pair', 'straight', 'flush']
+  };
+  const SUITS = ['♠', '♥', '♦', '♣'];
+  const FACE = { 11: 'В', 12: 'Д', 13: 'К', 14: 'Т' };
+  const shuffle = a => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const ranks = () => shuffle([2,3,4,5,6,7,8,9,10,11,12,13,14]);
+  const suits = () => shuffle([0,1,2,3]);
+
+  function isStraight(r) {
+    const v = [...r].sort((a, b) => a - b);
+    return new Set(v).size === 5 && (v[4] - v[0] === 4 || v.join() === '2,3,4,5,14');
+  }
+
+  function makeHand(type) {
+    const cards = (rs, ss) => rs.map((r, i) => ({ r, s: ss[i] }));
+    const one = suits()[0], s = suits();
+    const mixed = () => shuffle([s[0], s[1], s[2], s[3], s[0]]); // не меньше четырёх мастей
+    const run = top => [top, top - 1, top - 2, top - 3, top - 4];
+    const low = () => 6 + Math.floor(Math.random() * 8); // старшая карта стрита: 6–К
+    let r = ranks(), hand;
+    if (type === 'royal') hand = cards(run(14), Array(5).fill(one));
+    else if (type === 'sflush') hand = cards(run(low()), Array(5).fill(one));
+    else if (type === 'straight') hand = cards(run(low()), mixed());
+    else if (type === 'quads') hand = cards([r[0], r[0], r[0], r[0], r[1]], [0, 1, 2, 3, one]);
+    else if (type === 'full') hand = cards([r[0], r[0], r[0], r[1], r[1]], [s[0], s[1], s[2], ...suits().slice(0, 2)]);
+    else if (type === 'trips') hand = cards([r[0], r[0], r[0], r[1], r[2]], [s[0], s[1], s[2], s[3], s[0]]);
+    else if (type === 'twopair') hand = cards([r[0], r[0], r[1], r[1], r[2]], [s[0], s[1], s[2], s[3], s[0]]);
+    else if (type === 'pair') hand = cards([r[0], r[0], r[1], r[2], r[3]], [s[0], s[1], s[2], s[3], s[0]]);
+    else {
+      do { r = ranks().slice(0, 5); } while (isStraight(r));
+      hand = cards(r, type === 'flush' ? Array(5).fill(one) : mixed());
+    }
+    return hand.sort((a, b) => b.r - a.r);
+  }
+
+  const q = sel => document.querySelector('.game ' + sel);
+  const game = { queue: [], score: 0, answer: null, left: 0, round: 0, last: 0, frame: 0, locked: true };
+
+  function showStats() {
+    q('.fill').style.width = game.score * 10 + '%';
+    q('.progress').setAttribute('aria-valuenow', game.score * 10);
+    q('.score').textContent = `Верно: ${game.score} из 10`;
+    q('.time').textContent = `⏱ ${Math.ceil(game.left / 1000)} с`;
+  }
+
+  function startGame() {
+    cancelAnimationFrame(game.frame);
+    Object.assign(game, { queue: shuffle(Object.keys(NAMES)), score: 0, left: ROUND_MS * 10 });
+    q('.intro').hidden = q('.result').hidden = true;
+    q('.play').hidden = false;
+    deal();
+  }
+
+  function deal() {
+    if (!game.queue.length || game.left <= 0) return finish();
+    const type = game.queue.pop();
+    game.answer = type;
+    game.round = Math.min(ROUND_MS, game.left);
+    game.locked = false;
+    q('.hand').innerHTML = makeHand(type).map(c =>
+      `<div class="pc${c.s === 1 || c.s === 2 ? ' red' : ''}"><b>${FACE[c.r] || c.r}</b><i>${SUITS[c.s]}</i></div>`).join('');
+    const options = shuffle([type, ...shuffle([...SIMILAR[type]]).slice(0, 2)]);
+    q('.answers').replaceChildren(...options.map(key => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = NAMES[key]; b.dataset.key = key;
+      b.addEventListener('click', () => answer(key));
+      return b;
+    }));
+    showStats();
+    game.last = performance.now();
+    game.frame = requestAnimationFrame(run);
+  }
+
+  // Время идёт, только пока карты на столе
+  function run(now) {
+    const dt = Math.max(0, now - game.last);
+    game.last = now;
+    game.round -= dt; game.left -= dt;
+    q('.clock div').style.width = Math.max(0, game.round / ROUND_MS * 100) + '%';
+    q('.time').textContent = `⏱ ${Math.ceil(Math.max(0, game.left) / 1000)} с`;
+    if (game.round <= 0) answer(null);
+    else game.frame = requestAnimationFrame(run);
+  }
+
+  function answer(key) {
+    if (game.locked) return;
+    game.locked = true;
+    cancelAnimationFrame(game.frame);
+    if (key === game.answer) game.score++;
+    for (const b of q('.answers').children) {
+      if (b.dataset.key === game.answer) b.classList.add('right');
+      else if (b.dataset.key === key) b.classList.add('wrong');
+    }
+    showStats();
+    setTimeout(deal, 500);
+  }
+
+  function finish() {
+    const win = game.score >= PASS;
+    q('.play').hidden = true;
+    q('.result').hidden = false;
+    q('.big').textContent = `${game.score * 10}%`;
+    q('.verdict').textContent =
+      game.score >= 9 ? 'Ого, нифига себе, вот это ты покер-мастер! Пока Лизонька будет спать, сгоняем с тобой в покерный клуб.' :
+      win ? 'Видно, что ты что-то смыслишь, но, кажется, вам с Лизонькой стоит ещё немного бабосиков спустить на игру, чтобы быстрее реагировать.' :
+      'Давай, соберись, мне столько про тебя рассказывали.';
+    q('.again').hidden = win;
+    if (win) {
+      cart.hidden = false;
+      screens[2].hidden = screens[3].hidden = false;
+      document.querySelector('.game-down').classList.add('show');
+    }
+  }
+
+  q('.start').addEventListener('click', startGame);
+  q('.again').addEventListener('click', startGame);
+  document.querySelector('.game-down').addEventListener('click', () => screens[2].scrollIntoView({ behavior: 'smooth' }));
+  addEventListener('keydown', e => { // клавиши 1, 2, 3 на компьютере
+    const b = q('.answers').children[e.key - 1];
+    if (b && !q('.play').hidden) b.click();
+  });
+  showStats();
+  q('.time').textContent = '⏱ 30 с';
+
+  // ===== Корзина с пазлами =====
+  const cart = document.querySelector('.cart');
+  let pieces = 0;
+  function collect(screen) {
+    screen.querySelectorAll('.piece').forEach((piece, i) => setTimeout(() => {
+      const from = piece.getBoundingClientRect(), to = cart.getBoundingClientRect();
+      const ghost = piece.cloneNode(true); // копия улетает, сам пазл остаётся
+      ghost.classList.add('fly');
+      Object.assign(ghost.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+      document.body.append(ghost);
+      ghost.getBoundingClientRect();
+      ghost.style.transform = `translate(${to.left + to.width / 2 - from.left - from.width / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(.2)`;
+      ghost.style.opacity = 0;
+      setTimeout(() => {
+        ghost.remove();
+        cart.querySelector('b').textContent = ++pieces;
+        cart.classList.remove('bump'); void cart.offsetWidth; cart.classList.add('bump');
+      }, 1150);
+    }, 1200 + i * 350));
+  }
+  const rewardWatch = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { rewardWatch.unobserve(e.target); e.target.classList.add('collected'); collect(e.target); }
+  }, { threshold: .6 });
+  document.querySelectorAll('.reward').forEach(el => rewardWatch.observe(el));
+  const goTo = i => screens[i].scrollIntoView({ behavior: 'smooth' });
+  document.querySelector('.to-pc').addEventListener('click', () => goTo(3));
+  document.querySelector('.pc-down').addEventListener('click', () => goTo(4));
+  document.querySelector('.to-end').addEventListener('click', () => goTo(5));
+  document.querySelector('.to-tennis').addEventListener('click', () => goTo(6));
+  document.querySelector('.tennis-down').addEventListener('click', () => goTo(7));
+  document.querySelector('.to-final').addEventListener('click', () => goTo(8));
+  document.querySelector('.to-next').addEventListener('click', () => goTo(9));
+  document.querySelector('.run-down').addEventListener('click', () => goTo(10));
+  document.querySelector('.to-last').addEventListener('click', () => goTo(11));
+
+  // ===== Задание 2: починка системника =====
+  const COLS = 8, ROWS = 5, SOURCE = 2 * COLS;    // блок питания слева
+  const PARTS = { 7: 'cooler', 23: 'gpu', 39: 'ram', 36: 'disk' };
+  const DIRS = [[0, -1, 1], [1, 0, 2], [0, 1, 4], [-1, 0, 8]]; // вверх, вправо, вниз, влево
+  const ICONS = {
+    psu: '<rect x="14" y="20" width="72" height="60" rx="6" fill="#2b2b30" stroke="#f0c978" stroke-width="3"/><path d="M55 27L37 54h12l-5 20 20-29H51z" fill="#ffd166"/>',
+    cooler: '<rect x="12" y="12" width="76" height="76" rx="8" fill="#9aa3ad"/><circle cx="50" cy="50" r="31" fill="#23262b"/><g class="fan" fill="#4cc9f0"><circle cx="50" cy="50" r="30" fill="none"/><path d="M50 50C40 30 46 20 58 22S60 42 50 50zM50 50C70 40 80 46 78 58S58 60 50 50zM50 50C60 70 54 80 42 78S40 58 50 50zM50 50C30 60 20 54 22 42S42 40 50 50z"/></g><circle cx="50" cy="50" r="7" fill="#fff8ec"/>',
+    gpu: '<rect x="6" y="24" width="88" height="46" rx="7" fill="#c22d27" stroke="#f0c978" stroke-width="3"/><rect x="18" y="71" width="54" height="9" fill="#f0c978"/><g class="fan"><circle cx="31" cy="47" r="17" fill="#23262b"/><path d="M31 47c-9-6-7-14 1-14s6 9-1 14zm0 0c6-9 14-7 14 1s-9 6-14-1zm0 0c9 6 7 14-1 14s-6-9 1-14zm0 0c-6 9-14 7-14-1s9-6 14 1z" fill="#fff8ec"/></g><g class="fan"><circle cx="69" cy="47" r="17" fill="#23262b"/><path d="M69 47c-9-6-7-14 1-14s6 9-1 14zm0 0c6-9 14-7 14 1s-9 6-14-1zm0 0c9 6 7 14-1 14s-6-9 1-14zm0 0c-6 9-14 7-14-1s9-6 14 1z" fill="#fff8ec"/></g>',
+    disk: '<rect x="12" y="18" width="76" height="64" rx="7" fill="#8d97a5" stroke="#f0c978" stroke-width="3"/><circle cx="47" cy="50" r="23" fill="#dfe6ef"/><circle cx="47" cy="50" r="6" fill="#4b5563"/><path d="M80 30L55 52" stroke="#23262b" stroke-width="6" stroke-linecap="round"/>',
+    ram: '<rect x="8" y="32" width="84" height="34" rx="3" fill="#1f7a4d"/><g fill="#15171a"><rect x="15" y="39" width="14" height="18"/><rect x="34" y="39" width="14" height="18"/><rect x="53" y="39" width="14" height="18"/><rect x="72" y="39" width="14" height="18"/></g><path d="M12 72h76" stroke="#f0c978" stroke-width="10" stroke-dasharray="5 3"/>'
+  };
+  const PART_NAMES = { disk: 'Диск', psu: 'Блок питания', cooler: 'Кулер', gpu: 'Видеокарта', ram: 'Память' };
+  const board = document.querySelector('.board');
+  let tiles = [], solved = false;
+
+  const neighbours = i => DIRS
+    .map(([dx, dy, bit]) => ({ x: i % COLS + dx, y: Math.floor(i / COLS) + dy, bit }))
+    .filter(c => c.x >= 0 && c.x < COLS && c.y >= 0 && c.y < ROWS)
+    .map(c => ({ j: c.y * COLS + c.x, bit: c.bit }));
+  const opposite = bit => bit < 4 ? bit * 4 : bit / 4;
+  const turn = m => ((m << 1) | (m >> 3)) & 15;
+
+  // Строим случайные маршруты от блока питания до деталей, чтобы решение точно было
+  function makeRoutes() {
+    const parent = { [SOURCE]: null };
+    (function walk(i) {
+      for (const n of shuffle(neighbours(i))) {
+        if (n.j in parent) continue;
+        parent[n.j] = i;
+        if (!PARTS[n.j]) walk(n.j); // деталь всегда конец провода
+      }
+    })(SOURCE);
+    const mask = Array(COLS * ROWS).fill(0);
+    for (const end of Object.keys(PARTS).map(Number)) {
+      if (!(end in parent)) return makeRoutes();
+      for (let i = end; parent[i] !== null; i = parent[i]) {
+        const link = neighbours(i).find(n => n.j === parent[i]);
+        mask[i] |= link.bit;
+        mask[parent[i]] |= opposite(link.bit);
+      }
+    }
+    const length = mask.filter(Boolean).length;
+    return length >= 22 && length <= 32 ? mask : makeRoutes();
+  }
+
+  function powered() {
+    const on = new Set([SOURCE]), queue = [SOURCE];
+    while (queue.length) {
+      const i = queue.shift();
+      if (PARTS[i]) continue;
+      for (const n of neighbours(i)) {
+        const out = i === SOURCE || tiles[i].mask & n.bit;
+        const into = PARTS[n.j] || n.j === SOURCE || tiles[n.j].mask & opposite(n.bit);
+        if (out && into && !on.has(n.j)) { on.add(n.j); queue.push(n.j); }
+      }
+    }
+    return on;
+  }
+
+  function sparkAt(bit) {
+    const [x, y] = { 1: [50, 8], 2: [92, 50], 4: [50, 92], 8: [8, 50] }[bit];
+    return `<path class="spark" d="M${x} ${y - 11}l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>`;
+  }
+
+  function update() {
+    const on = powered();
+    tiles.forEach((t, i) => {
+      t.el.classList.toggle('on', on.has(i));
+      if (t.fixed) return;
+      t.el.querySelector('.wire').style.transform = `rotate(${t.turns * 90}deg)`;
+      // искры там, где под током торчит оборванный конец
+      const loose = on.has(i) && !solved ? DIRS.filter(([, , bit]) => t.mask & bit &&
+        !neighbours(i).some(n => n.bit === bit && (PARTS[n.j] || n.j === SOURCE || tiles[n.j].mask & opposite(bit)))) : [];
+      t.el.querySelector('.sparks').innerHTML = loose.map(d => sparkAt(d[2])).join('');
+    });
+    const left = Object.keys(PARTS).filter(i => !on.has(Number(i)));
+    document.querySelector('.pc-status').textContent = left.length
+      ? 'Не работает: ' + left.map(i => PART_NAMES[PARTS[i]].toLowerCase()).join(', ')
+      : '';
+    if (!left.length && !solved) {
+      solved = true;
+      // волна по проводам слева направо, затем табличка
+      tiles.forEach((t, i) => t.el.style.setProperty('--d', (i % COLS) * .12 + 's'));
+      document.querySelector('.pcgame').classList.add('won');
+      tiles.forEach(t => { const sp = t.el.querySelector('.sparks'); if (sp) sp.innerHTML = ''; });
+      screens[4].hidden = screens[5].hidden = screens[6].hidden = false;
+      document.querySelector('.pc-down').classList.add('show');
+    }
+  }
+
+  function buildPc() {
+    const routes = makeRoutes();
+    do {
+      tiles = routes.map((goal, i) => {
+        const part = i === SOURCE ? 'psu' : PARTS[i];
+        if (part) return { fixed: true, part, mask: 0 };
+        const base = goal || shuffle([5, 3])[0]; // пустые клетки забиты лишними кусками
+        const turns = Math.floor(Math.random() * 4);
+        let mask = base;
+        for (let k = 0; k < turns; k++) mask = turn(mask);
+        return { base, mask, turns };
+      });
+    } while (Object.keys(PARTS).some(i => powered().has(Number(i))));
+
+    board.replaceChildren(...tiles.map((t, i) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = t.fixed ? 'tile part' : 'tile';
+      if (t.fixed) {
+        el.setAttribute('aria-label', PART_NAMES[t.part]);
+        el.innerHTML = `<svg viewBox="0 0 100 100">${ICONS[t.part]}</svg>`;
+      } else {
+        const ends = { 1: '50 0', 2: '100 50', 4: '50 100', 8: '0 50' };
+        const d = [1, 2, 4, 8].filter(bit => t.base & bit).map(bit => `M50 50L${ends[bit]}`).join('');
+        el.setAttribute('aria-label', 'Повернуть провод');
+        el.innerHTML = `<svg viewBox="0 0 100 100"><g class="wire"><path d="${d}"/></g><g class="sparks"></g></svg>`;
+        el.addEventListener('click', () => {
+          if (solved) return;
+          t.turns++; t.mask = turn(t.mask);
+          update();
+        });
+      }
+      t.el = el;
+      return el;
+    }));
+    update();
+  }
+  buildPc();
+
+  // ===== Задание 3: чья это фишка? =====
+  const WIKI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  const photoUrl = (dir, file) => `${WIKI}${dir}/${file}/500px-${file}`;
+  const PLAYERS = [
+    { name: 'Джокович', src: photoUrl('d/d1', 'Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg'),
+      tip: 'Выиграл Уимблдон и закусил травой прямо с корта. Без глютена же.',
+      yes: 'Да! Веганский перекус чемпиона.' },
+    { name: 'Надаль', src: photoUrl('7/71', 'Rafael_Nadal_en_2024_%28cropped%29.jpg'),
+      tip: 'Поправил шорты, выставил бутылочки этикетками к корту. Теперь можно и поиграть.',
+      yes: 'Да! Бутылочки руками не трогать.' },
+    { name: 'Федерер', src: photoUrl('1/11', 'Roger_Federer_2015_%28cropped%29.jpg'),
+      tip: '8 Уимблдонов, и ни разу не растрепался. Даже потеет элегантно.',
+      yes: 'Да! Маэстро поправил бы тебе воротничок.' },
+    { name: 'Алькарас', src: photoUrl('d/d4', '25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Carlos_Alcaraz_-_240422_192324_%28cropped%29.jpg'),
+      tip: 'Замахивается так, будто убьёт мяч, а сам нежно роняет его за сетку.',
+      yes: 'Да! Укороченный удар, коварный, как кот у миски.' },
+    { name: 'Синнер', src: photoUrl('6/64', 'Jannik_Sinner_2025_US_Open.jpg'),
+      tip: 'В 8 лет был чемпионом Италии по горным лыжам, а потом решил, что махать ракеткой теплее.',
+      yes: 'Да! Палки сдал, ракетку взял.' }
+  ];
+  const NOPE = [
+    'Мимо! Он такого про себя не слышал и уже звонит адвокату.',
+    'Неа. Смотрю на тебя с осуждением.',
+    'Не он! Тренер закрыл лицо полотенцем.',
+    'Ошибочка. Лизонька делает вид, что вы не знакомы.'
+  ];
+  const tq = sel => document.querySelector('.tennis ' + sel);
+  const oneOf = a => a[Math.floor(Math.random() * a.length)];
+  const judge = { n: 0, score: 0 };            // score — сколько карточек на месте
+  let picked = null;                           // выбранное нажатием: {kind, pl}
+  const say = text => { tq('.tennis-say').textContent = text; };
+  function hud() { tq('.tennis-hud').textContent = `Угадано: ${judge.score} из ${PLAYERS.length}`; }
+
+  const node = (kind, pl) => kind === 'card' ? pl.card : pl.el;
+  const other = kind => kind === 'card' ? 'photo' : 'card';
+  const isDone = pl => pl.el.classList.contains('done');
+  const unpick = () => PLAYERS.forEach(p => { p.card.classList.remove('picked'); p.el.classList.remove('picked'); });
+
+  function settle(pl) {
+    pl.el.classList.add('done');
+    pl.el.querySelector('span').textContent = pl.name;
+    pl.card.classList.add('gone');
+  }
+
+  // card — чья карточка, photo — на чьё фото; wrong — что трясти при ошибке
+  function place(card, photo, wrong) {
+    if (isDone(card) || isDone(photo)) return;
+    picked = null;
+    unpick();
+    if (card !== photo) {
+      say(oneOf(NOPE));
+      wrong.classList.remove('no'); void wrong.offsetWidth; wrong.classList.add('no');
+      return;
+    }
+    settle(photo);
+    judge.score++;
+    hud();
+    say(photo.yes);
+    if (judge.score === PLAYERS.length) tennisWin();
+  }
+  const match = (kind, from, to) => kind === 'card' ? place(from, to, to.el) : place(to, from, to.card);
+
+  // что лежит под пальцем: при переносе карточки ищем фото, и наоборот
+  const under = (kind, x, y) => {
+    const hit = document.elementFromPoint(x, y);
+    return PLAYERS.find(p => node(kind, p).contains(hit) && !isDone(p));
+  };
+  const hover = (kind, target) => PLAYERS.forEach(p => {
+    p.card.classList.toggle('over', kind === 'card' && p === target);
+    p.el.classList.toggle('over', kind === 'photo' && p === target);
+  });
+
+  let endDrag = null;                          // отменяет текущий перенос
+  function draggable(kind, pl) {
+    const el = node(kind, pl);
+    let dragged = false;
+    el.addEventListener('pointerdown', e => {
+      dragged = false;
+      if (isDone(pl) || e.button > 0) return;
+      endDrag?.();                             // на всякий случай убираем прошлый перенос
+      const start = [e.clientX, e.clientY];
+      const listen = new AbortController();
+      let ghost = null;
+      endDrag = () => { listen.abort(); ghost?.remove(); hover(); endDrag = null; };
+      // слушаем всё окно: отпускание не потеряется, где бы ни был курсор
+      const on = (type, fn) => addEventListener(type, fn, { signal: listen.signal });
+      on('pointermove', ev => {
+        if (ev.pointerType === 'mouse' && ev.buttons === 0) return endDrag(); // кнопку уже отпустили
+        if (!ghost && Math.hypot(ev.clientX - start[0], ev.clientY - start[1]) < 8) return;
+        if (!ghost) {
+          dragged = true;
+          ghost = document.createElement(kind === 'card' ? 'div' : 'img');
+          ghost.className = kind === 'card' ? 'ghost' : 'ghost pic';
+          if (kind === 'card') ghost.textContent = pl.tip; else ghost.src = pl.src;
+          document.body.append(ghost);
+        }
+        ghost.style.left = ev.clientX + 'px';
+        ghost.style.top = ev.clientY + 'px';
+        hover(other(kind), under(other(kind), ev.clientX, ev.clientY));
+      });
+      on('pointerup', ev => {
+        const target = ghost && under(other(kind), ev.clientX, ev.clientY);
+        endDrag();
+        if (target) match(kind, pl, target);
+      });
+      for (const type of ['pointercancel', 'blur', 'contextmenu', 'dragstart']) on(type, () => endDrag());
+    });
+    el.addEventListener('click', () => {
+      if (dragged || isDone(pl)) return;
+      if (picked && picked.kind !== kind) return match(picked.kind, picked.pl, pl);
+      unpick();
+      picked = { kind, pl };
+      el.classList.add('picked');
+      say(kind === 'card' ? 'Теперь нажми на фото того, про кого это.' : 'Теперь нажми на карточку про него.');
+    });
+  }
+
+  for (const pl of shuffle([...PLAYERS])) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'player';
+    el.setAttribute('aria-label', 'Фото теннисиста');
+    el.innerHTML = `<img src="${pl.src}" alt="" draggable="false"><span></span>`;
+    tq('.players').append(el);
+    pl.el = el;
+  }
+  for (const pl of shuffle([...PLAYERS])) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'tip';
+    card.textContent = pl.tip;
+    tq('.tips').append(card);
+    pl.card = card;
+  }
+  PLAYERS.forEach(pl => { draggable('card', pl); draggable('photo', pl); });
+  hud();
+
+  function tennisWin() {
+    PLAYERS.forEach(settle);
+    judge.score = PLAYERS.length;
+    hud();
+    say('');
+    document.querySelector('.game.tennis').classList.add('won');
+    screens[7].hidden = screens[8].hidden = screens[9].hidden = false;
+    document.querySelector('.tennis-down').classList.add('show');
+  }
+
+  // ===== Задание 4: забег по лабиринту =====
+  const MAZE = ['#######################','#.....................#','#.###.####.#.####.###.#','#.#.................#.#','#...##.###.#.###.##...#','##.....#.......#.....##','#...##...#####...##...#','#.#....#.......#....#.#','#.###.##.#.#.#.##.###.#','#.....................#','#######################'];
+  const CELL = 60, GOAL = 60, RUN_SPEED = 5.4, FOE_SPEED = 3.9, SMART = .72, FLEX = 1.7;
+  const CORNERS = [[1, 1], [21, 1], [1, 9], [21, 9]];
+  const DIR = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+  const BACK = { left: 'right', right: 'left', up: 'down', down: 'up' };
+  const rq = sel => document.querySelector('.runner ' + sel);
+  const maze = rq('.maze'), c = maze.getContext('2d');
+  const open = (x, y) => MAZE[y]?.[x] === '.';
+  const FREE = MAZE.flatMap((row, y) => [...row].map((v, x) => v === '.' ? [x, y] : null).filter(Boolean));
+  const R = { on: false, visible: false, got: 0, lives: 3, dots: new Set(), safe: 0, hero: null, foes: [], face: 1, last: 0, frame: 0, step: 0 };
+
+  const mover = (x, y, speed) => ({ x, y, t: 0, dir: null, want: null, speed, face: 1 });
+  const where = m => { const [dx, dy] = m.dir ? DIR[m.dir] : [0, 0]; return [m.x + dx * m.t, m.y + dy * m.t]; };
+
+  function places() {
+    R.hero = mover(11, 9, RUN_SPEED);
+    R.foes = [mover(1, 1, FOE_SPEED), mover(21, 1, FOE_SPEED * .92), mover(11, 1, FOE_SPEED * .84)];
+    R.safe = 1.5;
+  }
+  function reset() {
+    Object.assign(R, { got: 0, lives: 3, step: 0, won: 0, cans: [[1, 9], [21, 9]].map(cell => ({ cell, wait: 0 })), flex: 0, dots: new Set(FREE.map(String)) });
+    R.dots.delete('11,9');
+    places();
+  }
+
+  function move(m, dt, choose) {
+    if (m.dir && m.want === BACK[m.dir]) { // развернуться можно сразу
+      const [dx, dy] = DIR[m.dir];
+      m.x += dx; m.y += dy; m.t = 1 - m.t; m.dir = m.want;
+    }
+    let left = m.speed * dt;
+    while (left > 0) {
+      if (!m.dir || m.t === 0) {
+        choose?.(m);
+        const can = d => d && open(m.x + DIR[d][0], m.y + DIR[d][1]);
+        m.dir = can(m.want) ? m.want : can(m.dir) ? m.dir : null;
+        if (!m.dir) return;
+      }
+      const go = Math.min(left, 1 - m.t);
+      m.t += go; left -= go;
+      if (m.t >= 1 - 1e-9) {
+        m.x += DIR[m.dir][0]; m.y += DIR[m.dir][1]; m.t = 0;
+        if (m === R.hero) eat();
+      }
+    }
+  }
+  function chase(f) { // половину времени гонится за бегуном, половину бродит
+    let ways = Object.keys(DIR).filter(d => open(f.x + DIR[d][0], f.y + DIR[d][1]));
+    if (ways.length > 1 && f.dir) ways = ways.filter(d => d !== BACK[f.dir]);
+    const [hx, hy] = where(R.hero);
+    const far = d => Math.abs(f.x + DIR[d][0] - hx) + Math.abs(f.y + DIR[d][1] - hy);
+    f.want = Math.random() < SMART ? ways.sort((a, b) => far(a) - far(b))[0] : ways[Math.floor(Math.random() * ways.length)];
+  }
+
+  const tell = text => { rq('.run-say').textContent = text; };
+  const stats = () => { rq('.run-hud').textContent = `Мандарины ${R.got}/${GOAL} · Жизни ${'♥'.repeat(R.lives)}${'♡'.repeat(3 - R.lives)}`; };
+
+  function eat() {
+    const key = String([R.hero.x, R.hero.y]);
+    if (R.dots.delete(key)) R.got++;
+    const can = R.cans.find(k => !k.wait && key === String(k.cell));
+    if (can) { // протеин: остановка и бицепсы
+      tell(R.lives < 3 ? 'Протеин! Жизнь вернулась, бицепс тоже.' : 'Протеин впрок. Смотрите, какой бицепс!');
+      R.lives = Math.min(3, R.lives + 1);
+      can.wait = 10; R.flex = FLEX;
+    }
+    stats();
+  }
+
+  function tickRun(dt) {
+    R.step += dt;
+    if (R.flex > 0) { // пока он красуется, голуби вежливо ждут
+      R.flex -= dt;
+      if (R.flex <= 0) R.safe = Math.max(R.safe, .8);
+      return;
+    }
+    R.safe = Math.max(0, R.safe - dt);
+    move(R.hero, dt);
+    if (R.got >= GOAL) return runWin();
+    // выпитая банка через 10 секунд появляется в свободном углу
+    for (const can of R.cans) {
+      if (!can.wait || (can.wait -= dt) > 0) continue;
+      const taken = R.cans.filter(k => k !== can).map(k => String(k.cell));
+      const [hx, hy] = where(R.hero);
+      const free = CORNERS.filter(c => !taken.includes(String(c)) && Math.abs(c[0] - hx) + Math.abs(c[1] - hy) > 6);
+      can.cell = free[Math.floor(Math.random() * free.length)];
+      can.wait = 0;
+    }
+    for (const f of R.foes) {
+      if (R.safe < .6) move(f, dt, chase);
+      if (f.dir === 'left') f.face = -1;
+      if (f.dir === 'right') f.face = 1;
+      const [fx, fy] = where(f), [hx, hy] = where(R.hero);
+      if (R.safe > 0 || Math.hypot(fx - hx, fy - hy) > .65) continue;
+      R.lives--;
+      tell(['Голубь клюнул прямо в пучок!', 'Голубь отобрал мандарин и твоё достоинство.', 'Курлык! Тебя догнали.'][R.lives % 3]);
+      stats();
+      if (R.lives <= 0) return lose();
+      places();
+      return;
+    }
+  }
+
+  function runner(x, y) {
+    const moving = R.on && R.hero.dir;
+    const a = R.step * 17;                              // фаза шага
+    const bob = moving ? -Math.abs(Math.sin(a)) * 5 : Math.sin(R.step * 3) * 1.2;
+    c.save(); c.translate(x, y); c.scale(R.face * 1.5, 1.5);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.fillStyle = 'rgba(63,35,20,.2)'; c.beginPath(); c.ellipse(0, 23, 15, 4, 0, 0, 7); c.fill();
+    if (moving) for (let i = 0; i < 3; i++) {          // облачка снега из-под кроссовок
+      const k = (R.step * 3 + i / 3) % 1;
+      c.fillStyle = `rgba(255,255,255,${.9 * (1 - k)})`;
+      c.beginPath(); c.arc(-10 - k * 20, 21 - k * 8, 2 + k * 4, 0, 7); c.fill();
+    }
+    c.translate(0, bob); c.rotate(moving ? .16 : 0);
+    const path = (pts, w, color) => { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach(pt => c.lineTo(...pt)); c.stroke(); };
+    const leg = (ph, color) => {
+      const s = moving ? Math.sin(ph) : 0, lift = moving ? Math.max(0, Math.cos(ph)) : 0;
+      const knee = [s * 8 + lift * 4, 16 - lift * 4], foot = [s * 13 - lift * 2, 24 - lift * 10];
+      path([[0, 8], knee, foot], 6, color);
+      c.save(); c.translate(...foot); c.rotate(-s * .5);
+      c.fillStyle = '#fff'; c.strokeStyle = '#24386b'; c.lineWidth = 1; c.beginPath(); c.roundRect(-6, -4, 15, 8, 4); c.fill(); c.stroke();
+      c.fillStyle = '#ff5a36'; c.fillRect(-3, -1, 9, 2.5);
+      c.restore();
+    };
+    const arm = (ph, color) => {
+      const s = moving ? Math.sin(ph) : 0;
+      const elbow = [-2 - s * 8, 2], hand = [elbow[0] + 6 - s * 3, 4 - s * 7];
+      path([[0, -6], elbow, hand], 4.5, color);
+    };
+    arm(a + Math.PI, '#d69a70'); leg(a + Math.PI, '#1b2233');
+    path([[0, -6], [0, 8]], 15, '#24386b');
+    leg(a, '#35415e'); arm(a, '#e9b48c');
+    head(1, -21, true);
+    c.restore();
+  }
+
+  const HEAD = new Image();
+  HEAD.src = 'head.png';
+  HEAD.onload = () => drawRun();
+  // side: бежит в профиль (лицо отражено), иначе смотрит на зрителя
+  function head(x, y, side) {
+    if (!HEAD.naturalWidth) return;
+    c.save(); c.translate(x, y); if (side) c.scale(-1, 1);
+    c.drawImage(HEAD, -15, -28, 31, 31 * HEAD.naturalHeight / HEAD.naturalWidth);
+    c.restore();
+  }
+
+  // повернулся к зрителю и показывает бицепсы
+  function flexing(x, y, t = FLEX - R.flex, size = 1) {
+    const grow = Math.min(1, t * 4), pump = 1 + Math.max(0, Math.sin(t * 11)) * .28;
+    const k = (1.5 + grow * 1.1) * size;
+    c.save(); c.translate(x, Math.max(95, Math.min(maze.height - 80, y))); c.scale(k, k);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const glow = c.createRadialGradient(0, -5, 5, 0, -5, 48);
+    glow.addColorStop(0, 'rgba(255,209,102,.95)'); glow.addColorStop(1, 'rgba(255,209,102,0)');
+    c.fillStyle = glow; c.fillRect(-48, -53, 96, 96);
+    const path = (pts, w, color) => { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach(pt => c.lineTo(...pt)); c.stroke(); };
+    for (const side of [-1, 1]) {
+      path([[side * 4, 8], [side * 9, 23]], 7, '#2f3b57');
+      c.fillStyle = '#fff'; c.beginPath(); c.roundRect(side * 11 - 7, 21, 14, 7, 3); c.fill();
+      c.fillStyle = '#ff5a36'; c.fillRect(side * 11 - 4, 24, 8, 2);
+      path([[side * 7, -3], [side * 24, 1]], 9.5, '#8a4a35');          // контур руки
+      path([[side * 24, 1], [side * 27, -19]], 8.5, '#8a4a35');
+      path([[side * 7, -3], [side * 24, 1]], 7, '#f0b98e');            // плечо
+      path([[side * 24, 1], [side * 27, -19]], 6, '#f0b98e');          // предплечье
+      c.fillStyle = '#f0b98e'; c.strokeStyle = '#8a4a35'; c.lineWidth = 1.2;
+      c.beginPath(); c.ellipse(side * 18, -4, 7.5 * pump, 6 * pump, side * .3, Math.PI * .9, Math.PI * 2.1); c.fill(); c.stroke(); // бицепс
+      c.beginPath(); c.arc(side * 27, -22, 5, 0, 7); c.fill(); c.stroke();  // кулак
+    }
+    path([[0, -5], [0, 8]], 16, '#24386b');
+    head(0, -21);
+    c.restore();
+  }
+
+  function pigeon(x, y, face, phase) {
+    const peck = Math.sin(phase * 9) * 2.5, flap = Math.sin(phase * 14);
+    c.save(); c.translate(x, y); c.scale(face * 1.15, 1.15);
+    const ball = (cx, cy, rx, ry, rot, a, b) => {
+      const gr = c.createRadialGradient(cx - rx * .3, cy - ry * .4, 1, cx, cy, Math.max(rx, ry));
+      gr.addColorStop(0, a); gr.addColorStop(1, b);
+      c.fillStyle = gr; c.beginPath(); c.ellipse(cx, cy, rx, ry, rot, 0, 7); c.fill();
+    };
+    c.fillStyle = 'rgba(63,35,20,.2)'; c.beginPath(); c.ellipse(0, 24, 17, 4, 0, 0, 7); c.fill();
+    c.strokeStyle = '#e8577a'; c.lineWidth = 2.5; c.lineCap = 'round';
+    for (const side of [-1, 1]) {
+      c.beginPath(); c.moveTo(side * 4, 14); c.lineTo(side * 4 + side * flap * 3, 22); c.lineTo(side * 4 + side * flap * 3 + 5, 23); c.stroke();
+    }
+    c.fillStyle = '#5b6577'; c.beginPath(); c.moveTo(-12, 3); c.lineTo(-29, 0); c.lineTo(-27, 11); c.lineTo(-11, 13); c.fill();
+    ball(0, 5, 17, 12, -.15, '#c9d3e3', '#6d7890');
+    ball(9 + peck * .4, -5, 8, 11, .35, '#7fd3b4', '#5a4f99');           // переливчатая шея
+    ball(13 + peck, -15, 9, 8.5, 0, '#b9c4d8', '#59647c');
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(21 + peck, -16, 3, 2, 0, 0, 7); c.fill();
+    c.fillStyle = '#e59a2f'; c.beginPath(); c.moveTo(20 + peck, -15); c.lineTo(29 + peck, -12); c.lineTo(20 + peck, -10); c.fill();
+    c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(16 + peck, -17, 3, 0, 7); c.fill();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(16.6 + peck, -17, 1.4, 0, 7); c.fill();
+    c.strokeStyle = '#27304a'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(12 + peck, -22); c.lineTo(20 + peck, -20); c.stroke();   // сердитая бровь
+    c.save(); c.translate(-2, 2); c.rotate(-.25 - Math.max(0, flap) * .5);
+    ball(-4, 2, 13, 7, 0, '#aab6cc', '#55607a');
+    c.strokeStyle = '#2f3850'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(-12, 1); c.lineTo(2, 7); c.moveTo(-14, 4); c.lineTo(-3, 9); c.stroke();
+    c.restore();
+    c.restore();
+  }
+
+  function drawRun() {
+    const W = maze.width, H = maze.height;
+    const bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fff6e3'); bg.addColorStop(1, '#f1ddb8');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    // сугробы-стены: соседние клетки слиты в одну дорожку
+    const wall = (x, y) => MAZE[y]?.[x] === '#';
+    const blocks = (color, pad, dy) => {
+      c.fillStyle = color;
+      MAZE.forEach((row, y) => [...row].forEach((v, x) => {
+        if (v !== '#') return;
+        const px = x * CELL, py = y * CELL + dy, size = CELL - pad * 2;
+        c.beginPath(); c.roundRect(px + pad, py + pad, size, size, 16); c.fill();
+        if (wall(x + 1, y)) c.fillRect(px + CELL / 2, py + pad, CELL, size);
+        if (wall(x, y + 1)) c.fillRect(px + pad, py + CELL / 2, size, CELL);
+      }));
+    };
+    blocks('#3f2314', 9, 5);
+    blocks('#6b4226', 9, 0);
+    blocks('#8a5a36', 17, -3);
+    const mid = v => v * CELL + CELL / 2;
+    for (const key of R.dots) {
+      const [x, y] = key.split(',').map(Number);
+      const gr = c.createRadialGradient(mid(x) - 4, mid(y) - 4, 1, mid(x), mid(y), 13);
+      gr.addColorStop(0, '#ffd166'); gr.addColorStop(1, '#f26a00');
+      c.fillStyle = gr; c.beginPath(); c.arc(mid(x), mid(y) + 2, 12, 0, 7); c.fill();
+      c.fillStyle = '#3f9d4a'; c.beginPath(); c.ellipse(mid(x) + 5, mid(y) - 10, 7, 3.5, -.5, 0, 7); c.fill();
+    }
+    for (const can of R.cans) {
+      if (can.wait) continue;
+      const [x, y] = can.cell.map(mid);
+      c.save(); c.translate(x, y + Math.sin(R.step * 5) * 3);
+      c.shadowColor = '#ffb703'; c.shadowBlur = 20;
+      c.fillStyle = '#20242c'; c.beginPath(); c.roundRect(-18, -18, 36, 44, 7); c.fill();
+      c.shadowBlur = 0;
+      c.fillStyle = '#c22d27'; c.beginPath(); c.roundRect(-15, -27, 30, 11, 3); c.fill();
+      c.fillStyle = '#ffd166'; c.fillRect(-18, -6, 36, 19);
+      c.fillStyle = '#20242c'; c.font = '700 9px Arial'; c.textAlign = 'center'; c.fillText('PROTEIN', 0, 7);
+      c.restore();
+    }
+    R.foes.forEach((f, i) => { const [x, y] = where(f); pigeon(mid(x), mid(y), f.face, R.step + i * .4); });
+    const [hx, hy] = where(R.hero);
+    c.globalAlpha = R.on && !(R.flex > 0) && R.safe > 0 && Math.sin(R.safe * 14) > 0 ? .55 : 1;
+    if (R.won) {} // на финише бегун только один, по центру
+    else if (R.flex > 0) flexing(mid(hx), mid(hy));
+    else runner(mid(hx), mid(hy) + 2);
+    c.globalAlpha = 1;
+    if (R.won) finale();
+  }
+
+  // финиш: лучи, голуби улетают, бегун с бицепсами и большая надпись
+  function finale() {
+    const t = (performance.now() - R.won) / 1000;
+    const W = maze.width, H = maze.height;
+    c.save();
+    c.fillStyle = `rgba(42,22,13,${Math.min(.86, t * 2)})`; c.fillRect(0, 0, W, H);
+    c.translate(W / 2, 420); c.rotate(t * .25);
+    c.fillStyle = 'rgba(246,213,142,.14)';
+    for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(900, -100); c.lineTo(900, 100); c.fill(); }
+    c.restore();
+    for (const [side, i] of [[-1, 0], [1, 1], [-1, 2]]) { // голуби в панике улетают
+      if (t < 2.6) pigeon(W / 2 + side * (150 + t * 260), 420 - i * 90 - t * 110, side, t + i);
+    }
+    flexing(W / 2, 450, t, 1.45);
+    const pop = Math.min(1, t * 2.5), beat = 1 + Math.sin(t * 7) * .03;
+    c.save(); c.translate(W / 2, 100); c.scale(pop * beat, pop * beat);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '400 104px "Marck Script", cursive';
+    c.lineWidth = 12; c.strokeStyle = '#3f2314'; c.lineJoin = 'round';
+    c.strokeText('Финиш!', 0, 0); c.fillStyle = '#f6d58e'; c.fillText('Финиш!', 0, 0);
+    c.restore();
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillStyle = '#fff6e3'; c.font = '600 44px "Cormorant Garamond", Georgia, serif';
+    c.fillText(`${GOAL} из ${GOAL} мандаринов. Листай дальше!`, W / 2, H - 34);
+  }
+  function party() {
+    drawRun();
+    if (performance.now() - R.won < 3500) R.frame = requestAnimationFrame(party);
+  }
+
+  function loopRun(now) {
+    const dt = Math.min(.05, (now - R.last) / 1000);
+    R.last = now;
+    if (R.on && R.visible) tickRun(dt);
+    drawRun();
+    if (R.on && R.visible) R.frame = requestAnimationFrame(loopRun);
+  }
+  function resume() {
+    cancelAnimationFrame(R.frame);
+    R.last = performance.now();
+    R.frame = requestAnimationFrame(loopRun);
+  }
+  function halt() {
+    R.on = false;
+    cancelAnimationFrame(R.frame);
+    rq('.arrows').hidden = true;
+  }
+  const veil = on => rq('.maze-wrap').classList.toggle('idle', on);
+  function startRun() {
+    reset(); R.on = true; veil(false);
+    rq('.arrows').hidden = false;
+    tell('Беги! Голуби уже в пути.');
+    stats(); resume();
+  }
+  function lose() {
+    halt(); drawRun();
+    R.pauseUntil = performance.now() + 1200;
+    veil(true);
+    tell('Голуби победили. Вставай, чемпион, реванш!');
+  }
+  function runWin(instant) {
+    halt(); rq('.maze-wrap').classList.remove('idle');
+    R.got = GOAL; R.flex = 0; stats();
+    R.won = performance.now() - (instant ? 10000 : 0);
+    party();
+    tell('Добежал! Голуби курлычут от зависти.');
+    screens[10].hidden = screens[11].hidden = false;
+    document.querySelector('.run-down').classList.add('show');
+  }
+
+  function steer(dir) {
+    if (!R.on) return;
+    const h = R.hero;
+    h.want = dir;
+    if (h.dir && h.t > 0 && dir !== h.dir && dir !== BACK[h.dir]) {
+      const can = (x, y) => open(x + DIR[dir][0], y + DIR[dir][1]);
+      const nx = h.x + DIR[h.dir][0], ny = h.y + DIR[h.dir][1];
+      if (h.t <= .45 && can(h.x, h.y)) { h.t = 0; h.dir = dir; }
+      else if (h.t >= .55 && can(nx, ny)) { h.x = nx; h.y = ny; h.t = 0; h.dir = dir; eat(); }
+    }
+    if (dir === 'left') R.face = -1;
+    if (dir === 'right') R.face = 1;
+  }
+  addEventListener('keydown', e => {
+    const dir = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down' }[e.code];
+    if (!dir || !R.visible || !gate.hidden) return;
+    if (!R.on) { // любая стрелка начинает забег; после победы стрелки снова листают
+      if (!screens[10].hidden || performance.now() < R.pauseUntil) return;
+      startRun();
+    }
+    e.preventDefault(); // стрелки не должны листать страницу
+    steer(dir);
+  });
+  document.querySelectorAll('.runner .arrows button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); steer(b.dataset.dir); }));
+  let swipe = null;
+  maze.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !R.on && !R.won) startRun(); swipe = [e.clientX, e.clientY]; maze.setPointerCapture(e.pointerId); });
+  maze.addEventListener('pointermove', e => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe[0], dy = e.clientY - swipe[1];
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    steer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    swipe = [e.clientX, e.clientY];
+  });
+  for (const type of ['pointerup', 'pointercancel']) maze.addEventListener(type, () => { swipe = null; });
+  new IntersectionObserver(([e]) => { R.visible = e.intersectionRatio >= .5; if (R.visible && R.on) resume(); }, { threshold: [0, .5] })
+    .observe(maze);
+  reset(); stats(); drawRun();
+
+  // ===== Финал: сложить карту квартиры =====
+  const map = document.querySelector('.board-map');
+  const puzzle = { done: false };
+  const SIDE = .7; // в стороне кусочки чуть меньше, на поле — в полный размер
+  const cellCenter = i => [37 + (i % 2) * 300 + 150, 37 + Math.floor(i / 2) * 165.5 + 82.75];
+  // по четыре места слева и справа от рамки
+  const TRAY = [-320, -95, 770, 995].flatMap(x => [200, 520].map(y => [x, y]));
+  const spots = shuffle([...TRAY]);
+  const mapPieces = [...map.querySelectorAll('.pz')].map((el, i) => ({
+    el, i, cell: null, x: spots[i][0], y: spots[i][1],
+    rot: 90 * (1 + Math.floor(Math.random() * 3)) // каждый кусочек повёрнут
+  }));
+
+  function draw(pc, held, size) {
+    const [hx, hy] = cellCenter(pc.i);
+    const k = size || (pc.cell !== null || held ? 1 : SIDE);
+    pc.el.style.transform = `translate(${pc.x}px, ${pc.y}px) rotate(${pc.rot}deg) scale(${k}) translate(${-hx}px, ${-hy}px)`;
+  }
+  const toFront = pc => map.insertBefore(pc.el, map.querySelector('.cross'));
+
+  function check() {
+    if (mapPieces.every(pc => pc.cell === pc.i && pc.rot % 360 === 0)) solveMap();
+  }
+  function solveMap(instant) {
+    if (puzzle.done) return;
+    puzzle.done = true;
+    puzzle.dealt = true;
+    map.classList.remove('waiting');
+    for (const pc of mapPieces) {
+      pc.el.style.transition = '';
+      pc.cell = pc.i; [pc.x, pc.y] = cellCenter(pc.i);
+      pc.rot = Math.ceil(pc.rot / 360) * 360;
+      draw(pc);
+    }
+    map.classList.add('done');
+    cart.hidden = true; // карта собрана: копить пазлы больше некуда
+    map.querySelector('.cross').classList.add('show');
+    const showButton = () => { if (!document.querySelector('.flip').classList.contains('turned')) document.querySelector('.hooray').classList.add('show'); };
+    if (instant) showButton(); else setTimeout(showButton, 1100);
+  }
+
+  // отпустили: внутри рамки кусочек примагничивается к ближайшему месту
+  function drop(pc, from) {
+    const inside = pc.x > -20 && pc.x < 695 && pc.y > -20 && pc.y < 750;
+    if (inside) {
+      const far = i => Math.hypot(cellCenter(i)[0] - pc.x, cellCenter(i)[1] - pc.y);
+      const cell = [...Array(8).keys()].sort((a, b) => far(a) - far(b))[0];
+      const other = mapPieces.find(o => o !== pc && o.cell === cell);
+      if (other) { Object.assign(other, from); draw(other); } // занято: меняются местами
+      pc.cell = cell; [pc.x, pc.y] = cellCenter(cell);
+    } else pc.cell = null;
+    draw(pc);
+    check();
+  }
+
+  mapPieces.forEach(pc => {
+    draw(pc);
+    pc.el.addEventListener('pointerdown', e => {
+      if (puzzle.done || e.button > 0) return;
+      e.preventDefault();
+      const unit = map.viewBox.baseVal.width / map.getBoundingClientRect().width; // пиксели в единицы карты
+      const from = { x: pc.x, y: pc.y, cell: pc.cell };
+      const start = [e.clientX, e.clientY];
+      const listen = new AbortController();
+      let moved = false;
+      const end = cancelled => {
+        listen.abort();
+        pc.el.classList.remove('drag');
+        if (moved) return drop(pc, from);
+        if (!cancelled) { pc.rot += 90; draw(pc); check(); } // простое нажатие поворачивает по часовой
+      };
+      const on = (type, fn) => addEventListener(type, fn, { signal: listen.signal });
+      on('pointermove', ev => {
+        if (ev.pointerType === 'mouse' && ev.buttons === 0) return end(!moved);
+        const dx = ev.clientX - start[0], dy = ev.clientY - start[1];
+        if (!moved && Math.hypot(dx, dy) < 8) return;
+        if (!moved) { moved = true; toFront(pc); pc.el.classList.add('drag'); }
+        pc.x = from.x + dx * unit; pc.y = from.y + dy * unit;
+        draw(pc, true);
+      });
+      on('pointerup', () => end(false));
+      for (const type of ['pointercancel', 'blur']) on(type, () => end(true));
+    });
+  });
+
+  // Долистали до карты: кусочки по одному вылетают из подарка и раскладываются по бокам
+  map.classList.add('waiting');
+  function scatterPieces() {
+    if (puzzle.done || puzzle.dealt) return;
+    puzzle.dealt = true;
+    cart.hidden = false;
+    const badge = cart.querySelector('b');
+    badge.textContent = mapPieces.length;
+    const view = map.viewBox.baseVal, box = map.getBoundingClientRect(), gift = cart.getBoundingClientRect();
+    const unit = view.width / box.width;
+    const fromX = view.x + (gift.x + gift.width / 2 - box.x) * unit;
+    const fromY = view.y + (gift.y + gift.height / 2 - box.y) * unit;
+    shuffle([...mapPieces]).forEach((pc, n) => {
+      const home = { x: pc.x, y: pc.y }, delay = n * .22;
+      pc.el.style.transition = 'none';
+      Object.assign(pc, { x: fromX, y: fromY });
+      draw(pc, false, .08);
+      pc.el.getBoundingClientRect();
+      pc.el.style.transition = `transform 1.1s cubic-bezier(.3,.8,.3,1) ${delay}s, opacity .2s ${delay}s`;
+      Object.assign(pc, home);
+      draw(pc);
+      pc.el.style.opacity = 1;
+      setTimeout(() => { badge.textContent = mapPieces.length - n - 1; }, delay * 1000);
+      setTimeout(() => { pc.el.style.transition = ''; }, delay * 1000 + 1150);
+    });
+    setTimeout(() => {
+      map.classList.remove('waiting');
+      mapPieces.forEach(pc => { pc.el.style.opacity = ''; });
+      cart.hidden = true; // всё раздали: подарок больше не нужен
+    }, mapPieces.length * 220 + 1100);
+  }
+  const finalScreen = document.querySelector('.final');
+  new IntersectionObserver(([e]) => { if (e.intersectionRatio >= .6) setTimeout(scatterPieces, 500); }, { threshold: [0, .6] })
+    .observe(finalScreen);
+
+  // «Ура!» переворачивает карту: на обороте поздравление
+  const flip = document.querySelector('.flip');
+  const turnCard = back => {
+    flip.classList.toggle('turned', back);
+    document.querySelector('.mapcard').classList.toggle('turned', back); // прячем текст над картой
+    document.querySelector('.mapcard h2').textContent = back ? 'Вам письмо из Стамбула' : 'Мистер Жопс, вы в финале';
+    document.querySelector('.back').setAttribute('aria-hidden', String(!back));
+    document.querySelector('.hooray').classList.toggle('show', !back);
+  };
+  // сердечко открывает последний экран и стрелку к нему
+  const dance = screens[screens.length - 1];
+  const toDance = document.querySelector('.to-dance');
+  function openDance() {
+    dance.hidden = false;
+    toDance.classList.add('show');
+  }
+  document.querySelector('.heart').addEventListener('click', openDance);
+  toDance.addEventListener('click', () => dance.scrollIntoView({ behavior: 'smooth' }));
+  document.querySelector('.hooray').addEventListener('click', () => turnCard(true));
+
+  // Для проверки без прохождения покера: ?test=2
+  if (new URLSearchParams(location.search).get('test') === '2') {
+    gate.hidden = true;
+    cart.hidden = false;
+    for (let i = 0; i < 4; i++) screens[i].hidden = false;
+    screens.forEach(el => el.classList.add('seen'));
+    setTimeout(() => screens[3].scrollIntoView(), 100);
+  }
+
+  // ===== ВРЕМЕННАЯ кнопка «пройти экран». Перед подарком поставить false =====
+  const SHOW_SKIP = new URLSearchParams(location.search).has('test');
+  if (SHOW_SKIP) {
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.textContent = '⏭ пропустить';
+    skip.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:5;padding:5px 10px;font:12px sans-serif;color:#fff;background:rgba(0,0,0,.55);border:1px dashed #fff8ec;border-radius:8px;cursor:pointer';
+    document.body.append(skip);
+    const restart = document.createElement('button');
+    restart.type = 'button';
+    restart.textContent = '↺ откатить прогресс';
+    restart.style.cssText = skip.style.cssText;
+    document.body.append(restart);
+    restart.style.left = skip.offsetWidth + 18 + 'px';
+    // ?reset стирает прогресс уже после того, как старая страница сохранится
+    restart.addEventListener('click', () => { location.href = location.pathname + '?reset'; });
+    skip.addEventListener('click', () => {
+      if (!gate.hidden) return gate.click();
+      const all = [document.querySelector('.hero'), ...screens];
+      const at = all.findIndex(el => !el.hidden && el.getBoundingClientRect().bottom > innerHeight / 2);
+      if (at < 0) return;
+      if (all[at].classList.contains('final')) { // карта → поздравление → танцы
+        if (!puzzle.done) return solveMap();
+        if (dance.hidden) { turnCard(true); return openDance(); }
+        return dance.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (at === all.length - 1) return;
+      const here = all[at];
+      if (here.querySelector('.yes')) here.querySelector('.yes').click();
+      else if (here.querySelector('.pcgame')) {
+        for (const t of tiles) while (!t.fixed && t.turns % 4 && !solved) t.el.click();
+      } else if (here.querySelector('.runner')) {
+        if (screens[10].hidden) runWin();
+      } else if (here.querySelector('.tennis')) {
+        if (screens[7].hidden) tennisWin();
+      } else if (here.querySelector('.game') && screens[2].hidden) {
+        cancelAnimationFrame(game.frame);
+        Object.assign(game, { queue: [], score: 10, locked: true });
+        showStats();
+        finish();
+      }
+      setTimeout(() => all[at + 1].scrollIntoView({ behavior: 'smooth' }), 400);
+    });
+  }
+
+  // ===== Каждый экран целиком помещается в окно =====
+  // Все рамки на экране одной ширины (эталон — первое задание), масштаб подбирается по высоте
+  const DESIGN = 1100, FRAME = 18, REF_HEIGHT = 700;
+  function fit(card) {
+    if (!card.offsetParent) return; // экран ещё закрыт
+    const wide = innerWidth > innerHeight;
+    const narrow = innerWidth < 700;
+    const availW = innerWidth - (narrow ? 36 : 170);   // справа кнопки звука и подарка
+    const availH = innerHeight - (narrow ? 90 : 44);
+    const width = wide ? DESIGN : Math.min(640, Math.max(innerWidth - 36, 420));
+    const target = wide ? Math.min(availW, availH * (DESIGN + FRAME) / REF_HEIGHT) : availW;
+    card.style.zoom = 1;
+    card.style.width = width + 'px';
+    const zoom = Math.min(target / (width + FRAME), availH / (card.offsetHeight + FRAME), 2);
+    card.style.zoom = zoom;
+    if (wide) card.style.width = target / zoom - FRAME + 'px';
+    // «Да!» на письме того же размера на экране, что и первая кнопка
+    const yes = card.classList.contains('letter') && card.querySelector('.yes');
+    if (yes) yes.style.fontSize = parseFloat(getComputedStyle(document.querySelector('.hero .yes')).fontSize) / zoom + 'px';
+  }
+  const cards = document.querySelectorAll('.next .card');
+  let fitting = 0;
+  const fitAll = () => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(() => cards.forEach(fit));
+  };
+  // высота карточки меняется, когда в игре появляются новые кнопки и тексты
+  const watcher = new MutationObserver(fitAll);
+  screens.forEach(el => watcher.observe(el, { attributes: true, attributeFilter: ['hidden'] }));
+  cards.forEach(card => watcher.observe(card, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] }));
+  document.fonts.ready.then(fitAll);
+  addEventListener('load', fitAll);
+  addEventListener('resize', () => {
+    const at = currentScreen();
+    fitAll();
+    if (at > 0) requestAnimationFrame(() => allScreens[at].scrollIntoView());
+  });
+  fitAll();
+
+  // ===== Сохранение прогресса: после обновления страницы возвращаемся туда же =====
+  const SAVE = 'bubanek-progress';
+  if (new URLSearchParams(location.search).has('reset')) { // ?reset — начать сначала
+    localStorage.removeItem(SAVE);
+    history.replaceState(null, '', location.pathname);
+  }
+  const allScreens = [document.querySelector('.hero'), ...screens];
+  const rewards = [...document.querySelectorAll('.reward')];
+  const currentScreen = () => allScreens.findIndex(el => !el.hidden && el.getBoundingClientRect().bottom > innerHeight / 2);
+
+  function save() {
+    try {
+      localStorage.setItem(SAVE, JSON.stringify({
+        at: currentScreen(),
+        letter: !screens[0].hidden,
+        task1: !screens[1].hidden,
+        poker: screens[2].hidden ? null : game.score,
+        pc: !screens[4].hidden,
+        tennis: screens[7].hidden ? null : judge.score,
+        run: !screens[10].hidden,
+        map: puzzle.done,
+        dance: !dance.hidden,
+        rewards: rewards.map(el => el.classList.contains('collected'))
+      }));
+    } catch (e) {} // приватный режим: просто без сохранения
+  }
+
+  function restore() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(SAVE)); } catch (e) {}
+    if (!data || !data.letter) return;
+    gate.hidden = false; // после обновления браузеру снова нужно одно нажатие для звука
+    const open = i => { screens[i].hidden = false; };
+    open(0); arrows[0].classList.add('show');
+    if (data.task1) { open(1); arrows[1].classList.add('show'); }
+    rewards.forEach((el, i) => {
+      if (!data.rewards[i]) return;
+      el.classList.add('collected');
+      rewardWatch.unobserve(el);
+      pieces += 2;
+    });
+    cart.querySelector('b').textContent = pieces;
+    if (data.poker !== null) {
+      cart.hidden = false;
+      game.score = data.poker; game.left = 0;
+      q('.intro').hidden = true;
+      showStats(); finish();
+    }
+    if (data.pc) for (const t of tiles) while (!t.fixed && t.turns % 4 && !solved) t.el.click();
+    if (data.tennis !== null) {
+      judge.score = data.tennis; judge.n = 8;
+      tennisWin(); hud();
+    }
+    if (data.run) runWin(true);
+    if (data.map) solveMap(true);
+    if (data.dance) { turnCard(true); openDance(); }
+    const target = allScreens[data.at];
+    if (target && !target.hidden) {
+      const jump = () => target.scrollIntoView();
+      jump();
+      addEventListener('load', jump, { once: true });
+    }
+  }
+  restore();
+  setTimeout(() => {
+    setInterval(save, 500);
+    addEventListener('pagehide', save);
+  }, 800);
+
+  // прожатие видно и при быстром щелчке: кнопка вдавливается и пружинит назад
+  addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    e.target.closest?.('.yes, .open')?.animate(
+      [{ translate: '0 0', scale: 1 }, { translate: '0 5px', scale: .93, offset: .35 }, { translate: '0 -1px', scale: 1.02, offset: .75 }, { translate: '0 0', scale: 1 }],
+      { duration: 340, easing: 'ease-out' });
+  }, true);
+</script>
+</body>
+</html>
