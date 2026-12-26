@@ -120,6 +120,11 @@
     cursor: pointer;
   }
   .gate[hidden] { display: none; }
+  .gate .open:disabled { opacity: .4; cursor: progress; transform: none; }
+  .gate:not(.ready) { cursor: progress; }
+  .load { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); width: min(420px, 80vw); text-align: center; color: #fff8ec; font: 18px/1.4 "Cormorant Garamond", Georgia, serif; }
+  .load-bar { height: 12px; margin-bottom: 10px; border: 1px solid #e8c36a; border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.35); }
+  .load-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #a4161a, #e8c36a); transition: width .3s; }
   .card.wide { width: min(720px, 100%); padding: 36px 18px 20px; }
   .game {
     container-type: inline-size;
@@ -455,7 +460,7 @@
 </head>
 <body>
   <section class="hero">
-  <video src="video5.mp4?v=2" loop playsinline preload="auto"></video>
+  <video data-src="video5.mp4?v=2" loop playsinline preload="auto"></video>
 
   <button type="button" class="sound" aria-label="Выключить звук">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -566,7 +571,7 @@
   <section class="next break" hidden>
     <div class="card cinema">
       <h2>Музыкальная пауза</h2>
-      <video class="clip" src="video.mp4?v=3" loop playsinline preload="auto"></video>
+      <video class="clip" data-src="video.mp4?v=3" loop playsinline preload="auto"></video>
       <p class="cap"><span style="white-space:nowrap">Смотри, какой танец для тебя разучила, красавчик.</span><br>Покормишь паштетиком? 😉</p>
       <button type="button" class="down show to-tennis" aria-label="Листать вниз">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
@@ -605,7 +610,7 @@
   <section class="next break" hidden>
     <div class="card cinema">
       <h2>Ты как там, не устал?</h2>
-      <video class="clip" src="video6.mp4" loop playsinline preload="metadata"></video>
+      <video class="clip" data-src="video6.mp4" loop playsinline preload="auto"></video>
       <p class="cap"><span class="row">Да ладно, я знаю, что это для тебя изи-катка.</span><span class="row">Тогда я пока поем салатик, а ты продолжай дальше.</span><span class="row">Осталось совсем чуть-чуть.</span></p>
       <button type="button" class="down show to-next" aria-label="Листать вниз">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
@@ -681,7 +686,7 @@
   <section class="next break" hidden>
     <div class="card dance">
       <svg class="ny" viewBox="0 0 1000 214" role="img" aria-label="С Новым годом!"><text x="500" y="128" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">С Новым годом!</text></svg>
-      <video class="clip" src="video-dance2.mp4" loop playsinline preload="metadata"></video>
+      <video class="clip" data-src="video-dance2.mp4" loop playsinline preload="auto"></video>
       <p class="cap">Мы с Лизонькой очень ждём, чтобы повторить такие новогодние танцы всем втроём (или просто обжиманцы)&nbsp;🥰 <span class="sign">Осталось всего пару денёчков, и мы скоро все будем вместе!</span></p>
     </div>
   </section>
@@ -692,8 +697,12 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v9H4zM3 8h18v4H3zM12 8v13M12 8C9 8 6.5 6.5 7.5 4.5S11.5 4 12 8c.5-4 3.500-5.500 4.500-3.500S15 8 12 8z"/></svg>
     <b>0</b>
   </div>
-  <div class="gate" hidden>
-    <button type="button" class="open tree" aria-label="Открыть открытку"><img src="favicon.svg" alt=""></button>
+  <div class="gate">
+    <button type="button" class="open tree" aria-label="Открыть открытку" disabled><img src="favicon.svg" alt=""></button>
+    <div class="load">
+      <div class="load-bar" role="progressbar" aria-label="Загрузка открытки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <span class="load-text">Загружаю сюрприз… 0%</span>
+    </div>
   </div>
   <canvas aria-hidden="true"></canvas>
 
@@ -761,17 +770,66 @@
   }
   video.addEventListener('volumechange', showSound);
 
-  // Браузер может запретить звук до первого касания: тогда играем без него
-  // Тогда показываем заставку: одно нажатие, и открытка начинается со звуком
+  // Заставка с ёлочкой: сначала скачиваем все видео целиком, потом пускаем внутрь
   const gate = document.querySelector('.gate');
-  video.play().catch(() => {
-    gate.hidden = false;
-  });
   gate.addEventListener('click', () => {
+    if (!gate.classList.contains('ready')) return;
     gate.hidden = true;
     applySound();
     active.play().catch(() => {});
   });
+
+  (function preload() {
+    const films = [video, ...clips].map(el => ({ el, url: el.dataset.src, got: 0, size: 30e6 }));
+    const began = performance.now();
+    let shown = 0;
+    function show() {
+      const got = films.reduce((s, f) => s + f.got, 0), size = films.reduce((s, f) => s + f.size, 0);
+      shown = Math.max(shown, Math.min(99, Math.floor(got / size * 100))); // полоса не едет назад
+      const spent = (performance.now() - began) / 1000;
+      const left = spent > 3 && got > 0 ? Math.ceil((size - got) / (got / spent)) : 0;
+      const time = !left ? '' : left > 90 ? ` · ещё около ${Math.round(left / 60)} мин` : ` · ещё около ${left} с`;
+      draw(shown, `Загружаю сюрприз… ${shown}%${time}`);
+    }
+    function draw(percent, text) {
+      gate.querySelector('.load-bar').setAttribute('aria-valuenow', percent);
+      gate.querySelector('.load-bar i').style.width = percent + '%';
+      gate.querySelector('.load-text').textContent = text;
+    }
+    async function load(f) {
+      const stop = new AbortController();
+      let timer = 0;
+      const wait = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 30000); }; // связь зависла
+      try {
+        wait();
+        const res = await fetch(f.url, { signal: stop.signal });
+        if (!res.ok) throw new Error(res.status);
+        f.size = Number(res.headers.get('content-length')) || f.size;
+        const reader = res.body.getReader(), parts = [];
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          wait();
+          parts.push(value);
+          f.got += value.length;
+          show();
+        }
+        f.size = f.got;
+        f.el.src = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+      } catch (e) {
+        f.el.src = f.url; // не вышло скачать заранее: пусть грузится по ходу, как обычное видео
+        f.got = f.size;
+        show();
+      }
+      clearTimeout(timer);
+      if (gate.hidden && active === f.el) f.el.play().catch(() => {});
+    }
+    Promise.all(films.map(load)).then(() => {
+      gate.classList.add('ready');
+      gate.querySelector('.tree').disabled = false;
+      draw(100, 'Всё готово! Жми на ёлочку');
+    });
+  })();
 
   soundBtn.addEventListener('click', e => {
     e.stopPropagation();
