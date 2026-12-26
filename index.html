@@ -429,8 +429,8 @@
   /* письмо с поздравлением: выезжает из конверта и разворачивается поверх него */
   .next .card .envelope { width: min(900px, 96%); }
   .letter-paper .greeting { flex: none; width: 100%; text-align: left; }
-  .next .card .letter-paper .greeting p { max-width: none; font-size: 20px; font-weight: 500; line-height: 1.34; text-wrap: pretty; margin-bottom: 7px; }
-  .next .card .letter-paper .greeting p.hello { font-size: 25px; font-weight: 600; text-align: center; margin-bottom: 10px; }
+  .next .card .letter-paper .greeting p { max-width: none; font-size: 19px; font-weight: 500; line-height: 1.3; text-wrap: pretty; margin-bottom: 5px; text-align: justify; text-indent: 1.6em; hyphens: auto; }
+  .next .card .letter-paper .greeting p.hello { font-size: 25px; font-weight: 600; text-align: center; text-indent: 0; margin-bottom: 10px; }
   .letter-foot { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: auto; }
   .next .card .letter-foot p.signature { text-align: center; font: 400 24px/1.25 "Marck Script", cursive; color: #8e1f1c; }
   .flip.turned .letter-paper { animation: letter-out 2s cubic-bezier(.35,.1,.25,1) 1.75s both; transition: none; }
@@ -544,7 +544,7 @@
   <section class="next" hidden>
     <div class="card wide">
       <h2>Задание 2</h2>
-      <p>Мне тут птичка нашептала, что ты хочешь себе компуктер купить 🤭</p>
+      <p>Я не могла не заметить, что ты купил компуктер 🤭</p>
       <p>А давай-ка проверим, что ты будешь делать, если он сломается.</p>
       <div class="game pcgame">
         <p class="pcgame-text">Провода в системнике порвались. Поворачивай куски и проведи ток от блока питания к кулеру, видеокарте, памяти и диску.</p>
@@ -582,7 +582,7 @@
   <section class="next" hidden>
     <div class="card wide">
       <h2>Задание 3</h2>
-      <p class="cap">А я не могла не заметить, что ты немножко увлекаешься теннисом 🤭</p>
+      <p class="cap">А ещё я заметила, что ты «немножко» увлекаешься теннисом 🎾</p>
       <p>Тогда угадай, про кого это. Соедини каждую карточку с фото.</p>
       <div class="game tennis">
         <p class="tennis-hud"></p>
@@ -622,11 +622,11 @@
     <div class="card wide">
       <h2>Задание 4</h2>
       <p class="cap">А ещё ты, говорят, бегаешь 🤭</p>
-      <p class="cap">Собери 60 мандаринов и убеги от голубей.</p>
+      <p class="cap">Собери 100 мандаринов и убеги от голубей.</p>
       <div class="game runner">
         <p class="run-hud"></p>
         <div class="maze-wrap idle"><canvas class="maze" width="1380" height="660" role="img" aria-label="Лабиринт для забега"></canvas><span class="on-keys">Нажми стрелку, и побежали</span><span class="on-touch">Коснись, и побежали</span></div>
-        <p class="run-say" aria-live="polite">Банка протеина возвращает жизнь.</p>
+        <p class="run-say" aria-live="polite">Протеин подвезут после 35 мандаринов: он вернёт жизнь.</p>
         <div class="arrows" hidden><button type="button" data-dir="left" aria-label="Влево">◀</button><button type="button" data-dir="up" aria-label="Вверх">▲</button><button type="button" data-dir="down" aria-label="Вниз">▼</button><button type="button" data-dir="right" aria-label="Вправо">▶</button></div>
       </div>
       <button type="button" class="down run-down" aria-label="Листать вниз">
@@ -1408,7 +1408,11 @@
 
   // ===== Задание 4: забег по лабиринту =====
   const MAZE = ['#######################','#.....................#','#.###.####.#.####.###.#','#.#.................#.#','#...##.###.#.###.##...#','##.....#.......#.....##','#...##...#####...##...#','#.#....#.......#....#.#','#.###.##.#.#.#.##.###.#','#.....................#','#######################'];
-  const CELL = 60, GOAL = 60, RUN_SPEED = 5.4, FOE_SPEED = 3.9, SMART = .72, FLEX = 1.7;
+  const CELL = 60, GOAL = 100, RUN_SPEED = 5.4, FOE_SPEED = 3.9, SMART = .72, FLEX = 1.7;
+  const CANS_AFTER = 35;        // с этого счёта появляется протеин
+  const REGROW = 14;            // через столько секунд мандарин вырастает снова
+  const NESTS = [30, 65];       // после стольких мандаринов появляется гнездо
+  const HATCH = 2.5, ROAM = 8;  // яйца трескаются; столько бегают птенцы
   const CORNERS = [[1, 1], [21, 1], [1, 9], [21, 9]];
   const DIR = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
   const BACK = { left: 'right', right: 'left', up: 'down', down: 'up' };
@@ -1418,6 +1422,7 @@
   const FREE = MAZE.flatMap((row, y) => [...row].map((v, x) => v === '.' ? [x, y] : null).filter(Boolean));
   const R = { on: false, visible: false, got: 0, lives: 3, dots: new Set(), safe: 0, hero: null, foes: [], face: 1, last: 0, frame: 0, step: 0 };
 
+  const J = { stage: false, running: false, items: [], h: 0, run: 0, safe: 0 }; // второй уровень
   const mover = (x, y, speed) => ({ x, y, t: 0, dir: null, want: null, speed, face: 1 });
   const where = m => { const [dx, dy] = m.dir ? DIR[m.dir] : [0, 0]; return [m.x + dx * m.t, m.y + dy * m.t]; };
 
@@ -1427,7 +1432,7 @@
     R.safe = 1.5;
   }
   function reset() {
-    Object.assign(R, { got: 0, lives: 3, step: 0, won: 0, cans: [[1, 9], [21, 9]].map(cell => ({ cell, wait: 0 })), flex: 0, dots: new Set(FREE.map(String)) });
+    Object.assign(R, { got: 0, lives: 3, step: 0, won: 0, cans: [], flex: 0, dots: new Set(FREE.map(String)), regrow: new Map(), nests: [...NESTS], nest: null, chicks: [] });
     R.dots.delete('11,9');
     places();
   }
@@ -1462,11 +1467,11 @@
   }
 
   const tell = text => { rq('.run-say').textContent = text; };
-  const stats = () => { rq('.run-hud').textContent = `Мандарины ${R.got}/${GOAL} · Жизни ${'♥'.repeat(R.lives)}${'♡'.repeat(3 - R.lives)}`; };
+  const stats = () => { rq('.run-hud').textContent = J.stage ? `Уровень 2 · Очки ${J.score}/${TARGET} · Жизни ${'♥'.repeat(J.lives)}${'♡'.repeat(3 - J.lives)}` : `Мандарины ${R.got}/${GOAL} · Жизни ${'♥'.repeat(R.lives)}${'♡'.repeat(3 - R.lives)}`; };
 
   function eat() {
     const key = String([R.hero.x, R.hero.y]);
-    if (R.dots.delete(key)) R.got++;
+    if (R.dots.delete(key)) { R.got++; R.regrow.set(key, REGROW); }
     const can = R.cans.find(k => !k.wait && key === String(k.cell));
     if (can) { // протеин: остановка и бицепсы
       tell(R.lives < 3 ? 'Протеин! Жизнь вернулась, бицепс тоже.' : 'Протеин впрок. Смотрите, какой бицепс!');
@@ -1474,6 +1479,45 @@
       can.wait = 10; R.flex = FLEX;
     }
     stats();
+  }
+
+  function wander(f) { // птенцы носятся как попало
+    let ways = Object.keys(DIR).filter(d => open(f.x + DIR[d][0], f.y + DIR[d][1]));
+    if (ways.length > 1 && f.dir) ways = ways.filter(d => d !== BACK[f.dir]);
+    f.want = ways[Math.floor(Math.random() * ways.length)];
+  }
+  function tickNest(dt) {
+    const [hx, hy] = where(R.hero);
+    const away = (p, n) => Math.abs(p[0] - hx) + Math.abs(p[1] - hy) > n;
+    for (const [key, left] of R.regrow) {
+      if (left > dt) { R.regrow.set(key, left - dt); continue; }
+      if (!away(key.split(',').map(Number), 2)) continue; // не вырастать прямо под ногами
+      R.regrow.delete(key);
+      R.dots.add(key);
+    }
+    if (!R.nest && !R.chicks.length && R.got >= R.nests[0]) {
+      const spots = FREE.filter(p => away(p, 8));
+      R.nests.shift();
+      R.nest = { cell: spots[Math.floor(Math.random() * spots.length)], wait: HATCH };
+      tell('Осторожно, гнездо! Сейчас кто-то вылупится.');
+    }
+    if (R.nest && (R.nest.wait -= dt) <= 0) {
+      const [x, y] = R.nest.cell;
+      R.chicks = [0, 1, 2].map(i => Object.assign(mover(x, y, FOE_SPEED * (.62 + i * .1)), { age: 0 }));
+      R.nest = null;
+      tell('Пополнение: ещё три голубя!');
+    }
+    for (const f of R.chicks) {
+      f.age += dt;
+      if (f.age > ROAM) continue; // улетает
+      move(f, dt, wander);
+      if (f.dir === 'left') f.face = -1;
+      if (f.dir === 'right') f.face = 1;
+    }
+    if (R.chicks.length && R.chicks.every(f => f.age > ROAM + 1.2)) {
+      R.chicks = [];
+      tell('Молодёжь улетела. Остались только свои.');
+    }
   }
 
   function tickRun(dt) {
@@ -1485,7 +1529,13 @@
     }
     R.safe = Math.max(0, R.safe - dt);
     move(R.hero, dt);
-    if (R.got >= GOAL) return runWin();
+    if (R.got >= GOAL) return openLevel2();
+    if (!R.cans.length && R.got >= CANS_AFTER) { // две банки в самых дальних от бегуна углах
+      const [hx, hy] = where(R.hero);
+      const far = p => Math.abs(p[0] - hx) + Math.abs(p[1] - hy);
+      R.cans = [...CORNERS].sort((a, b) => far(b) - far(a)).slice(0, 2).map(cell => ({ cell, wait: 0 }));
+      tell('Протеин привезли! Он вернёт жизнь.');
+    }
     // выпитая банка через 10 секунд появляется в свободном углу
     for (const can of R.cans) {
       if (!can.wait || (can.wait -= dt) > 0) continue;
@@ -1495,23 +1545,28 @@
       can.cell = free[Math.floor(Math.random() * free.length)];
       can.wait = 0;
     }
+    tickNest(dt);
     for (const f of R.foes) {
       if (R.safe < .6) move(f, dt, chase);
       if (f.dir === 'left') f.face = -1;
       if (f.dir === 'right') f.face = 1;
+    }
+    // птенец клюётся не сразу после вылупления и не на взлёте
+    for (const f of [...R.foes, ...R.chicks.filter(f => f.age > .8 && f.age < ROAM)]) {
       const [fx, fy] = where(f), [hx, hy] = where(R.hero);
       if (R.safe > 0 || Math.hypot(fx - hx, fy - hy) > .65) continue;
       R.lives--;
       tell(['Голубь клюнул прямо в пучок!', 'Голубь отобрал мандарин и твоё достоинство.', 'Курлык! Тебя догнали.'][R.lives % 3]);
       stats();
       if (R.lives <= 0) return lose();
+      for (const k of R.chicks) k.age = Math.max(k.age, ROAM); // после клевка птенцы улетают
       places();
       return;
     }
   }
 
   function runner(x, y) {
-    const moving = R.on && R.hero.dir;
+    const moving = J.running ? J.h === 0 : R.on && R.hero.dir;
     const a = R.step * 17;                              // фаза шага
     const bob = moving ? -Math.abs(Math.sin(a)) * 5 : Math.sin(R.step * 3) * 1.2;
     c.save(); c.translate(x, y); c.scale(R.face * 1.5, 1.5);
@@ -1583,7 +1638,7 @@
     c.restore();
   }
 
-  function pigeon(x, y, face, phase) {
+  function pigeon(x, y, face, phase, flying) {
     const peck = Math.sin(phase * 9) * 2.5, flap = Math.sin(phase * 14);
     c.save(); c.translate(x, y); c.scale(face * 1.15, 1.15);
     const ball = (cx, cy, rx, ry, rot, a, b) => {
@@ -1591,11 +1646,20 @@
       gr.addColorStop(0, a); gr.addColorStop(1, b);
       c.fillStyle = gr; c.beginPath(); c.ellipse(cx, cy, rx, ry, rot, 0, 7); c.fill();
     };
-    c.fillStyle = 'rgba(63,35,20,.2)'; c.beginPath(); c.ellipse(0, 24, 17, 4, 0, 0, 7); c.fill();
+    c.fillStyle = 'rgba(63,35,20,.2)'; if (!flying) { c.beginPath(); c.ellipse(0, 24, 17, 4, 0, 0, 7); c.fill(); }
     c.strokeStyle = '#e8577a'; c.lineWidth = 2.5; c.lineCap = 'round';
-    for (const side of [-1, 1]) {
+    for (const side of flying ? [] : [-1, 1]) {
       c.beginPath(); c.moveTo(side * 4, 14); c.lineTo(side * 4 + side * flap * 3, 22); c.lineTo(side * 4 + side * flap * 3 + 5, 23); c.stroke();
     }
+    const wing = (color, tip, back) => { // раскрытое крыло с маховыми перьями
+      const s = Math.sin(phase * 13), up = (s < 0 ? -18 : 18) + s * (back ? 14 : 18); // крыло всегда заметно раскрыто
+      c.save(); c.scale(1.35, 1.45); c.fillStyle = color; c.beginPath(); c.moveTo(9, 0);
+      c.quadraticCurveTo(4, -up * .8, -8 - (back ? 8 : 0), -up - 6);
+      for (let i = 1; i <= 4; i++) c.lineTo(-8 - (back ? 8 : 0) - i * 5, -up * (1 - i * .17) + (i % 2 ? 4 : -1));
+      c.quadraticCurveTo(-20, 6, -12, 8); c.fill();
+      c.strokeStyle = tip; c.lineWidth = 1.6; c.beginPath(); c.moveTo(3, 1); c.lineTo(-12, -up * .62); c.moveTo(-3, 4); c.lineTo(-19, -up * .42); c.stroke(); c.restore();
+    };
+    if (flying) wing('#7c88a2', '#4a546c', true); // дальнее крыло за телом
     c.fillStyle = '#5b6577'; c.beginPath(); c.moveTo(-12, 3); c.lineTo(-29, 0); c.lineTo(-27, 11); c.lineTo(-11, 13); c.fill();
     ball(0, 5, 17, 12, -.15, '#c9d3e3', '#6d7890');
     ball(9 + peck * .4, -5, 8, 11, .35, '#7fd3b4', '#5a4f99');           // переливчатая шея
@@ -1606,6 +1670,7 @@
     c.fillStyle = '#111'; c.beginPath(); c.arc(16.6 + peck, -17, 1.4, 0, 7); c.fill();
     c.strokeStyle = '#27304a'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(12 + peck, -22); c.lineTo(20 + peck, -20); c.stroke();   // сердитая бровь
+    if (flying) { wing('#aab6cc', '#2f3850', false); c.restore(); return; }
     c.save(); c.translate(-2, 2); c.rotate(-.25 - Math.max(0, flap) * .5);
     ball(-4, 2, 13, 7, 0, '#aab6cc', '#55607a');
     c.strokeStyle = '#2f3850'; c.lineWidth = 2;
@@ -1614,7 +1679,19 @@
     c.restore();
   }
 
+  function nest(x, y) {
+    const shake = Math.sin(R.step * 30) * (R.nest.wait < 1.2 ? 3 : 1);
+    c.save(); c.translate(x, y);
+    c.strokeStyle = '#d0342c'; c.lineWidth = 3; c.beginPath(); c.arc(0, 2, 30 + Math.sin(R.step * 8) * 4, 0, 7); c.stroke();
+    c.fillStyle = '#8b5e2b'; c.beginPath(); c.ellipse(0, 10, 27, 14, 0, 0, 7); c.fill();
+    c.fillStyle = '#fffdf5'; c.strokeStyle = '#b9a98c'; c.lineWidth = 1.5;
+    for (const [dx, dy] of [[-11, 2], [11, 2], [0, -3]]) { c.beginPath(); c.ellipse(dx + shake, dy, 8, 11, shake * .03, 0, 7); c.fill(); c.stroke(); }
+    c.strokeStyle = '#c2924f'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 12, 26, 10, 0, 0, Math.PI); c.stroke();
+    c.restore();
+  }
+
   function drawRun() {
+    if (J.stage) { drawCity(); if (R.won) finale(); return; }
     const W = maze.width, H = maze.height;
     const bg = c.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#fff6e3'); bg.addColorStop(1, '#f1ddb8');
@@ -1655,6 +1732,15 @@
       c.restore();
     }
     R.foes.forEach((f, i) => { const [x, y] = where(f); pigeon(mid(x), mid(y), f.face, R.step + i * .4); });
+    if (R.nest) nest(mid(R.nest.cell[0]), mid(R.nest.cell[1]));
+    R.chicks.forEach((f, i) => {
+      const [x, y] = where(f), up = Math.max(0, f.age - ROAM); // в конце взлетают в разные стороны
+      if (up > 1.2) return;
+      c.save(); c.globalAlpha = 1 - up / 1.2;
+      c.translate(mid(x) + (i - 1) * up * 260, mid(y) - up * 220); c.scale(.85, .85);
+      pigeon(0, 0, f.face, R.step + i * .7);
+      c.restore();
+    });
     const [hx, hy] = where(R.hero);
     c.globalAlpha = R.on && !(R.flex > 0) && R.safe > 0 && Math.sin(R.safe * 14) > 0 ? .55 : 1;
     if (R.won) {} // на финише бегун только один, по центру
@@ -1687,7 +1773,7 @@
     c.restore();
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     c.fillStyle = '#fff6e3'; c.font = '600 44px "Cormorant Garamond", Georgia, serif';
-    c.fillText(`${GOAL} из ${GOAL} мандаринов. Листай дальше!`, W / 2, H - 34);
+    c.fillText('Оба уровня пройдены. Листай дальше!', W / 2, H - 34);
   }
   function party() {
     drawRun();
@@ -1726,10 +1812,11 @@
   }
   function runWin(instant) {
     halt(); rq('.maze-wrap').classList.remove('idle');
+    J.stage = true; J.running = false; J.score = TARGET; J.lives ??= 3; J.items = [];
     R.got = GOAL; R.flex = 0; stats();
     R.won = performance.now() - (instant ? 10000 : 0);
     party();
-    tell('Добежал! Голуби курлычут от зависти.');
+    tell('Добежал! Весь Тбилиси аплодирует.');
     screens[10].hidden = screens[11].hidden = false;
     document.querySelector('.run-down').classList.add('show');
   }
@@ -1747,9 +1834,261 @@
     if (dir === 'left') R.face = -1;
     if (dir === 'right') R.face = 1;
   }
+  // ===== Второй уровень: пробежка по Тбилиси с прыжками =====
+  const TARGET = 350, PER = 10;               // очки: по 10 за каждое препятствие
+  const GROUND = 565, HERO_X = 230, JUMP = 1150, GRAVITY = 2875;
+  const THINGS = { dog: [140, 62], scooter: [96, 112], car: [230, 112], trash: [82, 92], bush: [110, 74] };
+  const cityCap = 'Уровень 2: пробегись по Тбилиси и перепрыгни всё, что мешает.';
+
+  function levelReset() {
+    Object.assign(J, { h: 0, v: 0, t: 0, queued: 0, gaps: [], items: [], bag: [], score: 0, lives: 3, safe: 0, run: 0, wait: 500 });
+  }
+  function openLevel2() {
+    halt();
+    J.stage = true; levelReset();
+    J.before ??= { cap: [...document.querySelector('.runner').closest('.next').querySelectorAll('.cap')].pop().textContent,
+      hint: rq('.maze-wrap span').textContent, label: maze.getAttribute('aria-label') };
+    R.pauseUntil = performance.now() + 1200;  // чтобы удержанная стрелка не запустила забег
+    [...document.querySelector('.runner').closest('.next').querySelectorAll('.cap')].pop().textContent = cityCap;
+    rq('.maze-wrap span').textContent = matchMedia('(pointer: coarse)').matches ? 'Коснись, и побежали' : 'Нажми пробел, и побежали';
+    maze.setAttribute('aria-label', 'Пробежка по Тбилиси');
+    veil(true);
+    tell('Мандарины собраны! Второй уровень: пробел — прыжок.');
+    stats(); drawRun();
+  }
+  function jump() {
+    if (!J.stage || R.won) return;
+    if (!J.running) {
+      if (performance.now() < R.pauseUntil) return;
+      levelReset(); J.running = true; veil(false);
+      tell('Пробел или тап — прыжок.');
+      stats(); R.last = performance.now();
+      cancelAnimationFrame(R.frame); R.frame = requestAnimationFrame(loopCity);
+      return;
+    }
+    if (J.h === 0) J.v = JUMP;
+    else J.queued = .14; // нажал чуть раньше приземления: прыгнет сразу, как коснётся земли
+  }
+  function tickCity(dt) {
+    R.step += dt;
+    J.t += dt;
+    const speed = Math.min(1300, 720 + 20 * J.t); // чем дольше бежишь, тем быстрее
+    J.queued = Math.max(0, J.queued - dt);
+    J.run += speed * dt;
+    J.safe = Math.max(0, J.safe - dt);
+    if (J.h > 0 || J.v > 0) {
+      J.h += J.v * dt; J.v -= GRAVITY * dt;
+      if (J.h <= 0) { J.h = 0; J.v = J.queued ? JUMP : 0; J.queued = 0; }
+    }
+    J.wait -= speed * dt;
+    if (J.wait <= 0) {
+      if (!J.bag.length) J.bag = shuffle(Object.keys(THINGS));
+      J.items.push({ kind: J.bag.pop(), x: maze.width + 160 });
+      // промежутки вразнобой: то два прыжка подряд, то обычный, то передышка; прыжок длится 0.8 с
+      if (!J.gaps.length) J.gaps = shuffle(['double', 'double', 'double', 'double', 'double', 'mid', 'mid', 'long', 'long']);
+      const gap = J.gaps.pop();
+      const [from, spread] = { double: [.85, .06], mid: [1.02, .25], long: [1.65, .4] }[gap];
+      J.wait = speed * (from + Math.random() * spread);
+      // посреди длинного пустого отрезка летит голубь: тут прыгать не надо
+      if (gap === 'long') J.items.push({ kind: 'bird', x: maze.width + 160 + J.wait / 2 });
+    }
+    for (const it of J.items) {
+      it.x -= speed * dt;
+      if (it.kind === 'bird') {
+        if (!it.hit && J.safe <= 0 && Math.abs(it.x - HERO_X) < 44 && J.h > 80) {
+          it.hit = true; J.lives--; J.safe = 1.4;
+          tell('Не надо было прыгать: голубь был при исполнении.');
+          stats();
+          if (J.lives <= 0) return cityLose();
+        }
+        continue;
+      }
+      const [w, h] = THINGS[it.kind];
+      if (!it.hit && J.safe <= 0 && Math.abs(it.x - HERO_X) < w * .46 + 26 && J.h < h * .92) {
+        it.hit = true; J.lives--; J.safe = 1.4;
+        tell({ dog: 'Разбудил пёсика. Он недоволен!', scooter: 'Самокат припаркован прямо в тебя.', car: 'Машина стояла. Ты — нет.',
+          trash: 'Мусорный бак: 1, ты: 0.', bush: 'Обнял куст. Крепко.' }[it.kind]);
+        stats();
+        if (J.lives <= 0) return cityLose();
+      }
+      if (!it.passed && it.x + w / 2 < HERO_X - 30) {
+        it.passed = true;
+        if (!it.hit) { J.score += PER; stats(); }
+        if (J.score >= TARGET) { J.running = false; return runWin(); }
+      }
+    }
+    J.items = J.items.filter(it => it.x > -200);
+  }
+  function cityLose() {
+    J.running = false; J.stage = false; cancelAnimationFrame(R.frame);
+    [...document.querySelector('.runner').closest('.next').querySelectorAll('.cap')].pop().textContent = J.before.cap;
+    rq('.maze-wrap span').textContent = J.before.hint;
+    maze.setAttribute('aria-label', J.before.label);
+    reset(); stats(); drawRun();
+    R.pauseUntil = performance.now() + 1200;
+    veil(true);
+    tell('Город победил. Всё сначала: опять мандарины и голуби!');
+  }
+  function loopCity(now) {
+    const dt = Math.min(.05, (now - R.last) / 1000);
+    R.last = now;
+    if (!J.running) return;
+    if (R.visible) tickCity(dt);
+    if (R.won) return;
+    drawRun();
+    if (J.running && R.visible) R.frame = requestAnimationFrame(loopCity);
+  }
+
+  // неяркий город: горы с телебашней, крепость, собор и дома с балкончиками
+  function drawCity() {
+    const W = maze.width, H = maze.height;
+    const sky = c.createLinearGradient(0, 0, 0, GROUND);
+    sky.addColorStop(0, '#cfdcea'); sky.addColorStop(1, '#f7e6cf');
+    c.fillStyle = sky; c.fillRect(0, 0, W, H);
+    const box = (color, x, y, w, h, r = 0) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+    const poly = (color, ...pts) => { c.fillStyle = color; c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach(p => c.lineTo(...p)); c.fill(); };
+    const oval = (color, x, y, rx, ry = rx) => { c.fillStyle = color; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); };
+    const tile = (size, speed, draw) => { for (let x = -((J.run * speed) % size); x < W; x += size) { c.save(); c.translate(x, 0); draw(); c.restore(); } };
+
+    tile(1600, .08, () => { // Мтацминда с телебашней и крепость Нарикала
+      poly('#c3cbd3', [0, 420], [180, 270], [330, 215], [520, 300], [700, 380], [900, 300], [1150, 250], [1400, 340], [1600, 420], [1600, GROUND], [0, GROUND]);
+      poly('#a9b3bf', [324, 218], [330, 70], [336, 218]);
+      box('#a9b3bf', 318, 128, 24, 9, 3); box('#a9b3bf', 322, 165, 16, 6, 2);
+      box('#c4b4a0', 1040, 270, 210, 34);
+      for (let i = 0; i < 9; i++) box('#c4b4a0', 1040 + i * 25, 258, 13, 14);
+      box('#c4b4a0', 1060, 228, 38, 44); box('#c4b4a0', 1196, 238, 34, 34);
+    });
+    tile(1250, .18, () => { // собор Самеба
+      box('#d8c9ae', 560, 330, 190, 130); box('#d8c9ae', 610, 275, 90, 60);
+      poly('#cbaa66', [608, 277], [655, 205], [702, 277]);
+      box('#cbaa66', 653, 182, 4, 26); box('#cbaa66', 645, 189, 20, 4);
+      poly('#c2b296', [555, 332], [610, 300], [610, 332]); poly('#c2b296', [755, 332], [700, 300], [700, 332]);
+      for (const x of [590, 646, 702]) box('#b7a78c', x, 370, 18, 46, 9);
+    });
+    tile(1180, .42, () => { // старый город
+      const houses = [[0, 170, 180, '#e3c3a8'], [185, 210, 150, '#cfd8c6'], [340, 150, 190, '#e7d7ad'], [535, 230, 160, '#d9bdb4'],
+        [700, 165, 170, '#c5d2da'], [875, 200, 145, '#e5caa0'], [1025, 145, 155, '#d5c6d2']];
+      for (const [x, h, w, color] of houses) {
+        const top = GROUND - h - 40;
+        box(color, x, top, w - 6, h + 40);
+        poly('#b88a78', [x - 8, top], [x + w / 2 - 3, top - 34], [x + w + 2, top]);
+        for (let i = 0; i < 3; i++) box('#9fb0bd', x + 18 + i * (w - 50) / 2, top + 20, 20, 32, 10);
+        box('#a98468', x + 6, top + 100, w - 18, 7); box('#a98468', x + 6, top + 70, w - 18, 4);
+        for (let i = 0; i <= 8; i++) box('#a98468', x + 8 + i * (w - 24) / 8, top + 70, 3, 32);
+        box('#a98468', x + w / 2 - 17, top + h - 26, 30, 66, 14);
+      }
+    });
+    c.fillStyle = 'rgba(247,238,222,.34)'; c.fillRect(0, 0, W, GROUND); // дымка, чтобы фон не отвлекал
+    box('#b9a898', 0, GROUND - 6, W, 12); box('#8e8078', 0, GROUND + 6, W, H - GROUND);
+    tile(120, 1, () => box('#a2948a', 0, GROUND + 38, 62, 7, 3));
+
+    for (const it of J.items) {
+      if (it.kind === 'bird') { pigeon(it.x, GROUND - 238 + Math.sin(R.step * 7) * 6, -1, R.step, true); continue; }
+      const [w] = THINGS[it.kind];
+      c.save(); c.translate(it.x, GROUND);
+      oval('rgba(40,25,15,.22)', 0, 2, w * .55, 8);
+      if (it.kind === 'dog') { // дворняга спит
+        oval('#b9854f', -8, -27, 55, 28); oval('#b9854f', 36, -28, 28, 25); oval('#d5a870', 55, -17, 19, 13);
+        oval('#7d5128', 28, -44, 11, 20); oval('#2b1b10', 72, -20, 5);
+        c.strokeStyle = '#2b1b10'; c.lineWidth = 3; c.beginPath(); c.arc(48, -33, 6, .2, 2.9); c.stroke();
+        c.strokeStyle = '#b9854f'; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(-58, -20); c.quadraticCurveTo(-78, -4, -40, -7); c.stroke();
+        box('#d5a870', 18, -12, 34, 12, 6);
+        c.fillStyle = '#4a3a30'; c.font = '700 22px Arial'; c.fillText('z z', 40, -68);
+      } else if (it.kind === 'scooter') {
+        const line = (color, w, ...pts) => { c.strokeStyle = color; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach(p => c.lineTo(...p)); c.stroke(); };
+        for (const x of [-35, 35]) { // колёса со спицами
+          oval('#1d2226', x, -16, 16); oval('#aab4bb', x, -16, 9); oval('#e9eef1', x, -16, 7);
+          for (let i = 0; i < 6; i++) line('#7d878e', 1.5, [x, -16], [x + Math.cos(i * 1.05) * 8, -16 + Math.sin(i * 1.05) * 8]);
+          oval('#2f3b44', x, -16, 2.8);
+        }
+        line('#2f3b44', 5, [-50, -28], [-40, -36], [-27, -33]);        // крыло сзади
+        oval('#e5484d', -51, -26, 3.5, 5);                             // катафот
+        line('#1fa67a', 11, [-30, -22], [22, -22]);                    // дека
+        line('#22292e', 4, [-26, -28], [18, -28]);                     // нескользящая накладка
+        line('#146c50', 3, [-24, -19], [16, -19]);
+        line('#8a949b', 3, [-8, -18], [-16, -2]);                      // подножка
+        line('#1fa67a', 9, [20, -22], [35, -36], [28, -102]);          // рулевая стойка
+        line('#7fe0bd', 2.5, [32, -44], [27, -94]);
+        line('#2f3b44', 5, [24, -30], [36, -36], [48, -30]);           // крыло спереди
+        line('#2f3b44', 7, [8, -110], [46, -105]);                     // руль
+        line('#111', 11, [8, -110], [16, -109]); line('#111', 11, [40, -106], [46, -105]);
+        line('#1d2226', 2, [18, -108], [24, -90], [31, -70]);          // тросик
+        box('#22292e', 22, -114, 16, 10, 3); box('#5ff0ff', 25, -112, 10, 5, 2); // экранчик
+        oval('#ffe9a3', 36, -92, 5.5); oval('#fff', 37, -93, 2);       // фара
+      } else if (it.kind === 'car') {
+        const paint = c.createLinearGradient(0, -112, 0, -20);
+        paint.addColorStop(0, '#d8574c'); paint.addColorStop(.55, '#b5332b'); paint.addColorStop(1, '#7d1f1a');
+        c.fillStyle = paint; // кузов одним силуэтом: багажник, крыша, капот
+        c.beginPath(); c.moveTo(-114, -28); c.quadraticCurveTo(-120, -66, -96, -70); c.lineTo(-70, -72);
+        c.quadraticCurveTo(-52, -112, -20, -114); c.lineTo(32, -114); c.quadraticCurveTo(56, -110, 78, -74);
+        c.quadraticCurveTo(114, -68, 116, -50); c.quadraticCurveTo(118, -28, 104, -24); c.lineTo(-106, -22); c.fill();
+        const glass = c.createLinearGradient(-50, -108, 50, -70);
+        glass.addColorStop(0, '#eaf7ff'); glass.addColorStop(1, '#8fb9d1');
+        poly(glass, [-57, -73], [-40, -101], [-20, -106], [-4, -106], [-4, -73]);
+        poly(glass, [4, -73], [4, -106], [30, -106], [44, -101], [64, -73]);
+        c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 3; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-42, -80); c.lineTo(-28, -99); c.moveTo(16, -80); c.lineTo(28, -99); c.stroke(); // блики
+        box('#7d1f1a', 58, -80, 14, 9, 4);                                   // зеркало
+        c.strokeStyle = 'rgba(60,10,8,.55)'; c.lineWidth = 1.8;              // двери
+        c.beginPath(); c.moveTo(-60, -71); c.lineTo(-52, -34); c.moveTo(0, -71); c.lineTo(0, -31); c.moveTo(62, -71); c.lineTo(52, -34); c.moveTo(-52, -34); c.lineTo(52, -34); c.stroke();
+        box('#f1d9d4', -22, -61, 13, 4, 2); box('#f1d9d4', 34, -61, 13, 4, 2); // ручки
+        box('rgba(255,255,255,.22)', -100, -52, 204, 4, 2);
+        box('#ffe9a3', 100, -60, 15, 13, 5); box('#fff', 105, -58, 6, 5, 2);   // фара
+        box('#ff6a5c', -117, -62, 9, 15, 3); box('#ffb347', -116, -47, 8, 6, 2); // задний фонарь
+        box('#343a40', -119, -34, 30, 12, 4); box('#343a40', 92, -34, 30, 12, 4); // бамперы
+        box('#fff', 104, -45, 14, 8, 2);                                     // номер
+        for (const x of [-70, 70]) {
+          oval('#4a1310', x, -23, 29); oval('#17191c', x, -23, 24); oval('#c5cdd3', x, -23, 14); oval('#eef2f4', x, -23, 11);
+          c.strokeStyle = '#7b858c'; c.lineWidth = 3;
+          for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(x, -23); c.lineTo(x + Math.cos(i * 1.2566) * 11, -23 + Math.sin(i * 1.2566) * 11); c.stroke(); }
+          oval('#4b545b', x, -23, 3.5);
+        }
+      } else if (it.kind === 'trash') {
+        poly('#4f7d55', [-34, -76], [34, -76], [27, -6], [-27, -6]);
+        box('#3c6342', -41, -90, 82, 15, 5); box('#3c6342', -12, -98, 24, 9, 4);
+        for (const x of [-16, 0, 16]) box('#3c6342', x - 3, -66, 6, 50, 3);
+        for (const x of [-21, 21]) oval('#222', x, -5, 7);
+      } else { // куст: три слоя листвы, листики, ягоды и цветы
+        c.strokeStyle = '#6b4a2f'; c.lineWidth = 5; c.lineCap = 'round';
+        for (const x of [-22, 0, 20]) { c.beginPath(); c.moveTo(x * .3, 0); c.lineTo(x, -26); c.stroke(); }
+        for (const [x, y, r] of [[-34, -27, 25], [32, -30, 27], [0, -48, 30], [-8, -24, 29], [18, -20, 24]]) oval('#2f5d34', x, y, r);
+        for (const [x, y, r] of [[-33, -31, 20], [30, -35, 21], [-2, -51, 24], [8, -27, 22]]) oval('#457a3d', x, y, r);
+        const leaf = (color, x, y, a) => { c.fillStyle = color; c.beginPath(); c.ellipse(x, y, 9, 4.5, a, 0, 7); c.fill(); };
+        for (let i = 0; i < 46; i++) { // листики по кругу, всегда на одних и тех же местах
+          const a = i * 2.4, r = Math.sqrt(i / 46);
+          leaf(['#6ea34e', '#8cbc5c', '#5a8f45', '#a5cd6b'][i % 4], Math.cos(a) * r * 52, -36 + Math.sin(a) * r * 34, a * .7);
+        }
+        for (const [x, y] of [[-38, -34], [-30, -26], [24, -50], [32, -44], [6, -20]]) { oval('#c92a35', x, y, 4.5); oval('#ff9aa0', x - 1.5, y - 1.5, 1.4); }
+        for (const [x, y] of [[-12, -60], [40, -22], [-6, -34]]) {
+          for (let i = 0; i < 5; i++) oval('#fff4f6', x + Math.cos(i * 1.2566) * 4.5, y + Math.sin(i * 1.2566) * 4.5, 3.4);
+          oval('#ffc43d', x, y, 3);
+        }
+        for (const x of [-52, -44, 42, 50]) { c.strokeStyle = '#7fae52'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 0); c.quadraticCurveTo(x, -10, x + (x < 0 ? -7 : 7), -15); c.stroke(); }
+      }
+      c.restore();
+    }
+    if (!R.won) {
+      c.save();
+      oval('rgba(40,25,15,.22)', HERO_X, GROUND + 2, 34 - J.h / 14, 8);
+      c.translate(HERO_X, GROUND - 56 - J.h); c.scale(1.6, 1.6);
+      c.globalAlpha = J.running && J.safe > 0 && Math.sin(J.safe * 22) > 0 ? .45 : 1;
+      const face = R.face; R.face = 1;
+      runner(0, 0);
+      R.face = face;
+      c.restore();
+    }
+  }
+  addEventListener('keydown', e => {
+    if (!J.stage || R.won || !R.visible || !gate.hidden) return;
+    if (!['Space', 'ArrowUp', 'KeyW'].includes(e.code)) return;
+    e.preventDefault(); // пробел не должен листать страницу
+    if (!e.repeat) jump();
+  });
+
   addEventListener('keydown', e => {
     const dir = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down' }[e.code];
-    if (!dir || !R.visible || !gate.hidden) return;
+    if (e.code === 'Space' && !J.stage && !R.won && R.visible && gate.hidden) e.preventDefault();
+    if (J.stage || !dir || !R.visible || !gate.hidden) return;
     if (!R.on) { // любая стрелка начинает забег; после победы стрелки снова листают
       if (!screens[10].hidden || performance.now() < R.pauseUntil) return;
       startRun();
@@ -1759,7 +2098,7 @@
   });
   document.querySelectorAll('.runner .arrows button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); steer(b.dataset.dir); }));
   let swipe = null;
-  maze.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !R.on && !R.won) startRun(); swipe = [e.clientX, e.clientY]; maze.setPointerCapture(e.pointerId); });
+  maze.addEventListener('pointerdown', e => { if (J.stage) return jump(); if (e.pointerType === 'touch' && !R.on && !R.won) startRun(); swipe = [e.clientX, e.clientY]; maze.setPointerCapture(e.pointerId); });
   maze.addEventListener('pointermove', e => {
     if (!swipe) return;
     const dx = e.clientX - swipe[0], dy = e.clientY - swipe[1];
@@ -1768,7 +2107,7 @@
     swipe = [e.clientX, e.clientY];
   });
   for (const type of ['pointerup', 'pointercancel']) maze.addEventListener(type, () => { swipe = null; });
-  new IntersectionObserver(([e]) => { R.visible = e.intersectionRatio >= .5; if (R.visible && R.on) resume(); }, { threshold: [0, .5] })
+  new IntersectionObserver(([e]) => { R.visible = e.intersectionRatio >= .5; if (R.visible && R.on) resume(); if (R.visible && J.running) { R.last = performance.now(); cancelAnimationFrame(R.frame); R.frame = requestAnimationFrame(loopCity); } }, { threshold: [0, .5] })
     .observe(maze);
   reset(); stats(); drawRun();
 
@@ -1953,7 +2292,7 @@
       else if (here.querySelector('.pcgame')) {
         for (const t of tiles) while (!t.fixed && t.turns % 4 && !solved) t.el.click();
       } else if (here.querySelector('.runner')) {
-        if (screens[10].hidden) runWin();
+        if (screens[10].hidden) J.stage ? runWin() : openLevel2();
       } else if (here.querySelector('.tennis')) {
         if (screens[7].hidden) tennisWin();
       } else if (here.querySelector('.game') && screens[2].hidden) {
@@ -2025,6 +2364,7 @@
         pc: !screens[4].hidden,
         tennis: screens[7].hidden ? null : judge.score,
         run: !screens[10].hidden,
+        city: J.stage,
         map: puzzle.done,
         dance: !dance.hidden,
         rewards: rewards.map(el => el.classList.contains('collected'))
@@ -2059,6 +2399,7 @@
       tennisWin(); hud();
     }
     if (data.run) runWin(true);
+    else if (data.city) openLevel2();
     if (data.map) solveMap(true);
     if (data.dance) { turnCard(true); openDance(); }
     const target = allScreens[data.at];
